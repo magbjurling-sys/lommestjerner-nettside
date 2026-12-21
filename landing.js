@@ -34,7 +34,7 @@
 
   // The 3.9 media files are part of the hosted site only. Leave the local
   // examples and video links intact when the media are unavailable.
-  if (!["ourfamilyhub.no", "www.ourfamilyhub.no"].includes(location.hostname)) return;
+  if (!["lommestjerner.no", "www.lommestjerner.no", "ourfamilyhub.no", "www.ourfamilyhub.no"].includes(location.hostname)) return;
   for (const example of document.querySelectorAll("[data-photo]")) {
     const image = new Image();
     image.alt = example.dataset.alt;

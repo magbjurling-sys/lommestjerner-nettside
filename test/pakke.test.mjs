@@ -125,7 +125,7 @@ test("the help pages give the menu paths the app has", () => {
 });
 
 test("the new pages have an icon, a canonical address, a language pair and a sharing card", () => {
-  const site = "https://ourfamilyhub.no/";
+  const site = "https://lommestjerner.no/";
   for (const [nb, en] of [["index.no.html", "index.html"], ["guide.no.html", "guide.html"], ["min-plan.html", "my-plan.html"]]) {
     for (const file of [nb, en]) {
       const html = read(file), head = html.slice(0, html.indexOf("</head>"));
@@ -152,7 +152,7 @@ test("the new pages have an icon, a canonical address, a language pair and a sha
 
 // Hosts that must never be contacted before consent (or at all): CDNs, font services, badges, other trackers.
 const FOREIGN = /unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|applemediaservices\.com|jsdelivr|cdnjs|googletagmanager|google-analytics|facebook\.net|connect\.facebook/i;
-const SITE = "ourfamilyhub.no";
+const SITE = "lommestjerner.no";
 
 test("no page loads anything from another host before consent", () => {
   const scripts = readdirSync(".").filter(file => /\.(js|css)$/.test(file));

@@ -46,7 +46,7 @@ for (const nb of [true, false]) {
       const ids = [...visible.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
       assert.equal(ids.length, new Set(ids).size);
       for (const [, url] of visible.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) {
-        if (/^(?:https:\/\/(?:ourfamilyhub\.no|apps\.apple\.com)\/|mailto:)/.test(url)) continue;
+        if (/^(?:https:\/\/(?:lommestjerner\.no|apps\.apple\.com)\/|mailto:)/.test(url)) continue;
         const [path, fragment] = url.split("#");
         assert.ok(!path.startsWith("/") && existsSync(path || file), url);
         if (fragment) assert.ok(read(path || file).includes('id="' + fragment + '"'), url);

@@ -209,7 +209,7 @@ for (const file of ["min-plan.html","my-plan.html"]) {
 }
 
 test("the trial keeps nothing, calls nothing and makes no claim about money or tickets", () => {
-  assert.doesNotMatch(script, /localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|https?:\/\/(?!ourfamilyhub\.no\/privacy|apps\.apple\.com\/)/);
+  assert.doesNotMatch(script, /localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|https?:\/\/(?!lommestjerner\.no\/privacy|apps\.apple\.com\/)/);
   assert.doesNotMatch(script, /billettene er (?:kjøpt|bestilt)|tickets (?:are|were|have been) (?:bought|ordered)|pengene er sendt|money (?:was|has been) sent/i);
   for (const phrase of ["Min plan","Foreslå <em>en jobb","Meld ferdig","Du klarte <em>det!","My plan","Suggest <em>a job","Mark as done","You <em>did it!"]) assert.ok(script.includes(phrase), phrase);
 });

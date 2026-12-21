@@ -54,7 +54,7 @@ const T = nb ? {
   reached:['Jobben er godkjent','Ada er <em>i mål</em>','Nå gjenstår løftet ditt. Du bestiller billettene selv.'], keep:'Jeg har holdt løftet', notYet:'Ikke ennå',
   later2:'Greit. Ada ser at løftet gjenstår.', keptAdult:'Løftet er krysset av. Ada ser det på sin skjerm.', nothing:'Prøven bestiller ingenting og sender ingen penger.',
   info:'For voksne · Prøven bruker eksempeldata og følger ikke med inn i appen. Faste rutiner holdes utenfor slike avtaler.', setup:'Regler, pris og oppsett', setupHref:'guide.no.html#parent',
-  privacy:'Personvern', privacyHref:'https://ourfamilyhub.no/privacy.no.html', store:'Se dagens app i App Store', storeHref:'https://apps.apple.com/no/app/ourfamilyhub/id6775283053', storeName:'Lommestjerner het tidligere OurFamilyHub.',
+  privacy:'Personvern', privacyHref:'https://lommestjerner.no/privacy.no.html', store:'Se dagens app i App Store', storeHref:'https://apps.apple.com/no/app/ourfamilyhub/id6775283053', storeName:'Lommestjerner het tidligere OurFamilyHub.',
   blink:'Blink på Adas skjerm', faces:{face:'Med ansikt', mark:'Uten ansikt', hide:'Skjul'}
 } : {
   screen:{child:'Ada’s screen', adult:'Dad’s screen'},
@@ -91,7 +91,7 @@ const T = nb ? {
   reached:['Chore approved','Ada <em>made it</em>','Your promise is next. You order the tickets yourself.'], keep:'I kept my promise', notYet:'Not yet',
   later2:'OK. Ada can see that the promise is still open.', keptAdult:'Your promise is checked off. Ada can see it on her screen.', nothing:'This trial orders nothing and sends no money.',
   info:'For parents · The trial uses example data and doesn’t carry over to the app. Regular routines stay outside deals like this.', setup:'Rules, pricing and setup', setupHref:'guide.html#parent',
-  privacy:'Privacy', privacyHref:'https://ourfamilyhub.no/privacy.html', store:'See today’s app on the App Store', storeHref:'https://apps.apple.com/app/id6775283053', storeName:'MyStellation was previously called OurFamilyHub.',
+  privacy:'Privacy', privacyHref:'https://lommestjerner.no/privacy.html', store:'See today’s app on the App Store', storeHref:'https://apps.apple.com/app/id6775283053', storeName:'MyStellation was previously called OurFamilyHub.',
   blink:'Blink on Ada’s screen', faces:{face:'With a face', mark:'No face', hide:'Hide'}
 };
 

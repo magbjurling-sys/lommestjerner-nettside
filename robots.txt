@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ourfamilyhub.no/sitemap.xml
+Sitemap: https://lommestjerner.no/sitemap.xml
