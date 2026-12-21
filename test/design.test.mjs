@@ -32,7 +32,7 @@ test("design source", () => {
 });
 
 test("bilingual pages use the same design system", () => {
-  for (const page of ["index","index.no","guide","guide.no","min-plan","my-plan"]) {
+  for (const page of ["index","index.en","guide","guide.no","min-plan","my-plan"]) {
     const html = read(page+".html");
     assert.ok(html.includes('href="design/styles.css"'),page);
     assert.ok(html.includes('src="icon.png"'),page);
@@ -63,16 +63,16 @@ test("Blink pictures are the unchanged originals, decorative and never styled ou
   assert.deepEqual(readdirSync("blink").filter(file => !file.startsWith(".")).sort(), Object.keys(blink).map(name => "blink-"+name+".webp").sort());
   for (const [name, digest] of Object.entries(blink))
     assert.equal(createHash("sha256").update(readFileSync("blink/blink-"+name+".webp")).digest("hex"), digest, name);
-  for (const page of ["index.html","index.no.html","plan.js"])
+  for (const page of ["index.html","index.en.html","plan.js"])
     for (const [tag] of read(page).matchAll(/<img[^>]*blink[^>]*>/g)) assert.ok(tag.includes('alt=""'), tag);
   assert.doesNotMatch(read("design/plan.css")+read("landing.css"), /scaleX\(-|hue-rotate|object-fit:\s*cover/);
 });
 
 test("each language uses its own name, and the old name only where it is still true", () => {
   const store = {nb:"Lommestjerner het tidligere OurFamilyHub.", en:"MyStellation was previously called OurFamilyHub."};
-  for (const page of ["index.no","guide.no","min-plan","index","guide","my-plan"]) {
+  for (const page of ["index","guide.no","min-plan","index.en","guide","my-plan"]) {
     const html = read(page+".html"), nb = html.includes('lang="nb">\n<head>');
-    assert.equal(nb, ["index.no","guide.no","min-plan"].includes(page), page);
+    assert.equal(nb, ["index","guide.no","min-plan"].includes(page), page);
     const [own, other] = nb ? ["Lommestjerner","MyStellation"] : ["MyStellation","Lommestjerner"];
     assert.match(html, new RegExp("<title>[^<]*"+own+"[^<]*</title>"), page);
     assert.ok(!html.includes(other), page);
@@ -85,7 +85,7 @@ test("each language uses its own name, and the old name only where it is still t
 });
 
 test("addresses, store links and the contact address are the existing ones", () => {
-  const all = ["index.html","index.no.html","guide.html","guide.no.html","min-plan.html","my-plan.html","plan.js"].map(read).join("\n");
+  const all = ["index.html","index.en.html","guide.html","guide.no.html","min-plan.html","my-plan.html","plan.js"].map(read).join("\n");
   for (const [url] of all.matchAll(/https?:\/\/[^"'\s<]+/g))
     assert.match(url, /^https:\/\/(?:lommestjerner\.no\/|apps\.apple\.com\/(?:app|no\/app\/ourfamilyhub)\/id6775283053$)/);
   const mails = [...all.matchAll(/mailto:([^"]+)/g)].map(match => match[1]);

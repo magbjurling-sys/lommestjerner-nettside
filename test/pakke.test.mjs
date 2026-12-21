@@ -126,21 +126,23 @@ test("the help pages give the menu paths the app has", () => {
 
 test("the new pages have an icon, a canonical address, a language pair and a sharing card", () => {
   const site = "https://lommestjerner.no/";
-  for (const [nb, en] of [["index.no.html", "index.html"], ["guide.no.html", "guide.html"], ["min-plan.html", "my-plan.html"]]) {
+  // The Norwegian front page is served at the root, so its address is the bare domain.
+  const url = file => site + (file === "index.html" ? "" : file);
+  for (const [nb, en] of [["index.html", "index.en.html"], ["guide.no.html", "guide.html"], ["min-plan.html", "my-plan.html"]]) {
     for (const file of [nb, en]) {
       const html = read(file), head = html.slice(0, html.indexOf("</head>"));
       const one = pattern => { const found = [...head.matchAll(pattern)]; assert.equal(found.length, 1, file + ": " + pattern); return found[0][1]; };
       assert.ok(existsSync(nb) && existsSync(en) && existsSync("icon.png"));
       assert.ok(head.includes('<link rel="icon" href="icon.png">'), file);
-      assert.equal(one(/<link rel="canonical" href="([^"]+)">/g), site + file);
-      assert.equal(one(/<link rel="alternate" hreflang="nb" href="([^"]+)">/g), site + nb);
-      assert.equal(one(/<link rel="alternate" hreflang="en" href="([^"]+)">/g), site + en);
+      assert.equal(one(/<link rel="canonical" href="([^"]+)">/g), url(file));
+      assert.equal(one(/<link rel="alternate" hreflang="nb" href="([^"]+)">/g), url(nb));
+      assert.equal(one(/<link rel="alternate" hreflang="en" href="([^"]+)">/g), url(en));
       const title = one(/<title>([^<]+)<\/title>/g), text = one(/<meta name="description" content="([^"]+)">/g);
       assert.equal(one(/<meta property="og:title" content="([^"]+)">/g), title);
       assert.equal(one(/<meta name="twitter:title" content="([^"]+)">/g), title);
       assert.equal(one(/<meta property="og:description" content="([^"]+)">/g), text);
       assert.equal(one(/<meta name="twitter:description" content="([^"]+)">/g), text);
-      assert.equal(one(/<meta property="og:url" content="([^"]+)">/g), site + file);
+      assert.equal(one(/<meta property="og:url" content="([^"]+)">/g), url(file));
       assert.equal(one(/<meta property="og:image" content="([^"]+)">/g), site + "icon.png");
       assert.equal(one(/<meta name="twitter:image" content="([^"]+)">/g), site + "icon.png");
       assert.equal(one(/<meta property="og:site_name" content="([^"]+)">/g), file === nb ? "Lommestjerner" : "MyStellation");
@@ -197,7 +199,7 @@ test("the old pages use the site's own fonts, and support.js its own React", () 
 test("every page has a language and a title", () => {
   for (const file of pages) {
     const html = read(file), head = html.slice(0, html.indexOf("</head>"));
-    const lang = file.endsWith(".no.html") || file === "min-plan.html" ? "nb" : "en";
+    const lang = file.endsWith(".no.html") || ["min-plan.html", "index.html", "404.html"].includes(file) ? "nb" : "en";
     assert.match(html, new RegExp('^<!DOCTYPE html>\\s*<html lang="' + lang + '"[ >]', "i"), file);
     const titles = [...head.matchAll(/<title>([^<]*)<\/title>/g)];
     assert.equal(titles.length, 1, file);

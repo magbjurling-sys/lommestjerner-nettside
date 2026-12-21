@@ -110,7 +110,7 @@ html,body{margin:0;background:#0B0A1F;color:#F1ECFF;
 <body>
 <div id="ofh-player">
   <header>
-    <a class="back" href="index.html" id="ofh-back">← <span id="ofh-back-label">All videos</span></a>
+    <a class="back" href="index.en.html" id="ofh-back">← <span id="ofh-back-label">All videos</span></a>
     <h1 id="ofh-title">How-to</h1>
   </header>
   <div class="stage">
@@ -158,7 +158,7 @@ html,body{margin:0;background:#0B0A1F;color:#F1ECFF;
   document.documentElement.lang = lang === 'no' ? 'nb' : 'en';
 
   var back = document.getElementById('ofh-back');
-  back.href = (lang === 'no' ? 'index.no.html' : 'index.html') + '#videoer';
+  back.href = (lang === 'no' ? './' : 'index.en.html') + '#videoer';
   document.getElementById('ofh-back-label').textContent =
     lang === 'no' ? 'Alle videoer' : 'All videos';
   document.getElementById('ofh-novideo').firstChild.nodeValue =

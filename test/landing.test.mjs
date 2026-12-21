@@ -11,7 +11,7 @@ for (const nb of [true, false]) {
   const lang = nb ? "nb" : "en";
   const demo = nb ? "min-plan.html" : "my-plan.html";
   const guide = nb ? "guide.no.html" : "guide.html";
-  for (const file of [nb ? "index.no.html" : "index.html", guide]) {
+  for (const file of [nb ? "index.html" : "index.en.html", guide]) {
     const html = read(file);
     test(file + " shows one child-first plan and a separate grown-up path without a template engine", () => {
       assert.ok(html.includes('<html lang="' + lang + '">'));
@@ -48,8 +48,10 @@ for (const nb of [true, false]) {
       for (const [, url] of visible.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) {
         if (/^(?:https:\/\/(?:lommestjerner\.no|apps\.apple\.com)\/|mailto:)/.test(url)) continue;
         const [path, fragment] = url.split("#");
-        assert.ok(!path.startsWith("/") && existsSync(path || file), url);
-        if (fragment) assert.ok(read(path || file).includes('id="' + fragment + '"'), url);
+        // "./" is the Norwegian front page, which is served at the root.
+        const target = path === "./" ? "index.html" : path || file;
+        assert.ok(!path.startsWith("/") && existsSync(target), url);
+        if (fragment) assert.ok(read(target).includes('id="' + fragment + '"'), url);
       }
     });
   }
@@ -140,7 +142,7 @@ for (const nb of [true, false]) {
     assert.ok(html.includes(nb ? "den oppdaterte appen" : "the updated app"));
   });
   test(file + " matches the family setup, approval, payout and savings rules", () => {
-    const landing = read(nb ? "index.no.html" : "index.html").replace(/<[^>]+>/g, " ");
+    const landing = read(nb ? "index.html" : "index.en.html").replace(/<[^>]+>/g, " ");
     for (const source of [html, landing]) {
       assert.ok(source.includes(nb ? "ett åpent sparemål" : "one open savings goal"));
       assert.ok(source.includes(nb ? "mottaker" : "recipient"));
