@@ -38,14 +38,16 @@ test("the deletion pages use the app's own labels and the privacy policy's own w
       "Deleting your account does not stop a subscription with Apple",
       "Deleted photos can stay in Google's recovery storage for up to 7 days",
       "each backup is kept for 7 days", "An anonymous sign-in record with no personal details may remain for a linked phone",
-      "TelemetryDeck", "We handle requests within 30 days unless retention is required by law", "Delete my account", "This can't be undone."],
+      "TelemetryDeck", "We handle requests within 30 days unless retention is required by law", "Delete my account", "This can't be undone.",
+      "Enter your PIN code if you have set one", "Send it from the email address you use with Apple, and tell us your family's name"],
     "delete-account.no.html": ["Innstillinger", "Konto", "Slett konto", "Slette kontoen?", "Fortsett med Apple", "Sletter…",
       "Slett kontoen permanent", "Administrer abonnementer", "Barna", "Rediger",
       "fjernes bare kontoen din, enhetene dine og kodene du har laget",
       "Sletter du kontoen, stopper ikke et abonnement hos Apple",
       "Slettede bilder kan ligge i Googles gjenopprettingslager i opptil 7 dager",
       "hver kopi beholdes i 7 dager", "En anonym innloggingspost uten personopplysninger kan ligge igjen for en koblet telefon",
-      "TelemetryDeck", "Vi behandler forespørsler innen 30 dager, med mindre lagring er lovpålagt", "Slett kontoen min", "Det kan ikke angres."],
+      "TelemetryDeck", "Vi behandler forespørsler innen 30 dager, med mindre lagring er lovpålagt", "Slett kontoen min", "Det kan ikke angres.",
+      "Skriv inn PIN-koden hvis dere har satt en", "Send den fra e-postadressen du bruker hos Apple, og skriv hva familien heter"],
   };
   for (const [file, texts] of Object.entries(wanted)) {
     const body = text(file);
@@ -58,6 +60,19 @@ test("the deletion pages use the app's own labels and the privacy policy's own w
       ? ["fjernes bare kontoen din, enhetene dine og kodene du har laget", "Slettede bilder kan ligge i Googles gjenopprettingslager i opptil 7 dager", "Vi behandler forespørsler innen 30 dager, med mindre lagring er lovpålagt", "Noema Holdings AS"]
       : ["only your account, your devices and the codes you created are removed", "Deleted photos can stay in Google\\'s recovery storage for up to 7 days", "We handle requests within 30 days unless retention is required by law", "Noema Holdings AS"])
       assert.ok(read(policy).includes(piece), policy + ": " + piece + " (" + page + ")");
+  }
+});
+
+test("the way to ask for deletion by email is at the top of the page, not only for people who can't open the app", () => {
+  const top = {
+    "delete-account.html": 'Delete your account in the app, or email <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a> with the subject "Delete my account".',
+    "delete-account.no.html": 'Slett kontoen i appen, eller send e-post til <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a> med emnet «Slett kontoen min».',
+  };
+  for (const [file, sentence] of Object.entries(top)) {
+    const html = read(file), at = html.indexOf(sentence);
+    assert.ok(at > 0, file);
+    assert.ok(at < html.indexOf("<h2"), file + ": before the first section");
+    assert.doesNotMatch(html, /<h2[^>]*>(?:If you can't open the app|Hvis du ikke får åpnet appen)</, file);
   }
 });
 

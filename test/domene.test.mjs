@@ -131,7 +131,8 @@ test("hreflang pairs are complete and point at each other", () => {
     const links = [...headOf(file).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
     if (!links.length) continue;
     const map = Object.fromEntries(links.map(([, lang, url]) => [lang, url]));
-    assert.deepEqual(Object.keys(map).filter(lang => lang !== "x-default").sort(), ["en", "nb"], file);
+    assert.deepEqual(Object.keys(map).sort(), ["en", "nb", "x-default"], file);
+    assert.equal(map["x-default"], map.en, file + ": x-default is the English page");
     assert.equal(links.length, Object.keys(map).length, file + ": duplicate hreflang");
     assert.ok(map.nb === urlOf(file) || map.en === urlOf(file), file + " is not in its own pair");
     for (const [lang, url] of Object.entries(map)) {
