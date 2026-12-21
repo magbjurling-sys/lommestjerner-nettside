@@ -5,6 +5,10 @@
 //      Forsidene følger språket: /index.no.html -> lommestjerner.no/ (norsk),
 //      /index.html -> lommestjerner.no/index.en.html (engelsk), og bare / velger etter
 //      nettleserens språk. Alle andre stier tas av 404.html og går til samme sti på nytt domene.
+//      Uten JavaScript: GitHub Pages serverer samme index.html for / og /index.html, så begge
+//      går da til den norske forsiden (meta refresh), og siden viser lenker til begge forsidene.
+//      Av samme grunn har index.html alltid canonical https://lommestjerner.no/.
+//      404.html sender uten JavaScript alle ukjente stier til den norske forsiden, med begge lenkene.
 //   2. mystellation.com (engelsk navn): index.html og 404.html. Alt går til engelske sider.
 //
 // Bruk:  node lag-ourfamilyhub-redirect.mjs <mappe-med-nettsiden> [ut-ourfamilyhub] [ut-mystellation]
