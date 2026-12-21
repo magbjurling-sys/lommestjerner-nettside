@@ -143,7 +143,25 @@ test("hreflang pairs are complete and point at each other", () => {
     }
     pairs++;
   }
-  assert.ok(pairs >= 18, "pairs: " + pairs);
+  assert.ok(pairs >= 26, "pairs: " + pairs);
+});
+
+test("the legal and service pages have a canonical and a reciprocal language pair with x-default in English", () => {
+  const pairs = [["privacy.no.html", "privacy.html"], ["support.no.html", "support.html"], ["updates.no.html", "updates.html"],
+    ["delete-account.no.html", "delete-account.html"]];
+  for (const [nb, en] of pairs) {
+    for (const file of [nb, en]) {
+      const head = headOf(file);
+      const one = pattern => { const found = [...head.matchAll(pattern)]; assert.equal(found.length, 1, file + ": " + pattern); return found[0][1]; };
+      assert.equal(one(/<link rel="canonical" href="([^"]+)">/g), SITE + file);
+      assert.equal(one(/<link rel="alternate" hreflang="nb" href="([^"]+)">/g), SITE + nb);
+      assert.equal(one(/<link rel="alternate" hreflang="en" href="([^"]+)">/g), SITE + en);
+      assert.equal(one(/<link rel="alternate" hreflang="x-default" href="([^"]+)">/g), SITE + en);
+    }
+  }
+  // terms.html is only in English, so it has no language pair.
+  assert.ok(!existsSync("terms.no.html"));
+  assert.doesNotMatch(headOf("terms.html"), /hreflang/);
 });
 
 test("the sitemap lists exactly the indexable pages, with the root for the Norwegian front page", () => {
