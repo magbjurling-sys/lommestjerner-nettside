@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lommestjerner — Slett kontoen din</title>
+<meta name="description" content="Slik sletter du kontoen din i Lommestjerner og familiens data, hva som slettes, hva som beholdes og hvor lenge.">
+<link rel="canonical" href="https://lommestjerner.no/delete-account.no.html">
+<link rel="alternate" hreflang="nb" href="https://lommestjerner.no/delete-account.no.html">
+<link rel="alternate" hreflang="en" href="https://lommestjerner.no/delete-account.html">
+<link rel="alternate" hreflang="x-default" href="https://lommestjerner.no/delete-account.html">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="design/tokens/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:#F1ECFF;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#0B0A1F}
+a{text-decoration:none;color:inherit}
+img{display:block}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 720px at 10% -10%,rgba(168,85,247,.20),transparent 60%),radial-gradient(1000px 620px at 102% 2%,rgba(255,197,61,.09),transparent 55%),radial-gradient(960px 820px at 50% 120%,rgba(236,72,153,.14),transparent 60%)}
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(11,10,31,.66);border-bottom:1px solid rgba(255,255,255,.10)}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:13px 24px;position:relative}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.06rem;color:#F4EFFF}
+.brand span{width:34px;height:34px;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(168,85,247,.45);flex-shrink:0}
+.brand img{width:100%;height:100%;object-fit:cover}
+#ofh-nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+#ofh-nav a{color:#B6AED4;font-size:.88rem;font-weight:600;padding:8px 13px;border-radius:999px}
+#ofh-nav a.get{display:inline-flex;align-items:center;background:linear-gradient(120deg,#FF7EA5,#FFC861);color:#21122e;font-size:.86rem;font-weight:700;padding:9px 18px;box-shadow:0 6px 18px rgba(255,158,120,.35);margin-left:6px;white-space:nowrap}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin-left:8px}
+#ofh-nav .lang a{padding:7px 11px;font-size:.76rem;font-weight:800;letter-spacing:.4px;border-radius:0}
+#ofh-nav .lang a.on{color:#F4EFFF;background:rgba(255,255,255,.10)}
+#ofh-burger{display:none}
+@media(max-width:820px){
+  #ofh-burger{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#F4EFFF;font-size:21px;line-height:1;cursor:pointer;flex:none}
+  #ofh-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:6px;padding:14px 16px 18px;background:rgba(11,10,31,.97);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+  #ofh-mnav:checked ~ #ofh-nav{display:flex}
+  #ofh-nav a{padding:12px 14px}
+  #ofh-nav a.get{justify-content:center;margin-left:0;margin-top:4px}
+  #ofh-nav .lang{margin-left:0;align-self:flex-start;margin-top:4px}
+}
+main{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:0 24px}
+.hero{text-align:center;padding:64px 0 26px}
+.tag{display:inline-flex;font-size:.76rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#FFE0A6;background:rgba(255,197,61,.10);border:1px solid rgba(255,197,61,.28);padding:8px 15px;border-radius:999px;margin-bottom:22px}
+h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-.8px;margin:0 0 14px}
+.hero p{font-size:1.1rem;color:#C2BAD9;max-width:560px;margin:0 auto}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);padding:38px 40px;margin-bottom:40px}
+h2{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem;margin:26px 0 8px;letter-spacing:-.2px}
+h2:first-child{margin-top:0}
+.card p,.card ul,.card ol{color:#C2BAD9;font-size:.98rem;margin:0 0 14px}
+.card ul,.card ol{padding-left:22px}
+.card li{margin-bottom:6px}
+strong{color:#F1ECFF;font-weight:700}
+.card a{color:#FF9FBC;font-weight:600}
+.k{color:#F1ECFF;font-weight:700;white-space:nowrap}
+footer{position:relative;z-index:1;text-align:center;padding:48px 24px 60px;color:#7C749E;border-top:1px solid rgba(255,255,255,.08)}
+footer .links{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+footer .links a{font-size:.88rem;font-weight:600;color:#B6AED4;padding:6px 13px;border-radius:999px}
+@media(max-width:620px){.card{padding:28px 22px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <div class="bar">
+    <a href="./" class="brand"><span><img src="icon.png" alt="Lommestjerner"></span>Lommestjerner</a>
+    <input type="checkbox" id="ofh-mnav" aria-hidden="true" style="display:none"><label for="ofh-mnav" id="ofh-burger" aria-label="Meny" role="button" tabindex="0">☰</label><nav id="ofh-nav">
+      <a href="./#funksjoner">Funksjoner</a>
+      <a href="guide.no.html">Guide</a>
+      <a href="support.no.html">Hjelp</a>
+      <a href="updates.no.html">Nyheter</a>
+      <a href="privacy.no.html">Personvern</a>
+      <a href="blog.no.html">Artikler</a>
+      <a href="https://apps.apple.com/app/id6775283053" class="get">Last ned</a>
+      <span class="lang">
+        <a href="delete-account.html" lang="en" hreflang="en">EN</a>
+        <a href="delete-account.no.html" class="on" lang="nb" hreflang="nb">NO</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag">Lommestjerner</span>
+    <h1>Slett kontoen din</h1>
+    <p>Slik sletter du kontoen din og familiens data, og dette skjer med dataene.</p>
+  </section>
+
+  <div class="card">
+    <h2>Om appen</h2>
+    <p>Lommestjerner het tidligere OurFamilyHub, og heter MyStellation på engelsk. Appen er laget av <strong>Noema Holdings AS</strong> (org.nr 938 008 345), Lilleruts vei 1, 1364 Fornebu, som er behandlingsansvarlig. Kontakt: <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a>.</p>
+
+    <h2 id="i-appen">Slett kontoen i appen</h2>
+    <p>Bare foreldre har konto. Barna har profiler som en forelder styrer. Slett kontoen på en forelders iPhone eller iPad:</p>
+    <ol>
+      <li>På iPhone trykker du på tannhjulet øverst til høyre for å åpne <span class="k">Innstillinger</span>. På iPad trykker du på tannhjulet på familietavla for å åpne foreldresiden.</li>
+      <li>Bla ned til <span class="k">Konto</span> og trykk på <span class="k">Slett konto</span>.</li>
+      <li>Appen spør <span class="k">Slette kontoen?</span> og forteller hva som slettes. Trykk på <span class="k">Fortsett med Apple</span> og bekreft med Apple.</li>
+      <li>Appen viser <span class="k">Sletter…</span> og logger deg ut.</li>
+    </ol>
+    <p>Er familien aldri koblet til Apple, ser du knappen <span class="k">Slett kontoen permanent</span> i stedet. Trykk på den for å slette kontoen.</p>
+    <p>En familietavle som er koblet med kode, har ingen innstillinger. Slett kontoen på forelderens telefon.</p>
+
+    <h2 id="slettes">Dette slettes</h2>
+    <ul>
+      <li><strong>Er du eneste forelder</strong>, slettes familien permanent: alle barnas profiler, stjerner, trofeer, rutiner, oppgaver og bilder, og familiens historikk. Koblede barnetelefoner og familietavler mister tilgangen. Kontoen din slettes.</li>
+      <li><strong>Er det en annen forelder igjen</strong>, fjernes bare kontoen din, enhetene dine og kodene du har laget. Familien, barna og bildene blir værende hos den andre forelderen.</li>
+    </ul>
+    <p>Det kan ikke angres.</p>
+
+    <h2 id="beholdes">Dette beholdes, og så lenge</h2>
+    <ul>
+      <li>Slettede bilder kan ligge i Googles gjenopprettingslager i opptil 7 dager.</li>
+      <li>Databasen sikkerhetskopieres daglig, og hver kopi beholdes i 7 dager, så slettede data kan ligge i en kopi i opptil 7 dager.</li>
+      <li>En anonym innloggingspost uten personopplysninger kan ligge igjen for en koblet telefon, også etter at en familie er slettet.</li>
+      <li>Hendelser sendt til TelemetryDeck har ingen fast slettedato. TelemetryDeck oppgir at de venter å slette dem etter 7 til 10 år, men garanterer det ikke. Hendelsene inneholder ikke navn, e-postadresser eller fritekst. Vi kan ikke love at hendelser kan slettes for én enkelt familie, men vi sender forespørselen din videre.</li>
+    </ul>
+
+    <h2 id="abonnement">Abonnementet ditt</h2>
+    <p>Sletter du kontoen, stopper ikke et abonnement hos Apple. Det må du si opp i Apple-kontoen din. Sletteskjermen i appen har lenken <span class="k">Administrer abonnementer</span> til dette.</p>
+
+    <h2 id="e-post">Hvis du ikke får åpnet appen</h2>
+    <p>Send e-post til <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a> med emnet «Slett kontoen min». Vi behandler forespørsler innen 30 dager, med mindre lagring er lovpålagt.</p>
+
+    <h2 id="noe-data">Slett noe av dataene og behold kontoen</h2>
+    <ul>
+      <li>Slik sletter du et barns profil på iPhone: <span class="k">Barna</span> → velg barnet → <span class="k">Rediger</span> → <span class="k">Slett</span> med barnets navn, og bekreft med <span class="k">Slett</span>. Profilen, stjernene, historikken, ønskene og barnets egne oppgaver slettes permanent, og en koblet telefon kobles fra.</li>
+      <li>Vil du ha slettet andre data, send e-post til <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a> og skriv hva du vil ha slettet. Vi behandler forespørsler innen 30 dager, med mindre lagring er lovpålagt.</li>
+    </ul>
+    <p>Alle reglene står i punkt 9 i <a href="privacy.no.html">personvernerklæringen</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="links">
+    <a href="./">Hjem</a>
+    <a href="support.no.html">Hjelp</a>
+    <a href="privacy.no.html">Personvern</a>
+    <a href="mailto:post@ourfamilyhub.no">Kontakt</a>
+  </div>
+  <p style="font-size:.82rem;margin:0">© 2026 Noema Holdings AS</p>
+</footer>
+</body>
+</html>
