@@ -1,112 +1,13 @@
-// Skrevet av work/claude1104/nettside-pakke.py. Endres der, ikke her.
+// Opprinnelig skrevet av work/claude1104/nettside-pakke.py. Endret her 22.12.2026, da TikTok-pikselen ble fjernet:
+// skriptet har fortsatt den gamle teksten og må ikke kjøres på nytt uten å rettes.
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import vm from "node:vm";
 
 const read = file => readFileSync(file, "utf8");
 const pages = readdirSync(".").filter(file => file.endsWith(".html")).sort();
-const pixelPages = pages.filter(file => /tiktok\.com|\bttq\b/.test(read(file)));
-
-// Runs the page's own pixel, click and consent scripts against a tiny page.
-// Returns what was asked of the network, what was stored, and buttons to press.
-function visit(file, stored) {
-  const html = read(file);
-  const code = ["TikTok Pixel Code Start", "OFH event tracking", "OFH cookie consent"].map(mark => {
-    const found = html.match(new RegExp("<!-- " + mark + " -->\\s*<script>([\\s\\S]*?)</script>"));
-    assert.ok(found, file + ": " + mark);
-    return found[1];
-  });
-  const requested = [], made = [], clicks = [], store = { value: stored };
-  const node = tag => ({ tag, style: {}, children: [], appendChild(child) { this.children.push(child); }, remove() { this.gone = true; } });
-  const body = node("body");
-  const context = {
-    location: { pathname: "/" + file },
-    localStorage: { getItem: () => store.value ?? null, setItem: (key, value) => { assert.equal(key, "ofh-consent"); store.value = value; } },
-    document: {
-      readyState: "complete", body,
-      createElement(tag) { const made_ = node(tag); made.push(made_); return made_; },
-      getElementById: id => made.find(item => item.id === id && !item.gone) || null,
-      getElementsByTagName: () => [{ parentNode: { insertBefore(script) { requested.push(script.src); } } }],
-      addEventListener(type, handler) { if (type === "click") clicks.push(handler); },
-    },
-  };
-  context.window = context;
-  vm.createContext(context);
-  for (const part of code) vm.runInContext(part, context);
-  const press = label => {
-    const button = made.filter(item => item.tag === "button" && !item.gone && item.innerHTML.includes(label)).at(-1);
-    assert.ok(button, file + ": " + label);
-    button.onclick();
-  };
-  const storeLink = () => clicks.forEach(handler => handler({ target: { closest: () => ({ textContent: "App Store" }) } }));
-  const calls = () => Array.from(context.ttq).map(call => call[0]);
-  return { requested, store, press, storeLink, calls, banner: () => !!context.document.getElementById("ofh-cookie-banner") };
-}
-
-test("the TikTok pixel is on the pages we expect, and only inside the consent-gated code", () => {
-  assert.ok(pixelPages.length > 0);
-  for (const file of pages) {
-    const html = read(file);
-    if (!pixelPages.includes(file)) { assert.doesNotMatch(html, /tiktok/i, file); continue; }
-    assert.equal(html.split("tiktok.com").length - 1, 1, file);
-    assert.equal(html.split("ttq.load(").length - 1, 1, file);
-    assert.match(html, /w\.ofhPixel=function\(\)\{\s*if\(w\.ofhPixelOn\)return;\s*w\.ofhPixelOn=true;\s*ttq\.load\('[A-Z0-9]+'\);\s*ttq\.page\(\);\s*\};/, file);
-    assert.doesNotMatch(html, /<(?:link|img|iframe|script)\b[^>]*tiktok/i, file);
-  }
-});
-
-for (const file of pixelPages) {
-  const nb = file.endsWith(".no.html");
-  const [yes, no, again] = nb ? ["Godta", "Avvis", "Informasjonskapsler"] : ["Accept", "Decline", "Cookies"];
-  test(file + " asks TikTok for nothing before a yes, and nothing after a no", () => {
-    const first = visit(file);
-    assert.ok(first.banner());
-    first.storeLink();
-    assert.deepEqual(first.requested, []);
-    first.press(no);
-    first.storeLink();
-    assert.equal(first.store.value, "denied");
-    assert.deepEqual(first.requested, []);
-    assert.deepEqual(first.calls(), ["holdConsent"]);
-
-    const later = visit(file, "denied");
-    assert.ok(!later.banner());
-    later.storeLink();
-    assert.deepEqual(later.requested, []);
-    assert.deepEqual(later.calls(), ["holdConsent"]);
-  });
-
-  test(file + " loads the pixel once after a yes, and again on a later visit", () => {
-    const first = visit(file);
-    first.press(yes);
-    assert.equal(first.store.value, "granted");
-    assert.equal(first.requested.length, 1);
-    assert.match(first.requested[0], /^https:\/\/analytics\.tiktok\.com\/i18n\/pixel\/events\.js\?sdkid=[A-Z0-9]+&lib=ttq$/);
-    assert.deepEqual(first.calls(), ["holdConsent", "page", "grantConsent"]);
-    first.press(again);
-    first.press(yes);
-    assert.equal(first.requested.length, 1);
-
-    const later = visit(file, "granted");
-    assert.ok(!later.banner());
-    assert.equal(later.requested.length, 1);
-    assert.deepEqual(later.calls(), ["holdConsent", "page", "grantConsent"]);
-    later.storeLink();
-    assert.equal(later.calls().at(-1), "track");
-  });
-
-  test(file + " stops when a yes is changed to a no", () => {
-    const visitor = visit(file, "granted");
-    visitor.press(again);
-    visitor.press(no);
-    assert.equal(visitor.store.value, "denied");
-    assert.equal(visitor.calls().at(-1), "revokeConsent");
-    assert.deepEqual(visit(file, visitor.store.value).requested, []);
-  });
-}
 
 test("the help pages give the menu paths the app has", () => {
   const paths = {
@@ -152,29 +53,62 @@ test("the new pages have an icon, a canonical address, a language pair and a sha
   }
 });
 
-// Hosts that must never be contacted before consent (or at all): CDNs, font services, badges, other trackers.
-const FOREIGN = /unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|applemediaservices\.com|jsdelivr|cdnjs|googletagmanager|google-analytics|facebook\.net|connect\.facebook/i;
+// Nothing on this site may be fetched from anyone else. An exception needs its own line and reason here.
 const SITE = "lommestjerner.no";
+// Addresses our scripts may contain without fetching them: App Store links and the SVG namespace.
+const ONLY_NAMED = ["apps.apple.com", "www.w3.org"];
+const TIKTOK = /tiktok\.com|tiktokcdn|\bttq\b|TiktokAnalyticsObject|pixel\/events\.js|ofhPixel|ofh-cookie-/i;
+const hostOf = url => /^\s*(?:(?:https?|wss?):)?\/\/([^/?#\s]+)/i.exec(url)?.[1].toLowerCase();
+const foreign = url => { const host = hostOf(url); return !!host && host !== SITE; };
 
-test("no page loads anything from another host before consent", () => {
-  const scripts = readdirSync(".").filter(file => /\.(js|css)$/.test(file));
-  for (const file of [...pages, ...scripts, "design/tokens/fonts.css"]) assert.doesNotMatch(read(file), FOREIGN, file);
-  for (const file of pages) {
-    const html = read(file);
-    // Every tag that makes the browser fetch something must point to this site.
-    for (const [tag] of html.matchAll(/<(?:script|link|img|iframe|video|audio|source|embed|object|input)\b[^>]*>/gi)) {
-      if (/rel="(?:canonical|alternate)"/.test(tag)) continue;
-      for (const [, url] of tag.matchAll(/\s(?:src|href|poster|data|srcset)="([^"]+)"/gi)) {
-        const host = /^(?:https?:)?\/\/([^/]+)/i.exec(url)?.[1];
-        assert.ok(!host || host === SITE, file + ": " + tag.slice(0, 120));
-      }
+const cssLoads = text => [
+  ...[...text.matchAll(/url\(\s*(?:&quot;|['"])?([^'")\s&]+)/gi)].map(match => match[1]),
+  ...[...text.matchAll(/@import\s+['"]([^'"]+)/gi)].map(match => match[1]),
+].filter(foreign);
+
+const scriptLoads = text => [...text.matchAll(/(?:https?:|wss?:)?\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/gi)]
+  .filter(({ 0: url, index }) => /^[hw]/i.test(url) || /['"`]/.test(text[index - 1] ?? ""))
+  .map(match => match[0]).filter(url => foreign(url) && !ONLY_NAMED.includes(hostOf(url)));
+
+function htmlLoads(html) {
+  const found = cssLoads(html);
+  for (const [, attributes, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi))
+    if (!/application\/ld\+json/i.test(attributes)) found.push(...scriptLoads(code));
+  for (const [tag, name] of html.matchAll(/<([a-z][\w-]*)\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi)) {
+    // Links the visitor presses, and addresses search engines read, fetch nothing by themselves.
+    if (/^(?:a|area)$/i.test(name) || (/^link$/i.test(name) && /\brel="(?:canonical|alternate)"/i.test(tag))) continue;
+    for (const [, attribute, a, b, c] of tag.matchAll(/\s(src|href|xlink:href|poster|data|srcset|imagesrcset|background|action|formaction)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi)) {
+      const value = a ?? b ?? c;
+      found.push(...(/srcset/i.test(attribute) ? value.split(",") : [value]).filter(foreign));
     }
-    for (const [, url] of html.matchAll(/url\(\s*['"]?(https?:\/\/[^'")]+)/gi)) assert.ok(url.includes("//" + SITE + "/"), file + ": " + url);
-    assert.doesNotMatch(html, /@import\s+(?:url\()?['"]?https?:/i, file);
-    // The only script that ever adds a script tag from elsewhere is the consent-gated TikTok pixel.
-    const outside = html.replace(/<!-- TikTok Pixel Code Start -->\s*<script>[\s\S]*?<\/script>/, "");
-    assert.doesNotMatch(outside, /analytics\.tiktok\.com/, file);
   }
+  return found;
+}
+
+test("no page loads anything from another domain, or mentions a TikTok script", () => {
+  const inFolder = (folder, pattern) => readdirSync(folder, { recursive: true }).map(String).filter(file => pattern.test(file)).map(file => folder + "/" + file);
+  const styles = [...readdirSync(".").filter(file => file.endsWith(".css")), ...inFolder("design", /\.css$/)];
+  const scripts = [...readdirSync(".").filter(file => /\.jsx?$/.test(file)), "export/audit.js"];
+  const html = [...pages, "export/export-frame.html"];
+  assert.ok(pages.length > 20 && styles.length >= 4 && scripts.length >= 5);
+  for (const [files, loads] of [[html, htmlLoads], [styles, cssLoads], [scripts, scriptLoads]]) {
+    for (const file of files) {
+      assert.deepEqual(loads(read(file)), [], file);
+      assert.doesNotMatch(read(file), TIKTOK, file);
+    }
+  }
+});
+
+test("the check above notices every common way to load from another domain", () => {
+  for (const bad of ['<script src="https://x.example/a.js"></script>', "<script async src='//x.example/a.js'></script>", "<img src=https://x.example/a.png>",
+    '<link rel="stylesheet" href="https://x.example/a.css">', '<link rel="preconnect" href="https://x.example">', '<iframe src="https://x.example"></iframe>',
+    '<img srcset="a.png 1x, https://x.example/a.png 2x">', '<div style="background:url(https://x.example/a.png)"></div>', "<style>@import 'https://x.example/a.css';</style>",
+    '<style>@font-face{src:url("//x.example/a.woff2")}</style>', '<script>fetch("https://x.example/")</script>', "<script>s.src='//x.example/a.js'</script>",
+    '<script src="https://lommestjerner.no.x.example/a.js"></script>', '<form action="https://x.example/"></form>'])
+    assert.equal(htmlLoads(bad).length, 1, bad);
+  for (const good of ['<a href="https://apps.apple.com/app/x">App Store</a>', '<link rel="canonical" href="https://lommestjerner.no/">', '<img src="icon.png">',
+    '<script type="application/ld+json">{"@context":"https://schema.org"}</script>', "<script>// see http or a // comment.here\n</script>"])
+    assert.deepEqual(htmlLoads(good), [], good);
 });
 
 test("the old pages use the site's own fonts, and support.js its own React", () => {

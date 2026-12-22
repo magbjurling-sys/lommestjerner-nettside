@@ -1,25 +1,21 @@
 // The privacy policy says the same thing at the top as in its sections, in both languages.
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const read = file => readFileSync(file, "utf8");
 const POLICY = { en: "privacy.html", nb: "privacy.no.html" };
 
-// nettside-ci-01: the top must not promise "no tracking" while section 7 describes the TikTok pixel.
-test("the top of the privacy policy says the app does not track and the website pixel needs a yes", () => {
-  const wanted = {
-    en: ["The app does not track you. The website uses the TikTok pixel only if you say yes.",
-      "The app shows no ads and does not track you. The website uses the TikTok pixel only if you say yes (see section 7)."],
-    nb: ["Appen sporer deg ikke. Nettsiden bruker TikTok-pikselen bare hvis du sier ja.",
-      "Appen viser ingen annonser og sporer deg ikke. Nettsiden bruker TikTok-pikselen bare hvis du sier ja (se punkt 7)."],
-  };
-  for (const [lang, file] of Object.entries(POLICY)) {
+// nettside-ci-01: the top must not promise more than the sections do. The pixel and its banner are gone.
+test("the privacy policy says the app does not track, and the page itself has no pixel or banner", () => {
+  for (const [file, sentence] of [[POLICY.en, "The app does not track you."], [POLICY.nb, "Appen sporer deg ikke."]]) {
     const html = read(file);
-    for (const sentence of wanted[lang]) assert.equal(html.split(sentence).length - 1, 1, file + ": " + sentence);
+    assert.equal(html.split(sentence).length - 1, 1, file + ": " + sentence);
     assert.doesNotMatch(html, /advertising or tracking|annonsering eller sporing/, file);
-    // Section 7 still describes the pixel and the consent banner.
-    assert.match(html, lang === "en" ? /uses the <strong[^>]*>TikTok Pixel<\/strong>/ : /bruker <strong[^>]*>TikTok Pixel<\/strong>/, file);
+    assert.doesNotMatch(html, /\bttq\b|ofh-consent|ofh-cookie|localStorage|document\.cookie/, file);
+    // The only scripts are the menu and the cleanup after the old pixel.
+    const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map(match => match[0]).sort();
+    assert.deepEqual(scripts, ['<script defer src="meny.js">', '<script defer src="rydd-piksel.js">'], file);
   }
 });
 
@@ -36,4 +32,37 @@ test("tips and reminders are dated to 3.12, the version that brought them", () =
     assert.ok(v312 > 0 && at > v312 && at < v310, file + ": the line belongs to the 3.12 entry");
     assert.equal(html.split(line).length - 1, 1, file);
   }
+});
+
+const plain = file => read(file).slice(read(file).indexOf("<body")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const section = (file, number) => {
+  const body = plain(file), at = body.indexOf(" " + number + ". ");
+  return body.slice(at, body.indexOf(" " + (number + 1) + ". ", at));
+};
+
+// P14 part 1: the public pages must not promise more than we can keep.
+test("no page mentions TikTok, and the policy says the website has no tracking", () => {
+  for (const file of readdirSync(".").filter(name => name.endsWith(".html"))) assert.doesNotMatch(read(file), /tiktok/i, file);
+  assert.ok(section(POLICY.en, 7).includes("The website lommestjerner.no has no tracking."));
+  assert.ok(section(POLICY.nb, 7).includes("Nettsiden lommestjerner.no har ingen sporing."));
+  for (const file of [POLICY.en, POLICY.nb]) assert.doesNotMatch(plain(file), /website analytics|nettstedsanalyse/i, file);
+});
+
+test("the policy names every company that receives data, and when Venmo and PayPal do", () => {
+  for (const file of [POLICY.en, POLICY.nb]) {
+    const sharing = section(file, 8);
+    for (const name of ["Google", "Apple", "TelemetryDeck", "Venmo", "PayPal", "Domeneshop", "GitHub"]) assert.ok(sharing.includes(name), file + ": " + name);
+    assert.doesNotMatch(sharing, /only share data|deler kun/, file);
+  }
+  assert.ok(section(POLICY.en, 8).includes("Venmo and PayPal receive the recipient and the amount when a parent taps"));
+  assert.ok(section(POLICY.en, 8).includes("Venmo also receives the note"));
+  assert.ok(section(POLICY.nb, 8).includes("Venmo og PayPal får mottakeren og beløpet når en forelder trykker"));
+  assert.ok(section(POLICY.nb, 8).includes("Venmo får også notatet"));
+});
+
+test("promises we cannot keep are gone from every page", () => {
+  const gone = /within 30 days|innen 30 dager|7 to 10 years|7 til 10 år|pass on your request|forespørselen din videre|your devices and the codes|enhetene dine og kodene|age and gender|alder og kjønn|pseudonym|optionally Google Calendar/i;
+  for (const file of readdirSync(".").filter(name => name.endsWith(".html"))) assert.doesNotMatch(read(file), gone, file);
+  assert.ok(section(POLICY.en, 5).includes("Sign-in (Firebase Authentication) is processed in the United States."));
+  assert.ok(section(POLICY.nb, 5).includes("Innlogging (Firebase Authentication) behandles i USA."));
 });

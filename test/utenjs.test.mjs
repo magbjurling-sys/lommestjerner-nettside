@@ -25,8 +25,8 @@ test("the pages carry their text in the HTML, not in a template script", () => {
 
 test("the privacy policy shows all twelve sections without JavaScript", SLOW, () => {
   const headings = {
-    "privacy.html": ["1. Who controls your data", "3. What we collect and why", "7. Cookies and website analytics", "9. Data retention and deletion", "12. Contact"],
-    "privacy.no.html": ["1. Hvem som kontrollerer dataene dine", "3. Hva vi samler inn og hvorfor", "7. Informasjonskapsler og nettstedsanalyse", "9. Lagring og sletting av data", "12. Kontakt"],
+    "privacy.html": ["1. Who controls your data", "3. What we collect and why", "7. The website", "9. Data retention and deletion", "12. Contact"],
+    "privacy.no.html": ["1. Hvem som kontrollerer dataene dine", "3. Hva vi samler inn og hvorfor", "7. Nettsiden", "9. Lagring og sletting av data", "12. Kontakt"],
   };
   for (const [file, wanted] of Object.entries(headings)) {
     const doc = withoutScripts(file);
@@ -36,8 +36,8 @@ test("the privacy policy shows all twelve sections without JavaScript", SLOW, ()
     for (const heading of wanted) assert.ok(h2.includes(heading), file + ": " + heading);
     const body = text(doc.body);
     for (const piece of file.endsWith(".no.html")
-      ? ["Noema Holdings AS", "TikTok Pixel", "TelemetryDeck", "post@ourfamilyhub.no", "Sist oppdatert: desember 2026"]
-      : ["Noema Holdings AS", "TikTok Pixel", "TelemetryDeck", "post@ourfamilyhub.no", "Last updated: December 2026"])
+      ? ["Noema Holdings AS", "TelemetryDeck", "post@ourfamilyhub.no", "Sist oppdatert: 22. desember 2026"]
+      : ["Noema Holdings AS", "TelemetryDeck", "post@ourfamilyhub.no", "Last updated: December 22, 2026"])
       assert.ok(body.includes(piece), file + ": " + piece);
     assert.ok(doc.querySelectorAll('a[href="mailto:post@ourfamilyhub.no"]').length >= 2, file);
   }
