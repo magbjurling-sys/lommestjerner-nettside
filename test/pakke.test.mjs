@@ -43,11 +43,11 @@ test("the new pages have an icon, a canonical address, a language pair and a sha
       assert.equal(one(/<meta property="og:description" content="([^"]+)">/g), text);
       assert.equal(one(/<meta name="twitter:description" content="([^"]+)">/g), text);
       assert.equal(one(/<meta property="og:url" content="([^"]+)">/g), url(file));
-      assert.equal(one(/<meta property="og:image" content="([^"]+)">/g), site + "icon.png");
-      assert.equal(one(/<meta name="twitter:image" content="([^"]+)">/g), site + "icon.png");
+      assert.equal(one(/<meta property="og:image" content="([^"]+)">/g), site + (file === nb ? "deling-nb.jpg" : "deling-en.jpg"));
+      assert.equal(one(/<meta name="twitter:image" content="([^"]+)">/g), site + (file === nb ? "deling-nb.jpg" : "deling-en.jpg"));
       assert.equal(one(/<meta property="og:site_name" content="([^"]+)">/g), file === nb ? "Lommestjerner" : "MyStellation");
       assert.equal(one(/<meta property="og:type" content="([^"]+)">/g), "website");
-      assert.equal(one(/<meta name="twitter:card" content="([^"]+)">/g), "summary");
+      assert.equal(one(/<meta name="twitter:card" content="([^"]+)">/g), "summary_large_image");
     }
   }
 });
@@ -180,11 +180,26 @@ test("nothing on the site shows or promises the old app", () => {
     const html = read(file);
     assert.doesNotMatch(html, /<video|\.mp4|href="[^"]*howto\.html|#videoer/i, file);
     assert.doesNotMatch(html, /StarTap|Apple TV|spilleautomat|slot machine|14 dager med alt|14 days with|Dagens spørsmål|Question of the Day/i, file);
-    for (const [, image] of html.matchAll(/(?:src|data-photo)="(nettside-bilder\/[^"]+)"/g)) { used.add(image); assert.ok(existsSync(image), file + ": " + image); }
+    for (const [, image] of html.matchAll(/src="(nettside-bilder\/[^"]+)"/g)) { used.add(image); assert.ok(existsSync(image), file + ": " + image); }
     // Each language shows screenshots in its own language.
     const nb = /<html lang="nb"/.test(html);
-    for (const [, lang] of html.matchAll(/nettside-bilder\/3\.9\/(nb|en)-/g)) assert.equal(lang, nb ? "nb" : "en", file);
+    for (const [, lang] of html.matchAll(/nettside-bilder\/3\.12\/(nb|en)-/g)) assert.equal(lang, nb ? "nb" : "en", file);
   }
-  const shipped = readdirSync("nettside-bilder/3.9").map(name => "nettside-bilder/3.9/" + name).sort();
+  const shipped = readdirSync("nettside-bilder/3.12").map(name => "nettside-bilder/3.12/" + name).sort();
   assert.deepEqual([...used].sort(), shipped, "no unused screenshots");
+});
+
+// Audit 23.12.2026: pictures are real, sized (no jump while loading) and described; nothing stands in for a screenshot.
+test("every picture has a size, a description and a file", () => {
+  for (const file of pages) {
+    const html = read(file);
+    assert.doesNotMatch(html, /ofh-example|data-photo/, file);
+    assert.match(html, /<link rel="icon" href="\/?icon\.png">|http-equiv="refresh"/, file);
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      assert.match(tag, /\swidth="\d+"/, file + ": " + tag);
+      assert.match(tag, /\sheight="\d+"/, file + ": " + tag);
+      assert.match(tag, /\salt="/, file + ": " + tag);
+      if (tag.includes("nettside-bilder/")) assert.match(tag, /alt="[^"]{8,}"/, file + ": " + tag);
+    }
+  }
 });

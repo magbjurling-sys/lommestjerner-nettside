@@ -133,23 +133,14 @@ header > div > a { flex-shrink: 0; min-height: var(--ofh-tap) }
   box-shadow: 0 0 0 1px rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.07), 0 34px 80px rgba(0,0,0,.55);
   border-radius: 50px;
 }
-.ofh-phone img, .ofh-tablet img { width: 100% }
+.ofh-phone img, .ofh-tablet img { display: block; width: 100%; height: auto }
 .ofh-phone > * { border-radius: 41px }
 .ofh-tablet { border-radius: var(--ofh-radius-2xl) }
 .ofh-tablet > * { border-radius: 19px }
-.ofh-example {
-  display: grid;
-  place-items: center;
-  gap: 10px;
-  padding: 24px 16px;
-  font-size: .93rem;
-  text-align: center;
-  color: var(--ofh-text-soft);
-  background: linear-gradient(155deg,var(--ofh-bg-mid),var(--ofh-bg-purple) 40%,var(--ofh-bg-deep));
-}
-.ofh-example > span:first-child { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ofh-gold) }
-.ofh-example > span[aria-hidden] { font-size: 2.6rem }
-.ofh-example strong { color: var(--ofh-text); font: 600 1.35rem/1.2 var(--ofh-font-display) }
+.ofh-shots { display: grid; grid-template-columns: repeat(3,minmax(0,260px)); gap: 28px; justify-content: center; margin: 0 auto 40px }
+.ofh-shots figure { margin: 0; text-align: center }
+.ofh-shots figcaption { margin-top: 14px; font-weight: 700; color: var(--ofh-text) }
+@media (max-width: 720px) { .ofh-shots { grid-template-columns: minmax(0,280px) } }
 .ofh-cashout { position: absolute; top: 16px; right: 18px }
 .ofh-pay { color: var(--ofh-bg-base); font-size: .9rem; font-weight: 700 }
 .ofh-blink { max-width: 860px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center }

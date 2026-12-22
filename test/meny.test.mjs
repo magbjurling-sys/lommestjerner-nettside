@@ -15,7 +15,7 @@ const parse = file => parsed.get(file) ?? parsed.set(file, new JSDOM(read(file))
 const SLOW = { timeout: 60000 };
 
 test("every menu button is a button with its state and a label in the page's language", SLOW, () => {
-  assert.equal(withMenu.length, 26, String(withMenu.length));
+  assert.equal(withMenu.length, 27, String(withMenu.length));
   for (const file of withMenu) {
     const html = read(file);
     const doc = parse(file);
@@ -87,6 +87,6 @@ test("without JavaScript the header never hides the links", SLOW, () => {
   for (const file of withMenu.filter(name => read(name).includes('src="meny.js"'))) {
     const doc = parse(file);
     assert.ok(!doc.querySelector("header").classList.contains("ofh-ready"), file);
-    assert.ok(doc.querySelectorAll("#ofh-nav a").length >= 8, file);
+    assert.ok(doc.querySelectorAll("#ofh-nav a").length >= (file === "terms.html" ? 7 : 8), file); // terms.html has one language
   }
 });

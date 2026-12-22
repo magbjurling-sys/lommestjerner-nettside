@@ -59,26 +59,6 @@ test("the contact address stays post@ourfamilyhub.no", () => {
     for (const [, mail] of read(file).matchAll(/mailto:([^"?]+)/g)) assert.equal(mail, "post@ourfamilyhub.no", file);
 });
 
-test("photos load on lommestjerner.no", () => {
-  for (const hostname of ["lommestjerner.no", "www.lommestjerner.no"]) {
-    const loaded = [];
-    const element = () => ({ addEventListener() {}, setAttribute() {}, getAttribute() { return "false"; }, contains() { return false; }, focus() {}, classList: { add() {} }, style: {} });
-    const example = { dataset: { photo: "nettside-bilder/x.png", alt: "x" }, replaceWith() {} };
-    const byId = { "ofh-burger": element(), "ofh-nav": element(), "ofh-prog": element() };
-    const document = {
-      querySelector: () => element(),
-      querySelectorAll: () => [example],
-      getElementById: id => byId[id],
-      documentElement: { scrollHeight: 2, clientHeight: 1, scrollTop: 0 },
-      addEventListener() {}
-    };
-    const window = { matchMedia: () => ({ addEventListener() {} }), addEventListener() {} };
-    class Image { addEventListener() {} set src(value) { loaded.push(value); } }
-    vm.runInNewContext(read("landing.js"), { document, window, Image, location: { hostname } });
-    assert.deepEqual(loaded, ["nettside-bilder/x.png"], hostname);
-  }
-});
-
 // Norwegian at the root: lommestjerner.no/ is the Norwegian front page, the English one is index.en.html.
 const urlOf = file => SITE + (file === "index.html" ? "" : file);
 const fileOf = url => url === SITE ? "index.html" : url.slice(SITE.length);

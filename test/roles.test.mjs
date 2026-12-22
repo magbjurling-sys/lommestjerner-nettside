@@ -86,12 +86,12 @@ for (const file of ["min-plan.html","my-plan.html"]) {
     assert.equal(app.focused.length,0);
     app.tap("pick-0"); app.on("ada","ada"); app.has(say("«Jeg vil på kino på fredag. Kan jeg vaske begge syklene?»","“I want to go to the movies on Friday. Can I wash both bikes?”"),say("Før fredag","Before Friday"));
     assert.equal(app.focused.at(-1),"title");
-    app.tap("send"); app.on("ada","dad"); app.has(say("Venter på en voksen","Waiting for an adult"));
+    app.tap("send"); app.on("ada","dad"); app.has(say("Venter på en voksen","Waiting for a grown-up"));
     app.tap("switch"); app.on("dad","dad"); app.has(say("Ada foreslår","Ada suggests"),bikes,say("Avtal 2 stjerner","Agree on 2 stars"),say("Stjernene gis etterpå.","The stars come afterwards."));
     app.tap("agree"); app.on("dad","ada"); app.both(6);
     app.tap("switch"); app.on("ada","ada"); app.has(say("2 stjerner for jobben","2 stars for the job"),say("Pappas løfte","Dad’s promise"),say("Meld ferdig","Mark as done"));
     app.tap("finish"); app.on("ada","dad"); app.both(6);
-    app.has(say("Venter på en voksen","Waiting for an adult"),say("Du har fortsatt 6 stjerner.","You still have 6 stars."),say("2 stjerner venter","2 stars waiting"));
+    app.has(say("Venter på en voksen","Waiting for a grown-up"),say("Du har fortsatt 6 stjerner.","You still have 6 stars."),say("2 stjerner venter","2 stars waiting"));
     app.tap("switch"); app.on("dad","dad"); app.has(say("Ada er ferdig","Ada is done"),bikes,say("Godkjenn og gi 2 stjerner","Approve and give 2 stars"));
     app.tap("approve"); app.on("dad","dad"); app.both(8);
     app.has(say("Løftet ditt","Your promise"),say("Ikke ennå","Not yet"));

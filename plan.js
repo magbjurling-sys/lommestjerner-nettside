@@ -53,8 +53,8 @@ const T = nb ? {
   fixForm:['Svar til Ada','Hva <em>mangler?</em>', n => 'Ada får samme jobb tilbake. Den gir fortsatt '+stars(n)+'.'], fixLabel:'Beskjed til Ada', fixText:'Kan du se over én gang til?', sendBack:'Send tilbake til Ada',
   reached:['Jobben er godkjent','Ada er <em>i mål</em>','Nå gjenstår løftet ditt. Du bestiller billettene selv.'], keep:'Jeg har holdt løftet', notYet:'Ikke ennå',
   later2:'Greit. Ada ser at løftet gjenstår.', keptAdult:'Løftet er krysset av. Ada ser det på sin skjerm.', nothing:'Prøven bestiller ingenting og sender ingen penger.',
-  info:'For voksne · Prøven bruker eksempeldata og følger ikke med inn i appen. Faste rutiner holdes utenfor slike avtaler.', setup:'Regler, pris og oppsett', setupHref:'guide.no.html#parent',
-  privacy:'Personvern', privacyHref:'https://lommestjerner.no/privacy.no.html', store:'Se dagens app i App Store', storeHref:'https://apps.apple.com/no/app/ourfamilyhub/id6775283053', storeName:'Lommestjerner het tidligere OurFamilyHub.',
+  info:'For voksne · Prøven bruker eksempeldata og følger ikke med inn i appen. Faste rutiner holdes utenfor slike avtaler.', setup:'Slik setter dere opp appen', setupHref:'guide.no.html#parent',
+  privacy:'Personvern', privacyHref:'https://lommestjerner.no/privacy.no.html', store:'Last ned appen i App Store', storeHref:'https://apps.apple.com/app/id6775283053', storeName:'Lommestjerner het tidligere OurFamilyHub.',
   blink:'Blink på Adas skjerm', faces:{face:'Med ansikt', mark:'Uten ansikt', hide:'Skjul'}
 } : {
   screen:{child:'Ada’s screen', adult:'Dad’s screen'},
@@ -69,7 +69,7 @@ const T = nb ? {
   ownHint:'Write another job', ownUse:'Use my idea', ownRule:'Leave out names, addresses and phone numbers.',
   empty:'Write something first.', used:'Dad has already answered that one. Pick another job.',
   ready:['My idea','Ask <em>Dad</em>','Nothing is agreed yet. Dad will answer your suggestion.'], send:'Send suggestion', other:'Pick another job',
-  wait:['My plan','Waiting for <em>an adult</em>'], waitSent:'Your suggestion is sent. Dad will answer it.',
+  wait:['My plan','Waiting for <em>a grown-up</em>'], waitSent:'Your suggestion is sent. Dad will answer it.',
   waitDone:n => 'Dad is checking the job. You still have '+stars(n)+'.', sentFlag:'Suggestion sent', doneFlag:'Marked as done',
   offer:['New suggestion','Dad suggests <em>a change</em>','Nothing is agreed until you say yes.'], youAsked:'You suggested', dadOffers:'Dad suggests', accept:'Accept the change', another:'Suggest something else',
   declined:['Dad’s answer','Not <em>this job</em>', n => 'You still have '+stars(n)+'. What else could you suggest?'],
@@ -88,10 +88,10 @@ const T = nb ? {
   waitAda:['Nothing to do now','Waiting for <em>Ada</em>'], adaOffer:'Ada can see your change and will answer it herself.', adaDeclined:'Ada has your answer and can suggest something else.', adaWorks:'Ada does the job and tells you when she’s done.', adaFixes:'Ada has the same job back, with your note.', adaMore:'The job is approved. Ada can suggest one more.',
   check:['Ready to check','Is the job <em>done?</em>', (from,to) => 'Check the job first. When you approve, Ada goes from '+from+' to '+stars(to)+'.'], adaDone:'Ada is done', agreed:n => stars(n)+' agreed', approve:n => 'Approve and give '+stars(n), fix:'Ask for a fix',
   fixForm:['Answer Ada','What’s <em>missing?</em>', n => 'Ada gets the same job back. It’s still worth '+stars(n)+'.'], fixLabel:'Note to Ada', fixText:'Can you take one more look?', sendBack:'Send back to Ada',
-  reached:['Chore approved','Ada <em>made it</em>','Your promise is next. You order the tickets yourself.'], keep:'I kept my promise', notYet:'Not yet',
+  reached:['Job approved','Ada <em>made it</em>','Your promise is next. You order the tickets yourself.'], keep:'I kept my promise', notYet:'Not yet',
   later2:'OK. Ada can see that the promise is still open.', keptAdult:'Your promise is checked off. Ada can see it on her screen.', nothing:'This trial orders nothing and sends no money.',
-  info:'For parents · The trial uses example data and doesn’t carry over to the app. Regular routines stay outside deals like this.', setup:'Rules, pricing and setup', setupHref:'guide.html#parent',
-  privacy:'Privacy', privacyHref:'https://lommestjerner.no/privacy.html', store:'See today’s app on the App Store', storeHref:'https://apps.apple.com/app/id6775283053', storeName:'MyStellation was previously called OurFamilyHub.',
+  info:'For parents · The trial uses example data and doesn’t carry over to the app. Regular routines stay outside deals like this.', setup:'How to set up the app', setupHref:'guide.html#parent',
+  privacy:'Privacy', privacyHref:'https://lommestjerner.no/privacy.html', store:'Get the app on the App Store', storeHref:'https://apps.apple.com/app/id6775283053', storeName:'MyStellation was previously called OurFamilyHub.',
   blink:'Blink on Ada’s screen', faces:{face:'With a face', mark:'No face', hide:'Hide'}
 };
 

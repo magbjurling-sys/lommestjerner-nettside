@@ -117,8 +117,8 @@ for (const nb of [true, false]) {
   const html = read(file).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   test(file + " keeps parent sign-in separate from the child's code and approval", () => {
     const steps = nb
-      ? ["Gi telefonen til en forelder", "På sin egen iPhone", "Ja, jeg vil logge inn som forelder", "Koble barnets telefon", "Jeg har fått en kode", "Send til de voksne", "Bekreft avtalen", "sveiper barnet mot venstre", "fliser", "Venter på deg → Godkjenninger", "tilbake til I dag og velger «Godkjenn alle» nederst", "Eldre jobber uten dato"]
-      : ["Hand the phone to a parent", "On their own iPhone", "Yes, sign me in as a parent", "Link child’s phone", "I have a code", "Send to grown-ups", "Confirm the agreement", "child swipes left", "large tiles", "Waiting for you → Approvals", "go back to Today and tap “Approve all” at the bottom", "older jobs without a date"];
+      ? ["Gi telefonen til en forelder", "På sin egen iPhone", "Ja, jeg vil logge inn som forelder", "Koble barnets telefon", "Jeg har fått en kode", "Send til de voksne", "Avtal 3 stjerner", "sveiper barnet mot venstre", "fliser", "Venter på deg → Godkjenninger", "tilbake til I dag og velger «Godkjenn alle» nederst", "Eldre jobber uten dato"]
+      : ["Hand the phone to a parent", "On their own iPhone", "Yes, sign me in as a parent", "Link child’s phone", "I have a code", "Send to grown-ups", "Agree on 3 stars", "child swipes left", "large tiles", "Waiting for you → Approvals", "go back to Today and tap “Approve all” at the bottom", "older jobs without a date"];
     let cursor = 0;
     for (const phrase of steps) {
       const at = html.indexOf(phrase, cursor);

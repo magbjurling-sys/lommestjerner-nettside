@@ -31,13 +31,4 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   window.addEventListener("resize", updateProgress);
   updateProgress();
-
-  // The screenshots are part of the hosted site only. Leave the examples in place elsewhere.
-  if (!["lommestjerner.no", "www.lommestjerner.no", "ourfamilyhub.no", "www.ourfamilyhub.no"].includes(location.hostname)) return;
-  for (const example of document.querySelectorAll("[data-photo]")) {
-    const image = new Image();
-    image.alt = example.dataset.alt;
-    image.addEventListener("load", () => example.replaceWith(image));
-    image.src = example.dataset.photo;
-  }
 })();
