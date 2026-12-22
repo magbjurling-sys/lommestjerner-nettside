@@ -58,7 +58,7 @@ test("the deletion pages use the app's own labels and the privacy policy's own w
     const nb = policy.endsWith(".no.html");
     for (const piece of nb
       ? ["fjernes bare kontoen din, enhetene dine og kodene du har laget", "Slettede bilder kan ligge i Googles gjenopprettingslager i opptil 7 dager", "Vi behandler forespørsler innen 30 dager, med mindre lagring er lovpålagt", "Noema Holdings AS"]
-      : ["only your account, your devices and the codes you created are removed", "Deleted photos can stay in Google\\'s recovery storage for up to 7 days", "We handle requests within 30 days unless retention is required by law", "Noema Holdings AS"])
+      : ["only your account, your devices and the codes you created are removed", "Deleted photos can stay in Google's recovery storage for up to 7 days", "We handle requests within 30 days unless retention is required by law", "Noema Holdings AS"])
       assert.ok(read(policy).includes(piece), policy + ": " + piece + " (" + page + ")");
   }
 });

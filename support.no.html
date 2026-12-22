@@ -8,7 +8,6 @@
 <link rel="alternate" hreflang="nb" href="https://lommestjerner.no/support.no.html">
 <link rel="alternate" hreflang="en" href="https://lommestjerner.no/support.html">
 <link rel="alternate" hreflang="x-default" href="https://lommestjerner.no/support.html">
-<script src="./support.js"></script>
 <!-- TikTok Pixel Code Start -->
 <script>
 !function (w, d, t) {
@@ -80,10 +79,6 @@ document.addEventListener('click',function(e){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <link rel="stylesheet" href="design/tokens/fonts.css">
 <style>
 *{box-sizing:border-box}
@@ -91,7 +86,6 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:#F1ECFF;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#0B0A1F}
 a{text-decoration:none;color:inherit}
 img{display:block}
-@keyframes ofhDrift{0%{transform:translateY(8px) rotate(0deg)}50%{transform:translateY(-26px) rotate(12deg)}100%{transform:translateY(8px) rotate(0deg)}}
 
 /* ===== Responsiv / mobil ===== */
 #ofh-burger{display:none}
@@ -108,17 +102,13 @@ img{display:block}
   [style*="min-height:480px"]{min-height:auto !important}
   [style*="width:330px"],[style*="width:300px"]{width:86vw !important;max-width:330px}
 }
+summary::-webkit-details-marker{display:none}
+details[open] [data-plus]{transform:rotate(45deg)}
 </style>
-</helmet>
-
-<div id="ofh-prog" style="position:fixed;top:0;left:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,#FF7EA5,#FFC861);box-shadow:0 0 14px rgba(255,158,120,.6)"></div>
-
+</head>
+<body>
 <div style="position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 720px at 10% -10%,rgba(168,85,247,.20),transparent 60%),radial-gradient(1000px 620px at 102% 2%,rgba(255,197,61,.09),transparent 55%),radial-gradient(960px 820px at 50% 120%,rgba(236,72,153,.14),transparent 60%)"></div>
-<div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
-  <sc-for list="{{ floaties }}" as="fl" hint-placeholder-count="12">
-    <span style="position:absolute;left:{{ fl.l }}%;top:{{ fl.t }}%;font-size:{{ fl.s }}px;opacity:.13;animation:ofhDrift linear infinite;animation-duration:{{ fl.d }}s;animation-delay:{{ fl.dl }}s">{{ fl.g }}</span>
-  </sc-for>
-</div>
+
 
 <div style="position:relative;z-index:1">
 
@@ -153,7 +143,7 @@ img{display:block}
       <a href="mailto:post@ourfamilyhub.no" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#FF7EA5,#FFC861);color:#21122e;font-weight:700;font-size:.96rem;padding:13px 24px;border-radius:14px;box-shadow:0 10px 28px rgba(255,158,120,.35)">✉️ E-poststøtte</a>
     </section>
 
-    <div data-reveal="1" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:0 auto 32px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:0 auto 32px">
       <figure style="margin:0;text-align:center">
         <div style="border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.45)"><img src="nettside-bilder/3.9/nb-today.jpg" alt="I dag: Venter på deg" loading="lazy" style="width:100%"></div>
         <figcaption style="color:#8E86AE;font-size:.82rem;margin-top:10px">Godkjenn, avvis — eller «Godkjenn alle».</figcaption>
@@ -164,43 +154,212 @@ img{display:block}
       </figure>
     </div>
 
-    <div data-reveal="1" style="margin-bottom:14px">
+    <div style="margin-bottom:14px">
       <div style="font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#C79BFF;margin-bottom:10px;text-align:center">Hjelp og feilsøking</div>
       <h2 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.5px;margin:0;text-align:center">Vanlige spørsmål</h2>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
-      <sc-for list="{{ faqs }}" as="qa" hint-placeholder-count="12">
-        <div data-qa="1" data-reveal="1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
-          <button onClick="{{ toggle }}" style="width:100%;text-align:left;background:none;border:none;color:#F1ECFF;font-size:1rem;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
-            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">{{ qa.ic }}</span>
-            <span style="flex:1">{{ qa.q }}</span>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">⭐</span>
+            <span style="flex:1">Hvor ble det av OurFamilyHub?</span>
             <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
-          </button>
-          <div data-ans="1" style="max-height:0;overflow:hidden;transition:max-height .35s ease">
-            <div data-html="{{ qa.a }}" style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem"></div>
-          </div>
-        </div>
-      </sc-for>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Appen heter nå <strong style="color:#F1ECFF;font-weight:700">Lommestjerner</strong>. Det er samme app. Familien, stjernene og kjøpene dine følger med når du oppdaterer.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🤝</span>
+            <span style="flex:1">Hvordan lager barnet og jeg en avtale?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Barnet velger et mål og foreslår en jobb. Du kan si ja, foreslå en endring eller si nei med en forklaring. Foreslår du en endring, gjelder avtalen først når barnet har godtatt den. Stjernene kommer når jobben er gjort og du har godkjent.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🎬</span>
+            <span style="flex:1">Hva er et løfte?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Når du sier ja, kan du skrive hva du lover når målet er nådd, for eksempel å bestille kinobilletter. Løftet står på målet til du trykker <strong style="color:#F1ECFF;font-weight:700">Løftet er holdt</strong>. Appen bestiller og betaler ingenting.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🧭</span>
+            <span style="flex:1">Hvor ble det av Admin?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Fra versjon 3.9 har iPhone faner nederst: <strong style="color:#F1ECFF;font-weight:700">I dag</strong> (det som venter på deg, som godkjenninger og utbetalinger), <strong style="color:#F1ECFF;font-weight:700">Barna</strong> (stjerner, premie-stige og ukelønn per barn), <strong style="color:#F1ECFF;font-weight:700">Oppgaver</strong> og <strong style="color:#F1ECFF;font-weight:700">Familietavla</strong>. Alt annet ligger i <strong style="color:#F1ECFF;font-weight:700">Innstillinger</strong> bak tannhjulet øverst til høyre. En iPad som er koblet som familietavle med kode, har ingen foreldreinnstillinger. Dem åpner du på telefonen din.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">👶</span>
+            <span style="flex:1">Barnet mitt får ikke logget inn — hvordan fungerer det?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Barn har ikke kontoer eller passord. De vises som profiler på familietavla på iPaden. Barnet trykker rett og slett på navnet sitt — ingen innlogging nødvendig. Har barnet egen telefon, lager du en kode på din telefon under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Koble barnets telefon</span>. Barnet velger <strong style="color:#F1ECFF;font-weight:700">Jeg har fått en kode</strong> på sin telefon og skriver inn koden. Er barnets telefon logget inn som forelder, må du logge ut først under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Konto → Logg ut</span>. Trykk så <strong style="color:#F1ECFF;font-weight:700">Tilbake til rollevalg</strong> og velg <strong style="color:#F1ECFF;font-weight:700">Jeg har fått en kode</strong>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">📱</span>
+            <span style="flex:1">Jeg ser ikke familien min på iPaden</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Sjekk først at barna vises på telefonen din. Lag så en kode på telefonen under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Familietavle → Koble en familietavle</span>. Velg <strong style="color:#F1ECFF;font-weight:700">Familietavle</strong> på iPaden og skriv inn koden. Tavla trenger ingen Apple-ID.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">📲</span>
+            <span style="flex:1">Hvordan kobler jeg barnets egen telefon?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Gå til <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Koble barnets telefon</span> på din telefon og velg barnet. Barnet velger <strong style="color:#F1ECFF;font-weight:700">Jeg har fått en kode</strong> på sin telefon og skriver inn koden. Er barnets telefon logget inn som forelder, må du logge ut først under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Konto → Logg ut</span>. Trykk så <strong style="color:#F1ECFF;font-weight:700">Tilbake til rollevalg</strong> og velg <strong style="color:#F1ECFF;font-weight:700">Jeg har fått en kode</strong>. Barnet får fanene <strong style="color:#F1ECFF;font-weight:700">Meg</strong> (saldo, uttak, ukelønn og mål), <strong style="color:#F1ECFF;font-weight:700">Min dag</strong> og <strong style="color:#F1ECFF;font-weight:700">Familie</strong>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">👨‍👩‍👧</span>
+            <span style="flex:1">Hvordan inviterer jeg den andre forelderen?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Gå til <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Personer og enheter → Inviter en forelder</span> og del koden. Da ser dere de samme barna og kan godkjenne fra hver deres telefon.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">⭐</span>
+            <span style="flex:1">En stjerne forsvant / oppgaven vises rød</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">En rød oppgave ble <strong style="color:#F1ECFF;font-weight:700">avvist</strong> — den teller ikke før den er gjort på nytt og godkjent på nytt. Stjerner som <em>venter på godkjenning</em> teller heller ikke ennå (⏳-indikator). Barnet kan trykke oppgaven på nytt etter å ha fullført den, og du kan godkjenne den fra I dag-fanen på iPhone.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🏆</span>
+            <span style="flex:1">Trofeet dukket ikke opp selv om vi nådde målet</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Trofeer tildeles automatisk i det øyeblikket et barn passerer målet sitt. Dukker ikke et trofé opp med en gang, lukk og åpne appen på nytt for å laste inn siste status. Fortsatt borte? <a href="mailto:post@ourfamilyhub.no" style="color:#FF9FBC;font-weight:600">post@ourfamilyhub.no</a>, så ser vi på det.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">✏️</span>
+            <span style="flex:1">Hvordan endrer jeg et barns mål eller belønning?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">På iPhone: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Barna → velg barnet</span> → trykk <strong style="color:#F1ECFF;font-weight:700">Rediger</strong>. Du kan endre stjernemålet og belønningsteksten når som helst. Du kommer også til barnets side ved å trykke på barnet i I dag eller Familietavla.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">✅</span>
+            <span style="flex:1">Hvordan godkjenner eller avviser jeg en oppgave?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Når et barn trykker en oppgave på tavla eller egen telefon, går den til <em>venter</em>-status. På iPhone åpner du <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">I dag → Godkjenninger</span> under «Venter på deg» (et merke viser antallet). Godkjenn eller avvis hver enkelt med ett trykk, eller bruk <strong style="color:#F1ECFF;font-weight:700">Godkjenn alle</strong> nederst for å tømme hele listen på én gang. Når noe blir godkjent, feirer barnets telefon og tavla over hele skjermen. Avviste oppgaver vises røde og kan prøves på nytt samme dag.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🌅</span>
+            <span style="flex:1">Hva er Morgenrunden?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Morgenrunden er en rolig, felles innsjekk for hele familien. Barna sjekker inn etter hvert som de våkner, og går gjennom stegene du velger, ett om gangen. Runden gir <strong style="color:#F1ECFF;font-weight:700">ingen stjerner eller premier</strong> — den hjelper bare morgenen i gang. Slå den på og velg stegene i <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Morgenrunde</span>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🔒</span>
+            <span style="flex:1">Hvordan fjerner eller endrer jeg PIN-koden?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">På forelderens telefon går du til <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Familietavle → PIN-kode for innstillingene</span>. Der kan du velge en ny PIN-kode eller trykke <strong style="color:#F1ECFF;font-weight:700">Fjern PIN-kode</strong>. Face ID / Touch ID tilbys som et raskere alternativ. Du må være innlogget som forelder, så oppbevar koden trygt.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">📅</span>
+            <span style="flex:1">Familiekalenderen viser ikke hendelser</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Lommestjerner leser kalendere med navnet <strong style="color:#F1ECFF;font-weight:700">«Family»</strong> eller <strong style="color:#F1ECFF;font-weight:700">«Familie»</strong> fra iOS-kalenderen. Sjekk at: en kalender med ett av de navnene finnes i iOS Kalender-appen på iPaden; Lommestjerner har kalendertilgang i <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iOS Innstillinger → Personvern og sikkerhet → Kalendere</span>; og for Google Kalender at kontoen er lagt til i <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iOS Innstillinger → Kalender → Kontoer</span>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">☀️</span>
+            <span style="flex:1">Vær-widgeten fungerer ikke</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Vær leveres av Apple Vær og trenger posisjonstilgang: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iOS Innstillinger → Personvern og sikkerhet → Stedstjenester → Lommestjerner</span>. Den oppdateres av seg selv når tilgang er gitt.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">💳</span>
+            <span style="flex:1">Hvordan fungerer abonnement og betaling?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Alle kjøp håndteres av Apple via App Store-kontoen din. For å administrere, pause eller si opp: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iPhone Innstillinger → [Ditt navn] → Abonnementer → Lommestjerner</span>. Planen din ser du under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Abonnement</span> i appen. Hvis en betalt funksjon ikke er låst opp, prøv <strong style="color:#F1ECFF;font-weight:700">Gjenopprett kjøp</strong> i appen — det kan ta noen minutter å synkronisere.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🗑️</span>
+            <span style="flex:1">Hvordan sletter jeg kontoen min og familiedataene?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Du kan gjøre det selv i appen: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Innstillinger → Slett konto</span> fjerner kontoen din. Er du eneste forelder, slettes også alle familiedata. Er det en annen forelder igjen, blir familien værende hos den forelderen. Et abonnement hos Apple stopper ikke av dette, så det må du si opp i Apple-kontoen din. Du kan også slette et barns profil når som helst under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Barna → velg barnet → Rediger</span>. Foretrekker du e-post? Skriv til <a href="mailto:post@ourfamilyhub.no" style="color:#FF9FBC;font-weight:600">post@ourfamilyhub.no</a> med emnet «Slett kontoen min», så behandler vi det innen 30 dager. Steg for steg: <a href="delete-account.no.html" style="color:#FF9FBC;font-weight:600">Slett kontoen din</a>.</div>
+        </details>
+      
     </div>
 
     <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);margin:48px 0"></div>
 
-    <div data-reveal="1" style="margin-bottom:24px;text-align:center">
+    <div style="margin-bottom:24px;text-align:center">
       <div style="font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#C79BFF;margin-bottom:10px">Kom i gang</div>
       <h2 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.5px;margin:0">Raske tips for nye familier</h2>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <sc-for list="{{ tips }}" as="t" hint-placeholder-count="4">
-        <div data-reveal="1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
-          <div style="font-size:26px;margin-bottom:12px">{{ t.ic }}</div>
-          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">{{ t.h }}</h4>
-          <p style="margin:0;font-size:.9rem;color:#B6AED4">{{ t.d }}</p>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">➕</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">Legg til barna først</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">På iPhone åpner du Innstillinger (tannhjulet) → Legg til barn. Sett et stjernemål (f.eks. 10) og en belønning de vil elske.</p>
         </div>
-      </sc-for>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">📋</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">Standardrutiner er klare til bruk</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">Morgen- og kveldsrutiner er forhåndsutfylt. Slett det som ikke passer og legg til dine egne.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">🔒</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">Sett en PIN-kode</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">En 4-sifret PIN (eller Face ID) hindrer barn i å åpne innstillingene ved et uhell fra familietavla. Du finner den under Innstillinger → Familietavle → PIN-kode for innstillingene.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">🔌</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">La iPaden stå i lader</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">iPaden er alltid på — la den stå i lader og appen åpen, så barna alltid ser stjernebrettene sine.</p>
+        </div>
+      
     </div>
 
-    <div data-reveal="1" style="margin:40px 0 56px;display:flex;gap:22px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:30px 32px">
+    <div style="margin:40px 0 56px;display:flex;gap:22px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:30px 32px">
       <div style="font-size:38px;flex:none">✉️</div>
       <div>
         <h3 style="margin:0 0 6px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem">Trenger du fortsatt hjelp?</h3>
@@ -227,72 +386,5 @@ img{display:block}
   </footer>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:980,&quot;height&quot;:800}}">
-class Component extends DCLogic {
-  componentDidMount(){
-    this.io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';this.io.unobserve(e.target);}});},{threshold:.1});
-    document.querySelectorAll('[data-reveal]').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(22px)';el.style.transition='opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)';this.io.observe(el);});
-    this._prog=()=>{const h=document.documentElement;const b=document.getElementById('ofh-prog');if(b)b.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%';};
-    window.addEventListener('scroll',this._prog,{passive:true});this._prog();
-    document.querySelectorAll('[data-html]').forEach(el=>{ el.innerHTML = el.getAttribute('data-html'); });
-  }
-  componentWillUnmount(){window.removeEventListener('scroll',this._prog);if(this.io)this.io.disconnect();}
-  toggle(e){
-    const card = e.currentTarget.closest('[data-qa]');
-    if(!card) return;
-    const ans = card.querySelector('[data-ans]');
-    const plus = card.querySelector('[data-plus]');
-    const isOpen = card.getAttribute('data-open') === '1';
-    document.querySelectorAll('[data-qa]').forEach(c=>{
-      c.setAttribute('data-open','0');
-      const a=c.querySelector('[data-ans]'); if(a)a.style.maxHeight='0';
-      const p=c.querySelector('[data-plus]'); if(p)p.style.transform='none';
-    });
-    if(!isOpen){
-      card.setAttribute('data-open','1');
-      ans.style.maxHeight = ans.scrollHeight + 'px';
-      if(plus) plus.style.transform = 'rotate(45deg)';
-    }
-  }
-  renderVals(){
-    if(!this._floaties){const g=['⭐','✨','🌟','💫','🦊','🌙','🏆','💛'];this._floaties=Array.from({length:12},(_,i)=>({g:g[i%g.length],l:Math.floor(Math.random()*94)+2,t:Math.floor(Math.random()*92)+2,s:15+Math.floor(Math.random()*20),d:11+Math.floor(Math.random()*12),dl:-Math.floor(Math.random()*12)}));}
-    const k='style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF"';
-    const st='style="color:#F1ECFF;font-weight:700"';
-    const a='style="color:#FF9FBC;font-weight:600"';
-    const mail='<a href="mailto:post@ourfamilyhub.no" '+a+'>post@ourfamilyhub.no</a>';
-    return {
-      floaties:this._floaties,
-      toggle:(e)=>this.toggle(e),
-      faqs:[
-        {ic:'⭐',q:'Hvor ble det av OurFamilyHub?',a:'Appen heter nå <strong '+st+'>Lommestjerner</strong>. Det er samme app. Familien, stjernene og kjøpene dine følger med når du oppdaterer.'},
-        {ic:'🤝',q:'Hvordan lager barnet og jeg en avtale?',a:'Barnet velger et mål og foreslår en jobb. Du kan si ja, foreslå en endring eller si nei med en forklaring. Foreslår du en endring, gjelder avtalen først når barnet har godtatt den. Stjernene kommer når jobben er gjort og du har godkjent.'},
-        {ic:'🎬',q:'Hva er et løfte?',a:'Når du sier ja, kan du skrive hva du lover når målet er nådd, for eksempel å bestille kinobilletter. Løftet står på målet til du trykker <strong '+st+'>Løftet er holdt</strong>. Appen bestiller og betaler ingenting.'},
-        {ic:'🧭',q:'Hvor ble det av Admin?',a:'Fra versjon 3.9 har iPhone faner nederst: <strong '+st+'>I dag</strong> (det som venter på deg, som godkjenninger og utbetalinger), <strong '+st+'>Barna</strong> (stjerner, premie-stige og ukelønn per barn), <strong '+st+'>Oppgaver</strong> og <strong '+st+'>Familietavla</strong>. Alt annet ligger i <strong '+st+'>Innstillinger</strong> bak tannhjulet øverst til høyre. En iPad som er koblet som familietavle med kode, har ingen foreldreinnstillinger. Dem åpner du på telefonen din.'},
-        {ic:'👶',q:'Barnet mitt får ikke logget inn — hvordan fungerer det?',a:'Barn har ikke kontoer eller passord. De vises som profiler på familietavla på iPaden. Barnet trykker rett og slett på navnet sitt — ingen innlogging nødvendig. Har barnet egen telefon, lager du en kode på din telefon under <span '+k+'>Innstillinger → Koble barnets telefon</span>. Barnet velger <strong '+st+'>Jeg har fått en kode</strong> på sin telefon og skriver inn koden. Er barnets telefon logget inn som forelder, må du logge ut først under <span '+k+'>Innstillinger → Konto → Logg ut</span>. Trykk så <strong '+st+'>Tilbake til rollevalg</strong> og velg <strong '+st+'>Jeg har fått en kode</strong>.'},
-        {ic:'📱',q:'Jeg ser ikke familien min på iPaden',a:'Sjekk først at barna vises på telefonen din. Lag så en kode på telefonen under <span '+k+'>Innstillinger → Familietavle → Koble en familietavle</span>. Velg <strong '+st+'>Familietavle</strong> på iPaden og skriv inn koden. Tavla trenger ingen Apple-ID.'},
-        {ic:'📲',q:'Hvordan kobler jeg barnets egen telefon?',a:'Gå til <span '+k+'>Innstillinger → Koble barnets telefon</span> på din telefon og velg barnet. Barnet velger <strong '+st+'>Jeg har fått en kode</strong> på sin telefon og skriver inn koden. Er barnets telefon logget inn som forelder, må du logge ut først under <span '+k+'>Innstillinger → Konto → Logg ut</span>. Trykk så <strong '+st+'>Tilbake til rollevalg</strong> og velg <strong '+st+'>Jeg har fått en kode</strong>. Barnet får fanene <strong '+st+'>Meg</strong> (saldo, uttak, ukelønn og mål), <strong '+st+'>Min dag</strong> og <strong '+st+'>Familie</strong>.'},
-        {ic:'👨‍👩‍👧',q:'Hvordan inviterer jeg den andre forelderen?',a:'Gå til <span '+k+'>Innstillinger → Personer og enheter → Inviter en forelder</span> og del koden. Da ser dere de samme barna og kan godkjenne fra hver deres telefon.'},
-        {ic:'⭐',q:'En stjerne forsvant / oppgaven vises rød',a:'En rød oppgave ble <strong '+st+'>avvist</strong> — den teller ikke før den er gjort på nytt og godkjent på nytt. Stjerner som <em>venter på godkjenning</em> teller heller ikke ennå (⏳-indikator). Barnet kan trykke oppgaven på nytt etter å ha fullført den, og du kan godkjenne den fra I dag-fanen på iPhone.'},
-        {ic:'🏆',q:'Trofeet dukket ikke opp selv om vi nådde målet',a:'Trofeer tildeles automatisk i det øyeblikket et barn passerer målet sitt. Dukker ikke et trofé opp med en gang, lukk og åpne appen på nytt for å laste inn siste status. Fortsatt borte? '+mail+', så ser vi på det.'},
-        {ic:'✏️',q:'Hvordan endrer jeg et barns mål eller belønning?',a:'På iPhone: <span '+k+'>Barna → velg barnet</span> → trykk <strong '+st+'>Rediger</strong>. Du kan endre stjernemålet og belønningsteksten når som helst. Du kommer også til barnets side ved å trykke på barnet i I dag eller Familietavla.'},
-        {ic:'✅',q:'Hvordan godkjenner eller avviser jeg en oppgave?',a:'Når et barn trykker en oppgave på tavla eller egen telefon, går den til <em>venter</em>-status. På iPhone åpner du <span '+k+'>I dag → Godkjenninger</span> under «Venter på deg» (et merke viser antallet). Godkjenn eller avvis hver enkelt med ett trykk, eller bruk <strong '+st+'>Godkjenn alle</strong> nederst for å tømme hele listen på én gang. Når noe blir godkjent, feirer barnets telefon og tavla over hele skjermen. Avviste oppgaver vises røde og kan prøves på nytt samme dag.'},
-        {ic:'🌅',q:'Hva er Morgenrunden?',a:'Morgenrunden er en rolig, felles innsjekk for hele familien. Barna sjekker inn etter hvert som de våkner, og går gjennom stegene du velger, ett om gangen. Runden gir <strong '+st+'>ingen stjerner eller premier</strong> — den hjelper bare morgenen i gang. Slå den på og velg stegene i <span '+k+'>Innstillinger → Morgenrunde</span>.'},
-        {ic:'🔒',q:'Hvordan fjerner eller endrer jeg PIN-koden?',a:'På forelderens telefon går du til <span '+k+'>Innstillinger → Familietavle → PIN-kode for innstillingene</span>. Der kan du velge en ny PIN-kode eller trykke <strong '+st+'>Fjern PIN-kode</strong>. Face ID / Touch ID tilbys som et raskere alternativ. Du må være innlogget som forelder, så oppbevar koden trygt.'},
-        {ic:'📅',q:'Familiekalenderen viser ikke hendelser',a:'Lommestjerner leser kalendere med navnet <strong '+st+'>«Family»</strong> eller <strong '+st+'>«Familie»</strong> fra iOS-kalenderen. Sjekk at: en kalender med ett av de navnene finnes i iOS Kalender-appen på iPaden; Lommestjerner har kalendertilgang i <span '+k+'>iOS Innstillinger → Personvern og sikkerhet → Kalendere</span>; og for Google Kalender at kontoen er lagt til i <span '+k+'>iOS Innstillinger → Kalender → Kontoer</span>.'},
-        {ic:'☀️',q:'Vær-widgeten fungerer ikke',a:'Vær leveres av Apple Vær og trenger posisjonstilgang: <span '+k+'>iOS Innstillinger → Personvern og sikkerhet → Stedstjenester → Lommestjerner</span>. Den oppdateres av seg selv når tilgang er gitt.'},
-        {ic:'💳',q:'Hvordan fungerer abonnement og betaling?',a:'Alle kjøp håndteres av Apple via App Store-kontoen din. For å administrere, pause eller si opp: <span '+k+'>iPhone Innstillinger → [Ditt navn] → Abonnementer → Lommestjerner</span>. Planen din ser du under <span '+k+'>Innstillinger → Abonnement</span> i appen. Hvis en betalt funksjon ikke er låst opp, prøv <strong '+st+'>Gjenopprett kjøp</strong> i appen — det kan ta noen minutter å synkronisere.'},
-        {ic:'🗑️',q:'Hvordan sletter jeg kontoen min og familiedataene?',a:'Du kan gjøre det selv i appen: <span '+k+'>Innstillinger → Slett konto</span> fjerner kontoen din. Er du eneste forelder, slettes også alle familiedata. Er det en annen forelder igjen, blir familien værende hos den forelderen. Et abonnement hos Apple stopper ikke av dette, så det må du si opp i Apple-kontoen din. Du kan også slette et barns profil når som helst under <span '+k+'>Barna → velg barnet → Rediger</span>. Foretrekker du e-post? Skriv til '+mail+' med emnet «Slett kontoen min», så behandler vi det innen 30 dager. Steg for steg: <a href="delete-account.no.html" '+a+'>Slett kontoen din</a>.'}
-      ],
-      tips:[
-        {ic:'➕',h:'Legg til barna først',d:'På iPhone åpner du Innstillinger (tannhjulet) → Legg til barn. Sett et stjernemål (f.eks. 10) og en belønning de vil elske.'},
-        {ic:'📋',h:'Standardrutiner er klare til bruk',d:'Morgen- og kveldsrutiner er forhåndsutfylt. Slett det som ikke passer og legg til dine egne.'},
-        {ic:'🔒',h:'Sett en PIN-kode',d:'En 4-sifret PIN (eller Face ID) hindrer barn i å åpne innstillingene ved et uhell fra familietavla. Du finner den under Innstillinger → Familietavle → PIN-kode for innstillingene.'},
-        {ic:'🔌',h:'La iPaden stå i lader',d:'iPaden er alltid på — la den stå i lader og appen åpen, så barna alltid ser stjernebrettene sine.'}
-      ]
-    };
-  }
-}
-</script>
 </body>
 </html>

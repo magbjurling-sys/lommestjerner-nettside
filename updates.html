@@ -8,7 +8,6 @@
 <link rel="alternate" hreflang="nb" href="https://lommestjerner.no/updates.no.html">
 <link rel="alternate" hreflang="en" href="https://lommestjerner.no/updates.html">
 <link rel="alternate" hreflang="x-default" href="https://lommestjerner.no/updates.html">
-<script src="./support.js"></script>
 <!-- TikTok Pixel Code Start -->
 <script>
 !function (w, d, t) {
@@ -80,10 +79,6 @@ document.addEventListener('click',function(e){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <link rel="stylesheet" href="design/tokens/fonts.css">
 <style>
 *{box-sizing:border-box}
@@ -91,7 +86,6 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:#F1ECFF;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#0B0A1F}
 a{text-decoration:none;color:inherit}
 img{display:block}
-@keyframes ofhDrift{0%{transform:translateY(8px) rotate(0deg)}50%{transform:translateY(-26px) rotate(12deg)}100%{transform:translateY(8px) rotate(0deg)}}
 
 /* ===== Responsive / mobile ===== */
 #ofh-burger{display:none}
@@ -109,16 +103,10 @@ img{display:block}
   [style*="width:330px"],[style*="width:300px"]{width:86vw !important;max-width:330px}
 }
 </style>
-</helmet>
-
-<div id="ofh-prog" style="position:fixed;top:0;left:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,#FF7EA5,#FFC861);box-shadow:0 0 14px rgba(255,158,120,.6)"></div>
-
+</head>
+<body>
 <div style="position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 720px at 10% -10%,rgba(168,85,247,.20),transparent 60%),radial-gradient(1000px 620px at 102% 2%,rgba(255,197,61,.09),transparent 55%),radial-gradient(960px 820px at 50% 120%,rgba(236,72,153,.14),transparent 60%)"></div>
-<div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
-  <sc-for list="{{ floaties }}" as="fl" hint-placeholder-count="14">
-    <span style="position:absolute;left:{{ fl.l }}%;top:{{ fl.t }}%;font-size:{{ fl.s }}px;opacity:.12;animation:ofhDrift linear infinite;animation-duration:{{ fl.d }}s;animation-delay:{{ fl.dl }}s">{{ fl.g }}</span>
-  </sc-for>
-</div>
+
 
 <div style="position:relative;z-index:1">
 
@@ -160,29 +148,405 @@ img{display:block}
 
   <!-- ============ RELEASE NOTES ============ -->
   <section id="releases" style="max-width:1080px;margin:0 auto;padding:48px 24px">
-    <div data-reveal="1" style="max-width:700px;margin:0 auto 34px;text-align:center">
+    <div style="max-width:700px;margin:0 auto 34px;text-align:center">
       <div style="font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#C79BFF;margin-bottom:12px">Release notes</div>
       <h2 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.5px;margin:0 0 12px">What's new in MyStellation</h2>
       <p style="color:#B6AED4;font-size:1.05rem;margin:0">Here's the overview of everything released in the app. We update this page every time a new version is out on the App Store.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px;max-width:820px;margin:0 auto">
-      <sc-for list="{{ releases }}" as="r" hint-placeholder-count="2">
-        <div data-reveal="1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v{{ r.v }}</span>
-            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">{{ r.title }}</h3>
-            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">{{ r.date }}</span>
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.12</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">OurFamilyHub becomes MyStellation</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">December 21, 2026</span>
           </div>
-          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">{{ r.lead }}</p>
-          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">{{ r.intro }}</div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">A new name, a new logo and a new way to make agreements: your child picks the goal, and you agree on how to get there.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
           <ul style="list-style:none;padding:0;margin:0">
-            <sc-for list="{{ r.features }}" as="f" hint-placeholder-count="6">
-              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">{{ f.n }}</b> — {{ f.d }}</span></li>
-            </sc-for>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">MyStellation</b> — A new name and icon. Your family, stars and purchases come along.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Your child suggests</b> — Your child can suggest a job for a goal they already have.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Yes, change or no</b> — Say yes, suggest a change, or say no and explain why. A change counts only when your child accepts it.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Ask for a fix</b> — If something is missing, send the job back with a short note. Your child loses no stars.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Promises</b> — Write what you promise once the goal is reached, and check it off when you have kept it.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A notification for your child</b> — Your child's phone gets a notification when you have answered.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Blink</b> — The new golden star celebrates when the goal is reached. Your child can pick Blink with a face, without a face, or no Blink.</span></li>
+            
           </ul>
-          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">{{ r.note }}</p>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Out on the App Store now.</p>
         </div>
-      </sc-for>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.10</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Easier setup and more control</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">November 29, 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">New families get started faster, and parents get more choices.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Get started</b> — Five steps instead of nine, and the rest waits on Today until you are ready.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Vacation and pause</b> — Pause the family. No reminders, and the streak stays.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Approve automatically</b> — Small tasks from your child's own phone can be approved without a tap from you.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">History for each child</b> — See what was earned and paid out, day by day.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Your own routines</b> — Create new routines and choose which children they are for.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Payouts</b> — Pay with a payment app, in cash or by bank, and record it in the app.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">All your data and settings come along.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.9.1</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">A celebration in the morning round</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">November 21, 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The slot machine is gone, so every child now gets their own celebration in the morning round instead.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A celebration for every child</b> — When a child checks in, their picture pops up with their name, stars, confetti and a happy sound.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A fanfare when everyone is ready</b> — When the last child checks in on a step, the whole family gets a fanfare.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A big finale</b> — When the morning round is done, there is a big celebration with a sun and confetti.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Out now on the App Store.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.9</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Easier to use, on phone and iPad</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">November 20, 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">Our biggest update yet to how the app looks. The phone gets tabs and a home screen for parents, the family board on iPad fits on one screen, and kids get a proper celebration when something is approved.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">New home screen: Today</b> — The first thing you see on your phone: what is waiting for you (approvals, payouts, weekly allowance, savings goals reached and the kids’ suggestions), the kids with their stars and balance, the weather with what to wear and the forecast for the day, today’s plan and what the kids are saving for together. When something is waiting, “Approve all” sits at the bottom.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Tabs on iPhone</b> — Today, The kids, Chores and Family board sit at the bottom of the screen. Settings are gathered behind the gear icon at the top right.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">The family board in your pocket</b> — The Family board tab shows each child’s status: stars, streak, next prize, big goal and balance. Tap a child for prizes, allowance and adjustments.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">The child’s phone</b> — Tabs for Me, My day and Family. Tasks are a simple list with what is left at the top, and finished tasks are grouped on their own. The youngest keep the big tiles.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A tidier family board on iPad</b> — Everything fits on the screen. You switch pages with the menu at the top (Stars, My day, All tasks, Family), and routines, tasks and extra jobs sit in rows you swipe sideways.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A celebration when something is approved</b> — Confetti, a big star and the amount the child earned, on the child’s phone and on the board. If the approval fills the round, it becomes a round celebration.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A calmer morning round</b> — The morning round is now a shared check-in without the prize game, and the daily question has been removed to keep the app simpler.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Link a child’s phone</b> — Now lives with your other devices under Settings → Device &amp; app.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Widgets in Norwegian</b> — Widgets now show Norwegian text on Norwegian devices.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Out now on the App Store. All your data and settings carry over.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.8.1</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Safer sign-in for parents</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">November 20, 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">A fix that makes sure your family is always tied to a parent’s Apple ID, so it can’t be lost.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">Fixed in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Apple sign-in for parents, always</b> — Whoever creates a family now always signs in with Apple, even if the device was first set up as a child’s phone or a board.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Secure your family</b> — Families created without Apple sign-in get a simple step to link the family to Apple. Nothing is deleted.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Everyone should update to this version or later.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.8</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Family board without an Apple ID</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">November 16, 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">An iPad at home can now become the family board without you signing in with your Apple ID on it — and a new page shows every child’s tasks at once.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Family board with a code</b> — Choose “Family board” on the iPad and enter a code from your phone. The board shows the whole family and lets the kids check things off, while approvals, rewards and money stay on your phone.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Today’s tasks</b> — Every child side by side on the iPad, so nobody has to swipe to find their tasks. A wrong tap can be undone right away.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Give part of the allowance</b> — If not everything is done, you can give part of the weekly allowance instead of all or nothing.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">One savings goal at a time</b> — Kids with their own phone choose which goal they are saving for right now.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Stars or money on the board</b> — Choose whether the family board shows amounts or only stars.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">iPads signed in with an Apple ID work as before.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.7</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Made for families with tweens</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">November 14, 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The app grows with your child: kids from 10 with their own phone get a calmer, more grown-up view with money first — and new ways to earn, save and wish.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">My balance</b> — On your child’s own phone, their balance is the first thing they see, with cash out, savings goal and what has been paid out.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Weekly allowance</b> — Set an amount per week and the chores that go with it. On payday you see what was done and decide yourself. Nothing is paid automatically.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Missions</b> — Optional extra jobs your kids can take when they want to earn more.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Wish list</b> — Your child wishes for something to save toward. You set the price, and the wish becomes a savings goal.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Shared goals</b> — Siblings save together toward something the whole family looks forward to.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Savings goal reached</b> — You are told when a child reaches their goal, and can mark it as given.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Optional usage statistics</b> — Only if you say yes, and never from your kids’ phones.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Allowance in any currency, and cash-outs show up in the payout history.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.4–3.5.1</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Full Family and free trial</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">July–August 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The Full Family subscription arrived, with 14 days where everything is open when you start. Plus a smarter setup and a security update.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in these versions</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Full Family</b> — Your child’s own phone, cash out and allowance, up to 6 children and the full reward ladder. The core loop is still free.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">14 days with everything open</b> — New families try everything free for 14 days, no card needed.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Setup by age</b> — Goals, tasks and reward suggestions adapt to your child’s age.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Celebrations and reminders</b> — A fanfare when a parent approves, and reminders before tasks with a deadline.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">3.5.1 was a Firebase security update.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.3</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Widgets, StandBy and colours</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The family board now reaches any screen: widgets and StandBy turn a phone into a little family board, and the Morning Round shows live while it runs. Plus a colour per child and a clearer view of who has access.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Widgets &amp; StandBy</b> — Child status, today's plan and pending approvals as widgets on the Home and Lock Screen — and StandBy as an ambient family board while the phone charges.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Live Activity</b> — The Morning Round's progress on the Lock Screen and in the Dynamic Island while it runs.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">A colour per child</b> — Pick a colour that follows the child everywhere — card, avatar and celebration.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">People and devices</b> — One view of who has access: parents and the children's linked phones. Invite a parent or unlink a device.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Calmer iPad family board</b> — The screen dims when no one's using it and wakes on a tap — never just black. Room for four children without scrolling, and two-column routine cards.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Morning Round time window</b> — Show the Morning Round between 6 and 10 am, or leave it always on.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">The app is now fully translated into English as well as Norwegian.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.2</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">The child device</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">26 June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">Bigger kids no longer have to share an iPad. A child can now use their own phone, linked with a code from you — with their private board. Plus a relaunched Morning Round and the kids' own alerts.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Child device (big-kid mode)</b> — A bigger child uses their own phone, linked with a one-time code. No Apple ID, no child account — just an anonymous device token you can unlink at any time.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Kids can suggest tasks</b> — From their own phone, a child suggests a task; you approve it in admin, and it becomes a one-off task.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Morning Round slot machine</b> — Each child spins once while getting dressed, and the whole family shares the reward at the end.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Push alerts for the child</b> — The child is notified when a reward or payout is approved, plus reminders before tasks with a deadline.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Privacy holds: the child device uses an anonymous device token scoped to one child — still no child account.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.1</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Cash out and Question of the day</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">22 June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The biggest update yet. Kids can now cash in saved stars for real pocket money, and every day brings one small conversation. The app is fully bilingual (Norwegian + English) and adapts to your device's region.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New in this version</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Cash out</b> — Cash in saved stars for real money via Vipps, Venmo or PayPal. The app opens your own payment app — it never moves money itself.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Question of the day</b> — One age-based question a day per child — a conversation starter at dinner or bedtime. No points, no right answer, nothing stored.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Norwegian + English, region-aware</b> — The app follows your device's language, time format and currency, and picks the right payment app by region (Vipps/Venmo/PayPal).</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Weather with UV &amp; sun tips</b> — The weather banner shows the UV index and a smart "apply before drop-off" tip on the way out.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Step reminders</b> — Set a time and a friendly local reminder on each routine step — without it costing a star to miss.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Requires iOS 17.6 or later, on iPhone and iPad.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.0.1</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Morning Round with profile photos</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">20 June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">A polish of the morning, with small touches kids notice.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">Improvements</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Profile photos in the Morning Round</b> — The check-in ritual uses kids' profile photos, so the youngest recognize themselves before they read their name.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Tasks per child</b> — "Today" clearly shows which child a deadline task belongs to.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Stability</b> — Various fixes and under-the-hood improvements.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Thanks for the feedback that shaped this update.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v3.0</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">Notifications and the Today timeline</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">19 June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The parent flow got much smoother — with alerts, a timeline for the day, and faster approval.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Push notifications</b> — Get an alert on your phone when a child reports a task done — and approve with one tap.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Today timeline</b> — A chronological timeline that gathers calendar events and deadlines in one place.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Reward in onboarding</b> — Set up the reward ladder (and optional allowance) right in the guided setup.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Bulk approval</b> — Approve all pending stars for one child — or the whole family — in a single action.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Lock the iPad</b> — A built-in, step-by-step guide to iOS Guided Access, turning the board into a safe, locked family device.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">The foundation 3.1 builds on.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v2.0</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">A big experience boost</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">17 June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The first major follow-up made the app richer and more motivating — with a friendly start, trophies to chase and room for both parents.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">Highlights</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Guided onboarding</b> — A friendly wizard takes the family through the whole setup in minutes.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Trophies</b> — Goals you reach earn trophies that grow from bronze to silver, gold and diamond.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Streaks</b> — Days in a row build a flame 🔥 that keeps everyone in rhythm.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Co-parent invite</b> — Invite another parent with a code — you both see the same children from your own phones.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">New dashboard</b> — A calmer, clearer family board.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">The big experience boost after launch.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v1.5</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">A slightly nicer everyday</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">16 June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">A small update shortly after launch, based on the very first feedback.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">New and improved</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">More avatars</b> — A larger selection of emoji avatars for child profiles.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Faster star board</b> — Smoother loading and animations on iPad.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Small fixes</b> — Various fixes after the first days on the App Store.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">Thanks to the first families who took the app for a spin!</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:.92rem;color:#21122e;background:linear-gradient(135deg,#FF7EA5,#FFC861);padding:5px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(255,158,120,.3)">v1.0</span>
+            <h3 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.22rem">The very first version 🎉</h3>
+            <span style="margin-left:auto;color:#8E86AE;font-size:.85rem;font-weight:600">15 June 2026</span>
+          </div>
+          <p style="margin:0 0 6px;color:#C2BAD9;font-size:.97rem">The very first version of MyStellation is here! We've gathered everything a family needs to make everyday routines visible, playful and rewarding — all in one place.</p>
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8E86AE;margin:16px 0 4px">Here from day one</div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Star boards</b> — Each child has their own personal star board on the iPad. Stars fill in groups of 5, step by step toward a trophy, so progress is always visible.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Trophy shelf</b> — Every completed star board earns a trophy on the shelf. The shelf grows over time, so kids watch their own effort build up.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Step-by-step routines</b> — Run morning and evening routines together with your child, one step at a time, with "Do it together now".</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Morning Round</b> — Our family-synced check-in ritual. Kids check in through the day's categories one after another, and once everyone is in, bonus stars are handed out automatically. Morning chaos becomes teamwork.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Tasks with approval</b> — Kids report finished tasks themselves, and you approve or reject with one tap from your iPhone. You get a notification when kids are done.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Family calendar</b> — The family's shared calendar appears right on the dashboard, pulled straight from the iOS Calendar.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Family photos</b> — A slideshow of family photos on the dashboard, from the "familyhub" album in Photos.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Weather widget</b> — A little help with picking clothes in the morning.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">In Norwegian from day one</b> — The app launched fully in Norwegian. English and region adaptation arrived in 3.1.</span></li>
+            
+              <li style="display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.93rem;color:#C2BAD9"><span style="color:#FFC861;flex:none">★</span><span><b style="color:#F1ECFF;font-weight:700">Safe for kids</b> — Sign in with Apple for parents. No passwords and no accounts for the kids.</span></li>
+            
+          </ul>
+          <p style="margin:16px 0 0;color:#B6AED4;font-size:.92rem;font-style:italic">iPhone is the parents' control panel, and the iPad is the kids' always-on family dashboard. No login for kids, no distractions.</p>
+        </div>
+      
     </div>
     <p style="color:#8E86AE;font-size:.84rem;margin:18px auto 0;max-width:820px;text-align:center">Looking for an older version? The full history also lives on the App Store page under "Version History."</p>
   </section>
@@ -191,48 +555,86 @@ img{display:block}
 
   <!-- ============ FEATURE REQUESTS ============ -->
   <section id="requests" style="max-width:1080px;margin:0 auto;padding:48px 24px">
-    <div data-reveal="1" style="max-width:700px;margin:0 auto 34px;text-align:center">
+    <div style="max-width:700px;margin:0 auto 34px;text-align:center">
       <div style="font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#7FB0FF;margin-bottom:12px">Wishlist</div>
       <h2 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.5px;margin:0 0 12px">Request a feature</h2>
       <p style="color:#B6AED4;font-size:1.05rem;margin:0">Is something missing that would make your day easier? The best ideas come from families using the app every day. Send us your idea — we read all of them.</p>
     </div>
 
     <!-- CTA card -->
-    <div data-reveal="1" style="max-width:820px;margin:0 auto 28px;position:relative;overflow:hidden;border-radius:26px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(236,72,153,.12),rgba(255,197,61,.10));box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10);padding:36px 30px;text-align:center">
+    <div style="max-width:820px;margin:0 auto 28px;position:relative;overflow:hidden;border-radius:26px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(236,72,153,.12),rgba(255,197,61,.10));box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10);padding:36px 30px;text-align:center">
       <div style="font-size:34px;margin-bottom:10px">💡</div>
       <h3 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 10px">Got an idea?</h3>
       <p style="color:#D5CEEA;font-size:1.02rem;margin:0 auto 22px;max-width:520px">Tap the button and an email opens with a little head start. Describe your idea in your own words — ideally the problem it solves in your family.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a href="mailto:post@ourfamilyhub.no?subject=Feature%20request%20for%20MyStellation&body=Hi!%0D%0A%0D%0AI'd%20love%20it%20if%20MyStellation%20could%3A%0D%0A%0D%0A(describe%20your%20idea%20here)%0D%0A%0D%0AWhy%20it%20would%20help%20us%3A%0D%0A%0D%0AThanks!" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#FF7EA5,#FFC861);color:#21122e;font-weight:700;font-size:1rem;padding:14px 26px;border-radius:14px;box-shadow:0 10px 28px rgba(255,158,120,.35)">✉️ Send your idea</a>
+        <a href="mailto:post@ourfamilyhub.no?subject=Feature%20request%20for%20MyStellation&amp;body=Hi!%0D%0A%0D%0AI'd%20love%20it%20if%20MyStellation%20could%3A%0D%0A%0D%0A(describe%20your%20idea%20here)%0D%0A%0D%0AWhy%20it%20would%20help%20us%3A%0D%0A%0D%0AThanks!" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#FF7EA5,#FFC861);color:#21122e;font-weight:700;font-size:1rem;padding:14px 26px;border-radius:14px;box-shadow:0 10px 28px rgba(255,158,120,.35)">✉️ Send your idea</a>
         <a href="https://apps.apple.com/app/id6775283053" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#F1ECFF;font-weight:700;font-size:1rem;padding:14px 22px;border-radius:14px">⭐ Leave a review</a>
       </div>
       <div style="color:#8E86AE;font-size:.82rem;margin-top:16px">Or email us directly at <span style="color:#C2BAD9">post@ourfamilyhub.no</span></div>
     </div>
 
     <!-- ROADMAP -->
-    <div data-reveal="1" style="max-width:700px;margin:0 auto 22px;text-align:center">
+    <div style="max-width:700px;margin:0 auto 22px;text-align:center">
       <h3 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.3rem;margin:0 0 8px">Where ideas stand</h3>
       <p style="color:#B6AED4;font-size:.98rem;margin:0">An open peek at what we're considering, building, and just shipped. These lists are directional, not date promises.</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
-      <sc-for list="{{ roadmap }}" as="col" hint-placeholder-count="3">
-        <div data-reveal="1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:24px">
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:24px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-            <span style="font-size:22px;flex:none">{{ col.ic }}</span>
-            <h3 style="margin:0;font-size:1.1rem;font-weight:700;color:{{ col.color }}">{{ col.h }}</h3>
+            <span style="font-size:22px;flex:none">🗒️</span>
+            <h3 style="margin:0;font-size:1.1rem;font-weight:700;color:#C79BFF">Considering</h3>
           </div>
           <ul style="list-style:none;padding:0;margin:0">
-            <sc-for list="{{ col.items }}" as="it" hint-placeholder-count="4">
-              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:{{ col.color }};flex:none">•</span>{{ it }}</li>
-            </sc-for>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#C79BFF;flex:none">•</span>Web and Android version</li>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#C79BFF;flex:none">•</span>Weekly recap by email</li>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#C79BFF;flex:none">•</span>Custom reward images</li>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#C79BFF;flex:none">•</span>More categories and themes</li>
+            
           </ul>
         </div>
-      </sc-for>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:24px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:22px;flex:none">🛠️</span>
+            <h3 style="margin:0;font-size:1.1rem;font-weight:700;color:#7FB0FF">In progress</h3>
+          </div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#7FB0FF;flex:none">•</span>Apple TV family board</li>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#7FB0FF;flex:none">•</span>Shared family calendar</li>
+            
+          </ul>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:24px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:22px;flex:none">✅</span>
+            <h3 style="margin:0;font-size:1.1rem;font-weight:700;color:#34D399">Just shipped</h3>
+          </div>
+          <ul style="list-style:none;padding:0;margin:0">
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#34D399;flex:none">•</span>Widgets, StandBy &amp; Live Activity</li>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#34D399;flex:none">•</span>A colour per child</li>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#34D399;flex:none">•</span>Recurring weekly tasks</li>
+            
+              <li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.10);font-size:.9rem;color:#C2BAD9"><span style="color:#34D399;flex:none">•</span>People &amp; devices view</li>
+            
+          </ul>
+        </div>
+      
     </div>
   </section>
 
   <!-- BOTTOM CTA -->
-  <section data-reveal="1" style="max-width:920px;margin:24px auto 0;padding:0 24px">
+  <section style="max-width:920px;margin:24px auto 0;padding:0 24px">
     <div style="text-align:center;border-radius:30px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(236,72,153,.12),rgba(255,197,61,.10));box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10);padding:52px 28px">
       <div style="font-size:32px;margin-bottom:10px">🚀</div>
       <h2 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.6rem,3.2vw,2.3rem);letter-spacing:-.5px;margin:0 0 12px">Don't have the app yet?</h2>
@@ -258,244 +660,5 @@ img{display:block}
   </footer>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1080,&quot;height&quot;:820}}">
-class Component extends DCLogic {
-  componentDidMount(){
-    this.io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';this.io.unobserve(e.target);}});},{threshold:.08});
-    document.querySelectorAll('[data-reveal]').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(22px)';el.style.transition='opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)';this.io.observe(el);});
-    this._prog=()=>{const h=document.documentElement;const b=document.getElementById('ofh-prog');if(b)b.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%';};
-    window.addEventListener('scroll',this._prog,{passive:true});this._prog();
-    document.querySelectorAll('[data-html]').forEach(el=>{ el.innerHTML = el.getAttribute('data-html'); });
-  }
-  componentWillUnmount(){window.removeEventListener('scroll',this._prog);if(this.io)this.io.disconnect();}
-  renderVals(){
-    if(!this._floaties){const g=['⭐','✨','🌟','💫','🦊','🐻','🌙','🏆','🪥','🛏️','🥗','💛'];this._floaties=Array.from({length:14},(_,i)=>({g:g[i%g.length],l:Math.floor(Math.random()*94)+2,t:Math.floor(Math.random()*94)+2,s:15+Math.floor(Math.random()*20),d:11+Math.floor(Math.random()*12),dl:-Math.floor(Math.random()*12)}));}
-    // ---- Edit release notes and roadmap here ----
-    return {
-      floaties:this._floaties,
-      releases:[
-        {
-          v:'3.12', date:'December 21, 2026', title:'OurFamilyHub becomes MyStellation',
-          lead:'A new name, a new logo and a new way to make agreements: your child picks the goal, and you agree on how to get there.',
-          intro:'New in this version',
-          features:[
-            {n:'MyStellation', d:'A new name and icon. Your family, stars and purchases come along.'},
-            {n:'Your child suggests', d:'Your child can suggest a job for a goal they already have.'},
-            {n:'Yes, change or no', d:'Say yes, suggest a change, or say no and explain why. A change counts only when your child accepts it.'},
-            {n:'Ask for a fix', d:'If something is missing, send the job back with a short note. Your child loses no stars.'},
-            {n:'Promises', d:'Write what you promise once the goal is reached, and check it off when you have kept it.'},
-            {n:'A notification for your child', d:'Your child\'s phone gets a notification when you have answered.'},
-            {n:'Blink', d:'The new golden star celebrates when the goal is reached. Your child can pick Blink with a face, without a face, or no Blink.'}
-          ],
-          note:'Out on the App Store now.'
-        },
-        {
-          v:'3.10', date:'November 29, 2026', title:'Easier setup and more control',
-          lead:'New families get started faster, and parents get more choices.',
-          intro:'New in this version',
-          features:[
-            {n:'Get started', d:'Five steps instead of nine, and the rest waits on Today until you are ready.'},
-            {n:'Vacation and pause', d:'Pause the family. No reminders, and the streak stays.'},
-            {n:'Approve automatically', d:'Small tasks from your child\'s own phone can be approved without a tap from you.'},
-            {n:'History for each child', d:'See what was earned and paid out, day by day.'},
-            {n:'Your own routines', d:'Create new routines and choose which children they are for.'},
-            {n:'Payouts', d:'Pay with a payment app, in cash or by bank, and record it in the app.'}
-          ],
-          note:'All your data and settings come along.'
-        },
-        {
-          v:'3.9.1', date:'November 21, 2026', title:'A celebration in the morning round',
-          lead:'The slot machine is gone, so every child now gets their own celebration in the morning round instead.',
-          intro:'New in this version',
-          features:[
-            {n:'A celebration for every child', d:'When a child checks in, their picture pops up with their name, stars, confetti and a happy sound.'},
-            {n:'A fanfare when everyone is ready', d:'When the last child checks in on a step, the whole family gets a fanfare.'},
-            {n:'A big finale', d:'When the morning round is done, there is a big celebration with a sun and confetti.'}
-          ],
-          note:'Out now on the App Store.'
-        },
-        {
-          v:'3.9', date:'November 20, 2026', title:'Easier to use, on phone and iPad',
-          lead:'Our biggest update yet to how the app looks. The phone gets tabs and a home screen for parents, the family board on iPad fits on one screen, and kids get a proper celebration when something is approved.',
-          intro:'New in this version',
-          features:[
-            {n:'New home screen: Today', d:'The first thing you see on your phone: what is waiting for you (approvals, payouts, weekly allowance, savings goals reached and the kids’ suggestions), the kids with their stars and balance, the weather with what to wear and the forecast for the day, today’s plan and what the kids are saving for together. When something is waiting, “Approve all” sits at the bottom.'},
-            {n:'Tabs on iPhone', d:'Today, The kids, Chores and Family board sit at the bottom of the screen. Settings are gathered behind the gear icon at the top right.'},
-            {n:'The family board in your pocket', d:'The Family board tab shows each child’s status: stars, streak, next prize, big goal and balance. Tap a child for prizes, allowance and adjustments.'},
-            {n:'The child’s phone', d:'Tabs for Me, My day and Family. Tasks are a simple list with what is left at the top, and finished tasks are grouped on their own. The youngest keep the big tiles.'},
-            {n:'A tidier family board on iPad', d:'Everything fits on the screen. You switch pages with the menu at the top (Stars, My day, All tasks, Family), and routines, tasks and extra jobs sit in rows you swipe sideways.'},
-            {n:'A celebration when something is approved', d:'Confetti, a big star and the amount the child earned, on the child’s phone and on the board. If the approval fills the round, it becomes a round celebration.'},
-            {n:'A calmer morning round', d:'The morning round is now a shared check-in without the prize game, and the daily question has been removed to keep the app simpler.'},
-            {n:'Link a child’s phone', d:'Now lives with your other devices under Settings → Device & app.'},
-            {n:'Widgets in Norwegian', d:'Widgets now show Norwegian text on Norwegian devices.'}
-          ],
-          note:'Out now on the App Store. All your data and settings carry over.'
-        },
-        {
-          v:'3.8.1', date:'November 20, 2026', title:'Safer sign-in for parents',
-          lead:'A fix that makes sure your family is always tied to a parent’s Apple ID, so it can’t be lost.',
-          intro:'Fixed in this version',
-          features:[
-            {n:'Apple sign-in for parents, always', d:'Whoever creates a family now always signs in with Apple, even if the device was first set up as a child’s phone or a board.'},
-            {n:'Secure your family', d:'Families created without Apple sign-in get a simple step to link the family to Apple. Nothing is deleted.'}
-          ],
-          note:'Everyone should update to this version or later.'
-        },
-        {
-          v:'3.8', date:'November 16, 2026', title:'Family board without an Apple ID',
-          lead:'An iPad at home can now become the family board without you signing in with your Apple ID on it — and a new page shows every child’s tasks at once.',
-          intro:'New in this version',
-          features:[
-            {n:'Family board with a code', d:'Choose “Family board” on the iPad and enter a code from your phone. The board shows the whole family and lets the kids check things off, while approvals, rewards and money stay on your phone.'},
-            {n:'Today’s tasks', d:'Every child side by side on the iPad, so nobody has to swipe to find their tasks. A wrong tap can be undone right away.'},
-            {n:'Give part of the allowance', d:'If not everything is done, you can give part of the weekly allowance instead of all or nothing.'},
-            {n:'One savings goal at a time', d:'Kids with their own phone choose which goal they are saving for right now.'},
-            {n:'Stars or money on the board', d:'Choose whether the family board shows amounts or only stars.'}
-          ],
-          note:'iPads signed in with an Apple ID work as before.'
-        },
-        {
-          v:'3.7', date:'November 14, 2026', title:'Made for families with tweens',
-          lead:'The app grows with your child: kids from 10 with their own phone get a calmer, more grown-up view with money first — and new ways to earn, save and wish.',
-          intro:'New in this version',
-          features:[
-            {n:'My balance', d:'On your child’s own phone, their balance is the first thing they see, with cash out, savings goal and what has been paid out.'},
-            {n:'Weekly allowance', d:'Set an amount per week and the chores that go with it. On payday you see what was done and decide yourself. Nothing is paid automatically.'},
-            {n:'Missions', d:'Optional extra jobs your kids can take when they want to earn more.'},
-            {n:'Wish list', d:'Your child wishes for something to save toward. You set the price, and the wish becomes a savings goal.'},
-            {n:'Shared goals', d:'Siblings save together toward something the whole family looks forward to.'},
-            {n:'Savings goal reached', d:'You are told when a child reaches their goal, and can mark it as given.'},
-            {n:'Optional usage statistics', d:'Only if you say yes, and never from your kids’ phones.'}
-          ],
-          note:'Allowance in any currency, and cash-outs show up in the payout history.'
-        },
-        {
-          v:'3.4–3.5.1', date:'July–August 2026', title:'Full Family and free trial',
-          lead:'The Full Family subscription arrived, with 14 days where everything is open when you start. Plus a smarter setup and a security update.',
-          intro:'New in these versions',
-          features:[
-            {n:'Full Family', d:'Your child’s own phone, cash out and allowance, up to 6 children and the full reward ladder. The core loop is still free.'},
-            {n:'14 days with everything open', d:'New families try everything free for 14 days, no card needed.'},
-            {n:'Setup by age', d:'Goals, tasks and reward suggestions adapt to your child’s age.'},
-            {n:'Celebrations and reminders', d:'A fanfare when a parent approves, and reminders before tasks with a deadline.'}
-          ],
-          note:'3.5.1 was a Firebase security update.'
-        },
-        {
-          v:'3.3', date:'June 2026', title:'Widgets, StandBy and colours',
-          lead:'The family board now reaches any screen: widgets and StandBy turn a phone into a little family board, and the Morning Round shows live while it runs. Plus a colour per child and a clearer view of who has access.',
-          intro:'New in this version',
-          features:[
-            {n:'Widgets & StandBy', d:'Child status, today\'s plan and pending approvals as widgets on the Home and Lock Screen — and StandBy as an ambient family board while the phone charges.'},
-            {n:'Live Activity', d:'The Morning Round\'s progress on the Lock Screen and in the Dynamic Island while it runs.'},
-            {n:'A colour per child', d:'Pick a colour that follows the child everywhere — card, avatar and celebration.'},
-            {n:'People and devices', d:'One view of who has access: parents and the children\'s linked phones. Invite a parent or unlink a device.'},
-            {n:'Calmer iPad family board', d:'The screen dims when no one\'s using it and wakes on a tap — never just black. Room for four children without scrolling, and two-column routine cards.'},
-            {n:'Morning Round time window', d:'Show the Morning Round between 6 and 10 am, or leave it always on.'}
-          ],
-          note:'The app is now fully translated into English as well as Norwegian.'
-        },
-        {
-          v:'3.2', date:'26 June 2026', title:'The child device',
-          lead:'Bigger kids no longer have to share an iPad. A child can now use their own phone, linked with a code from you — with their private board. Plus a relaunched Morning Round and the kids\' own alerts.',
-          intro:'New in this version',
-          features:[
-            {n:'Child device (big-kid mode)', d:'A bigger child uses their own phone, linked with a one-time code. No Apple ID, no child account — just an anonymous device token you can unlink at any time.'},
-            {n:'Kids can suggest tasks', d:'From their own phone, a child suggests a task; you approve it in admin, and it becomes a one-off task.'},
-            {n:'Morning Round slot machine', d:'Each child spins once while getting dressed, and the whole family shares the reward at the end.'},
-            {n:'Push alerts for the child', d:'The child is notified when a reward or payout is approved, plus reminders before tasks with a deadline.'}
-          ],
-          note:'Privacy holds: the child device uses an anonymous device token scoped to one child — still no child account.'
-        },
-        {
-          v:'3.1', date:'22 June 2026', title:'Cash out and Question of the day',
-          lead:'The biggest update yet. Kids can now cash in saved stars for real pocket money, and every day brings one small conversation. The app is fully bilingual (Norwegian + English) and adapts to your device\'s region.',
-          intro:'New in this version',
-          features:[
-            {n:'Cash out', d:'Cash in saved stars for real money via Vipps, Venmo or PayPal. The app opens your own payment app — it never moves money itself.'},
-            {n:'Question of the day', d:'One age-based question a day per child — a conversation starter at dinner or bedtime. No points, no right answer, nothing stored.'},
-            {n:'Norwegian + English, region-aware', d:'The app follows your device\'s language, time format and currency, and picks the right payment app by region (Vipps/Venmo/PayPal).'},
-            {n:'Weather with UV & sun tips', d:'The weather banner shows the UV index and a smart "apply before drop-off" tip on the way out.'},
-            {n:'Step reminders', d:'Set a time and a friendly local reminder on each routine step — without it costing a star to miss.'}
-          ],
-          note:'Requires iOS 17.6 or later, on iPhone and iPad.'
-        },
-        {
-          v:'3.0.1', date:'20 June 2026', title:'Morning Round with profile photos',
-          lead:'A polish of the morning, with small touches kids notice.',
-          intro:'Improvements',
-          features:[
-            {n:'Profile photos in the Morning Round', d:'The check-in ritual uses kids\' profile photos, so the youngest recognize themselves before they read their name.'},
-            {n:'Tasks per child', d:'"Today" clearly shows which child a deadline task belongs to.'},
-            {n:'Stability', d:'Various fixes and under-the-hood improvements.'}
-          ],
-          note:'Thanks for the feedback that shaped this update.'
-        },
-        {
-          v:'3.0', date:'19 June 2026', title:'Notifications and the Today timeline',
-          lead:'The parent flow got much smoother — with alerts, a timeline for the day, and faster approval.',
-          intro:'New',
-          features:[
-            {n:'Push notifications', d:'Get an alert on your phone when a child reports a task done — and approve with one tap.'},
-            {n:'Today timeline', d:'A chronological timeline that gathers calendar events and deadlines in one place.'},
-            {n:'Reward in onboarding', d:'Set up the reward ladder (and optional allowance) right in the guided setup.'},
-            {n:'Bulk approval', d:'Approve all pending stars for one child — or the whole family — in a single action.'},
-            {n:'Lock the iPad', d:'A built-in, step-by-step guide to iOS Guided Access, turning the board into a safe, locked family device.'}
-          ],
-          note:'The foundation 3.1 builds on.'
-        },
-        {
-          v:'2.0', date:'17 June 2026', title:'A big experience boost',
-          lead:'The first major follow-up made the app richer and more motivating — with a friendly start, trophies to chase and room for both parents.',
-          intro:'Highlights',
-          features:[
-            {n:'Guided onboarding', d:'A friendly wizard takes the family through the whole setup in minutes.'},
-            {n:'Trophies', d:'Goals you reach earn trophies that grow from bronze to silver, gold and diamond.'},
-            {n:'Streaks', d:'Days in a row build a flame 🔥 that keeps everyone in rhythm.'},
-            {n:'Co-parent invite', d:'Invite another parent with a code — you both see the same children from your own phones.'},
-            {n:'New dashboard', d:'A calmer, clearer family board.'}
-          ],
-          note:'The big experience boost after launch.'
-        },
-        {
-          v:'1.5', date:'16 June 2026', title:'A slightly nicer everyday',
-          lead:'A small update shortly after launch, based on the very first feedback.',
-          intro:'New and improved',
-          features:[
-            {n:'More avatars', d:'A larger selection of emoji avatars for child profiles.'},
-            {n:'Faster star board', d:'Smoother loading and animations on iPad.'},
-            {n:'Small fixes', d:'Various fixes after the first days on the App Store.'}
-          ],
-          note:'Thanks to the first families who took the app for a spin!'
-        },
-        {
-          v:'1.0', date:'15 June 2026', title:'The very first version 🎉',
-          lead:'The very first version of MyStellation is here! We\'ve gathered everything a family needs to make everyday routines visible, playful and rewarding — all in one place.',
-          intro:'Here from day one',
-          features:[
-            {n:'Star boards', d:'Each child has their own personal star board on the iPad. Stars fill in groups of 5, step by step toward a trophy, so progress is always visible.'},
-            {n:'Trophy shelf', d:'Every completed star board earns a trophy on the shelf. The shelf grows over time, so kids watch their own effort build up.'},
-            {n:'Step-by-step routines', d:'Run morning and evening routines together with your child, one step at a time, with "Do it together now".'},
-            {n:'Morning Round', d:'Our family-synced check-in ritual. Kids check in through the day\'s categories one after another, and once everyone is in, bonus stars are handed out automatically. Morning chaos becomes teamwork.'},
-            {n:'Tasks with approval', d:'Kids report finished tasks themselves, and you approve or reject with one tap from your iPhone. You get a notification when kids are done.'},
-            {n:'Family calendar', d:'The family\'s shared calendar appears right on the dashboard, pulled straight from the iOS Calendar.'},
-            {n:'Family photos', d:'A slideshow of family photos on the dashboard, from the "familyhub" album in Photos.'},
-            {n:'Weather widget', d:'A little help with picking clothes in the morning.'},
-            {n:'In Norwegian from day one', d:'The app launched fully in Norwegian. English and region adaptation arrived in 3.1.'},
-            {n:'Safe for kids', d:'Sign in with Apple for parents. No passwords and no accounts for the kids.'}
-          ],
-          note:'iPhone is the parents\' control panel, and the iPad is the kids\' always-on family dashboard. No login for kids, no distractions.'
-        }
-      ],
-      roadmap:[
-        {h:'Considering',ic:'🗒️',color:'#C79BFF',items:['Web and Android version','Weekly recap by email','Custom reward images','More categories and themes']},
-        {h:'In progress',ic:'🛠️',color:'#7FB0FF',items:['Apple TV family board','Shared family calendar']},
-        {h:'Just shipped',ic:'✅',color:'#34D399',items:['Widgets, StandBy & Live Activity','A colour per child','Recurring weekly tasks','People & devices view']}
-      ]
-    };
-  }
-}
-</script>
 </body>
 </html>

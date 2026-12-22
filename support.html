@@ -8,7 +8,6 @@
 <link rel="alternate" hreflang="nb" href="https://lommestjerner.no/support.no.html">
 <link rel="alternate" hreflang="en" href="https://lommestjerner.no/support.html">
 <link rel="alternate" hreflang="x-default" href="https://lommestjerner.no/support.html">
-<script src="./support.js"></script>
 <!-- TikTok Pixel Code Start -->
 <script>
 !function (w, d, t) {
@@ -80,10 +79,6 @@ document.addEventListener('click',function(e){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <link rel="stylesheet" href="design/tokens/fonts.css">
 <style>
 *{box-sizing:border-box}
@@ -91,7 +86,6 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:#F1ECFF;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#0B0A1F}
 a{text-decoration:none;color:inherit}
 img{display:block}
-@keyframes ofhDrift{0%{transform:translateY(8px) rotate(0deg)}50%{transform:translateY(-26px) rotate(12deg)}100%{transform:translateY(8px) rotate(0deg)}}
 
 /* ===== Responsiv / mobil ===== */
 #ofh-burger{display:none}
@@ -108,17 +102,13 @@ img{display:block}
   [style*="min-height:480px"]{min-height:auto !important}
   [style*="width:330px"],[style*="width:300px"]{width:86vw !important;max-width:330px}
 }
+summary::-webkit-details-marker{display:none}
+details[open] [data-plus]{transform:rotate(45deg)}
 </style>
-</helmet>
-
-<div id="ofh-prog" style="position:fixed;top:0;left:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,#FF7EA5,#FFC861);box-shadow:0 0 14px rgba(255,158,120,.6)"></div>
-
+</head>
+<body>
 <div style="position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1100px 720px at 10% -10%,rgba(168,85,247,.20),transparent 60%),radial-gradient(1000px 620px at 102% 2%,rgba(255,197,61,.09),transparent 55%),radial-gradient(960px 820px at 50% 120%,rgba(236,72,153,.14),transparent 60%)"></div>
-<div style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
-  <sc-for list="{{ floaties }}" as="fl" hint-placeholder-count="12">
-    <span style="position:absolute;left:{{ fl.l }}%;top:{{ fl.t }}%;font-size:{{ fl.s }}px;opacity:.13;animation:ofhDrift linear infinite;animation-duration:{{ fl.d }}s;animation-delay:{{ fl.dl }}s">{{ fl.g }}</span>
-  </sc-for>
-</div>
+
 
 <div style="position:relative;z-index:1">
 
@@ -153,7 +143,7 @@ img{display:block}
       <a href="mailto:post@ourfamilyhub.no" style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#FF7EA5,#FFC861);color:#21122e;font-weight:700;font-size:.96rem;padding:13px 24px;border-radius:14px;box-shadow:0 10px 28px rgba(255,158,120,.35)">✉️ Email support</a>
     </section>
 
-    <div data-reveal="1" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:0 auto 32px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:0 auto 32px">
       <figure style="margin:0;text-align:center">
         <div style="border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.45)"><img src="nettside-bilder/3.9/en-today.jpg" alt="Today: waiting for you" loading="lazy" style="width:100%"></div>
         <figcaption style="color:#8E86AE;font-size:.82rem;margin-top:10px">Approve, reject — or "Approve all".</figcaption>
@@ -164,43 +154,212 @@ img{display:block}
       </figure>
     </div>
 
-    <div data-reveal="1" style="margin-bottom:14px">
-      <div style="font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#C79BFF;margin-bottom:10px;text-align:center">Help & troubleshooting</div>
+    <div style="margin-bottom:14px">
+      <div style="font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#C79BFF;margin-bottom:10px;text-align:center">Help &amp; troubleshooting</div>
       <h2 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.5px;margin:0;text-align:center">Frequently asked questions</h2>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
-      <sc-for list="{{ faqs }}" as="qa" hint-placeholder-count="12">
-        <div data-qa="1" data-reveal="1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
-          <button onClick="{{ toggle }}" style="width:100%;text-align:left;background:none;border:none;color:#F1ECFF;font-size:1rem;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
-            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">{{ qa.ic }}</span>
-            <span style="flex:1">{{ qa.q }}</span>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">⭐</span>
+            <span style="flex:1">What happened to OurFamilyHub?</span>
             <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
-          </button>
-          <div data-ans="1" style="max-height:0;overflow:hidden;transition:max-height .35s ease">
-            <div data-html="{{ qa.a }}" style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem"></div>
-          </div>
-        </div>
-      </sc-for>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">The app is now called <strong style="color:#F1ECFF;font-weight:700">MyStellation</strong>. It is the same app. Your family, stars and purchases come along when you update.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🤝</span>
+            <span style="flex:1">How do my child and I make an agreement?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Your child picks a goal and suggests a job. You can say yes, suggest a change, or say no and explain why. If you suggest a change, the agreement starts only when your child accepts it. The stars arrive when the job is done and you have approved it.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🎬</span>
+            <span style="flex:1">What is a promise?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">When you say yes, you can write what you promise once the goal is reached, such as booking the movie tickets. The promise stays on the goal until you tap <strong style="color:#F1ECFF;font-weight:700">Promise kept</strong>. The app never books or pays for anything.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🧭</span>
+            <span style="flex:1">Where did Admin go?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">From version 3.9, the iPhone has tabs at the bottom: <strong style="color:#F1ECFF;font-weight:700">Today</strong> (what's waiting for you, like approvals and payouts), <strong style="color:#F1ECFF;font-weight:700">The kids</strong> (stars, reward ladder and allowance per child), <strong style="color:#F1ECFF;font-weight:700">Chores</strong> and <strong style="color:#F1ECFF;font-weight:700">Family board</strong>. Everything else is in <strong style="color:#F1ECFF;font-weight:700">Settings</strong> behind the gear at the top right. An iPad linked as a family board with a code has no parent settings. You open them on your phone.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">👶</span>
+            <span style="flex:1">My child can't sign in — how does it work?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Children don't have accounts or passwords. They appear as profiles on the family board on the iPad. The child simply taps their name — no login needed. If your child has their own phone, create a code on your phone under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Link child’s phone</span>. Your child chooses <strong style="color:#F1ECFF;font-weight:700">I have a code</strong> on their phone and enters the code. If your child’s phone is signed in as a parent, sign out first under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Account → Sign out</span>. Then tap <strong style="color:#F1ECFF;font-weight:700">Back to role selection</strong> and choose <strong style="color:#F1ECFF;font-weight:700">I have a code</strong>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">📱</span>
+            <span style="flex:1">I can't see my family on the iPad</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">First check that the children appear on your phone. Then create a code on your phone under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Family board → Connect a family board</span>. Choose <strong style="color:#F1ECFF;font-weight:700">Family board</strong> on the iPad and enter the code. The board doesn’t need an Apple ID.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">📲</span>
+            <span style="flex:1">How do I link my child's own phone?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Go to <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Link child’s phone</span> on your phone and pick the child. Your child chooses <strong style="color:#F1ECFF;font-weight:700">I have a code</strong> on their phone and enters the code. If your child’s phone is signed in as a parent, sign out first under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Account → Sign out</span>. Then tap <strong style="color:#F1ECFF;font-weight:700">Back to role selection</strong> and choose <strong style="color:#F1ECFF;font-weight:700">I have a code</strong>. Your child gets the tabs <strong style="color:#F1ECFF;font-weight:700">Me</strong> (balance, cash out, allowance and goals), <strong style="color:#F1ECFF;font-weight:700">My day</strong> and <strong style="color:#F1ECFF;font-weight:700">Family</strong>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">👨‍👩‍👧</span>
+            <span style="flex:1">How do I invite the other parent?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Go to <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → People and devices → Invite a parent</span> and share the code. You both see the same children and can approve from your own phones.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">⭐</span>
+            <span style="flex:1">A star disappeared / the task shows red</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">A red task was <strong style="color:#F1ECFF;font-weight:700">rejected</strong> — it doesn't count until it's redone and re-approved. Stars <em>awaiting approval</em> don't count yet either (⏳ indicator). The child can tap the task again after finishing it, and you can approve it from the Today tab on your iPhone.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🏆</span>
+            <span style="flex:1">The trophy didn't appear even though we reached the goal</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Trophies are awarded automatically the moment a child passes their goal. If a trophy doesn't appear right away, close and reopen the app to load the latest status. Still missing? <a href="mailto:post@ourfamilyhub.no" style="color:#FF9FBC;font-weight:600">post@ourfamilyhub.no</a>, and we'll look into it.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">✏️</span>
+            <span style="flex:1">How do I change a child's goal or reward?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">On iPhone: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">The kids → pick the child</span> → tap <strong style="color:#F1ECFF;font-weight:700">Edit</strong>. You can change the star goal and reward text at any time. You can also reach the child's page by tapping the child on Today or Family board.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">✅</span>
+            <span style="flex:1">How do I approve or reject a task?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">When a child taps a task on the board or their own phone, it goes to <em>pending</em> status. On iPhone, open <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Today → Approvals</span> under "Waiting for you" (a badge shows the count). Approve or reject each one with a single tap, or use <strong style="color:#F1ECFF;font-weight:700">Approve all</strong> at the bottom to clear the whole list at once. When something is approved, the child's phone and the board celebrate full-screen. Rejected tasks show red and can be retried the same day.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🌅</span>
+            <span style="flex:1">What is the Morning Round?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">The Morning Round is a calm, shared check-in for the whole family. Kids check in as they wake up and move through the steps you choose, one at a time. The round gives <strong style="color:#F1ECFF;font-weight:700">no stars or prizes</strong> — it simply gets the morning going. Switch it on and choose the steps in <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Morning round</span>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🔒</span>
+            <span style="flex:1">How do I remove or change the PIN?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">On the parent’s phone, go to <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Family board → PIN for settings</span>. There you can choose a new PIN or tap <strong style="color:#F1ECFF;font-weight:700">Remove PIN</strong>. Face ID / Touch ID is offered as a faster option. You must be signed in as a parent, so keep the code safe.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">📅</span>
+            <span style="flex:1">The family calendar shows no events</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">MyStellation reads calendars named <strong style="color:#F1ECFF;font-weight:700">"Family"</strong> or <strong style="color:#F1ECFF;font-weight:700">"Familie"</strong> from the iOS calendar. Check that: a calendar with one of those names exists in the iOS Calendar app on the iPad; MyStellation has calendar access in <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iOS Settings → Privacy &amp; Security → Calendars</span>; and for Google Calendar that the account is added in <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iOS Settings → Calendar → Accounts</span>.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">☀️</span>
+            <span style="flex:1">The weather widget isn't working</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">Weather is provided by Apple Weather and needs location access: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iOS Settings → Privacy &amp; Security → Location Services → MyStellation</span>. It updates on its own once access is granted.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">💳</span>
+            <span style="flex:1">How do subscriptions and billing work?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">All purchases are handled by Apple through your App Store account. To manage, pause or cancel: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">iPhone Settings → [Your name] → Subscriptions → MyStellation</span>. You can see your plan under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Subscription</span> in the app. If a paid feature isn't unlocked, try <strong style="color:#F1ECFF;font-weight:700">Restore purchases</strong> in the app — it can take a few minutes to sync.</div>
+        </details>
+      
+        <details style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden">
+          <summary style="text-align:left;color:#F1ECFF;font-size:1rem;font-weight:600;list-style:none;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.32)">🗑️</span>
+            <span style="flex:1">How do I delete my account and family data?</span>
+            <span data-plus="1" style="margin-left:auto;font-size:1.5rem;color:#FF9FBC;transition:transform .3s;flex:none;line-height:1">+</span>
+          </summary>
+          <div style="padding:0 22px 20px 64px;color:#B6AED4;font-size:.95rem">You can do it yourself in the app: <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">Settings → Delete account</span> removes your account. If you are the only parent, all family data is deleted too. If another parent remains, the family stays with them. This does not stop a subscription with Apple; cancel that in your Apple account. You can also delete a child's profile at any time under <span style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF">The kids → pick the child → Edit</span>. Prefer email? Write to <a href="mailto:post@ourfamilyhub.no" style="color:#FF9FBC;font-weight:600">post@ourfamilyhub.no</a> with the subject "Delete my account", and we'll handle it within 30 days. Step by step: <a href="delete-account.html" style="color:#FF9FBC;font-weight:600">Delete your account</a>.</div>
+        </details>
+      
     </div>
 
     <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);margin:48px 0"></div>
 
-    <div data-reveal="1" style="margin-bottom:24px;text-align:center">
+    <div style="margin-bottom:24px;text-align:center">
       <div style="font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#C79BFF;margin-bottom:10px">Getting started</div>
       <h2 style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.5px;margin:0">Quick tips for new families</h2>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <sc-for list="{{ tips }}" as="t" hint-placeholder-count="4">
-        <div data-reveal="1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
-          <div style="font-size:26px;margin-bottom:12px">{{ t.ic }}</div>
-          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">{{ t.h }}</h4>
-          <p style="margin:0;font-size:.9rem;color:#B6AED4">{{ t.d }}</p>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">➕</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">Add your kids first</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">On iPhone, open Settings (the gear) → Add child. Set a star goal (e.g. 10) and a reward they'll love.</p>
         </div>
-      </sc-for>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">📋</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">Default routines are ready to go</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">Morning and evening routines are pre-filled. Delete what doesn't fit and add your own.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">🔒</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">Set a PIN</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">A 4-digit PIN (or Face ID) stops kids from opening settings by accident from the family board. You find it under Settings → Family board → PIN for settings.</p>
+        </div>
+      
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:22px 24px">
+          <div style="font-size:26px;margin-bottom:12px">🔌</div>
+          <h4 style="margin:0 0 6px;font-size:1.04rem;font-weight:700">Keep the iPad charging</h4>
+          <p style="margin:0;font-size:.9rem;color:#B6AED4">The iPad is always on — leave it charging with the app open so kids always see their star boards.</p>
+        </div>
+      
     </div>
 
-    <div data-reveal="1" style="margin:40px 0 56px;display:flex;gap:22px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:30px 32px">
+    <div style="margin:40px 0 56px;display:flex;gap:22px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:30px 32px">
       <div style="font-size:38px;flex:none">✉️</div>
       <div>
         <h3 style="margin:0 0 6px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.25rem">Still need help?</h3>
@@ -227,72 +386,5 @@ img{display:block}
   </footer>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:980,&quot;height&quot;:800}}">
-class Component extends DCLogic {
-  componentDidMount(){
-    this.io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';this.io.unobserve(e.target);}});},{threshold:.1});
-    document.querySelectorAll('[data-reveal]').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(22px)';el.style.transition='opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)';this.io.observe(el);});
-    this._prog=()=>{const h=document.documentElement;const b=document.getElementById('ofh-prog');if(b)b.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%';};
-    window.addEventListener('scroll',this._prog,{passive:true});this._prog();
-    document.querySelectorAll('[data-html]').forEach(el=>{ el.innerHTML = el.getAttribute('data-html'); });
-  }
-  componentWillUnmount(){window.removeEventListener('scroll',this._prog);if(this.io)this.io.disconnect();}
-  toggle(e){
-    const card = e.currentTarget.closest('[data-qa]');
-    if(!card) return;
-    const ans = card.querySelector('[data-ans]');
-    const plus = card.querySelector('[data-plus]');
-    const isOpen = card.getAttribute('data-open') === '1';
-    document.querySelectorAll('[data-qa]').forEach(c=>{
-      c.setAttribute('data-open','0');
-      const a=c.querySelector('[data-ans]'); if(a)a.style.maxHeight='0';
-      const p=c.querySelector('[data-plus]'); if(p)p.style.transform='none';
-    });
-    if(!isOpen){
-      card.setAttribute('data-open','1');
-      ans.style.maxHeight = ans.scrollHeight + 'px';
-      if(plus) plus.style.transform = 'rotate(45deg)';
-    }
-  }
-  renderVals(){
-    if(!this._floaties){const g=['⭐','✨','🌟','💫','🦊','🌙','🏆','💛'];this._floaties=Array.from({length:12},(_,i)=>({g:g[i%g.length],l:Math.floor(Math.random()*94)+2,t:Math.floor(Math.random()*92)+2,s:15+Math.floor(Math.random()*20),d:11+Math.floor(Math.random()*12),dl:-Math.floor(Math.random()*12)}));}
-    const k='style="font-size:.84rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:2px 7px;color:#F1ECFF"';
-    const st='style="color:#F1ECFF;font-weight:700"';
-    const a='style="color:#FF9FBC;font-weight:600"';
-    const mail='<a href="mailto:post@ourfamilyhub.no" '+a+'>post@ourfamilyhub.no</a>';
-    return {
-      floaties:this._floaties,
-      toggle:(e)=>this.toggle(e),
-      faqs:[
-        {ic:'⭐',q:'What happened to OurFamilyHub?',a:'The app is now called <strong '+st+'>MyStellation</strong>. It is the same app. Your family, stars and purchases come along when you update.'},
-        {ic:'🤝',q:'How do my child and I make an agreement?',a:'Your child picks a goal and suggests a job. You can say yes, suggest a change, or say no and explain why. If you suggest a change, the agreement starts only when your child accepts it. The stars arrive when the job is done and you have approved it.'},
-        {ic:'🎬',q:'What is a promise?',a:'When you say yes, you can write what you promise once the goal is reached, such as booking the movie tickets. The promise stays on the goal until you tap <strong '+st+'>Promise kept</strong>. The app never books or pays for anything.'},
-        {ic:'🧭',q:'Where did Admin go?',a:'From version 3.9, the iPhone has tabs at the bottom: <strong '+st+'>Today</strong> (what\'s waiting for you, like approvals and payouts), <strong '+st+'>The kids</strong> (stars, reward ladder and allowance per child), <strong '+st+'>Chores</strong> and <strong '+st+'>Family board</strong>. Everything else is in <strong '+st+'>Settings</strong> behind the gear at the top right. An iPad linked as a family board with a code has no parent settings. You open them on your phone.'},
-        {ic:'👶',q:'My child can\'t sign in — how does it work?',a:'Children don\'t have accounts or passwords. They appear as profiles on the family board on the iPad. The child simply taps their name — no login needed. If your child has their own phone, create a code on your phone under <span '+k+'>Settings → Link child’s phone</span>. Your child chooses <strong '+st+'>I have a code</strong> on their phone and enters the code. If your child’s phone is signed in as a parent, sign out first under <span '+k+'>Settings → Account → Sign out</span>. Then tap <strong '+st+'>Back to role selection</strong> and choose <strong '+st+'>I have a code</strong>.'},
-        {ic:'📱',q:'I can\'t see my family on the iPad',a:'First check that the children appear on your phone. Then create a code on your phone under <span '+k+'>Settings → Family board → Connect a family board</span>. Choose <strong '+st+'>Family board</strong> on the iPad and enter the code. The board doesn’t need an Apple ID.'},
-        {ic:'📲',q:'How do I link my child\'s own phone?',a:'Go to <span '+k+'>Settings → Link child’s phone</span> on your phone and pick the child. Your child chooses <strong '+st+'>I have a code</strong> on their phone and enters the code. If your child’s phone is signed in as a parent, sign out first under <span '+k+'>Settings → Account → Sign out</span>. Then tap <strong '+st+'>Back to role selection</strong> and choose <strong '+st+'>I have a code</strong>. Your child gets the tabs <strong '+st+'>Me</strong> (balance, cash out, allowance and goals), <strong '+st+'>My day</strong> and <strong '+st+'>Family</strong>.'},
-        {ic:'👨‍👩‍👧',q:'How do I invite the other parent?',a:'Go to <span '+k+'>Settings → People and devices → Invite a parent</span> and share the code. You both see the same children and can approve from your own phones.'},
-        {ic:'⭐',q:'A star disappeared / the task shows red',a:'A red task was <strong '+st+'>rejected</strong> — it doesn\'t count until it\'s redone and re-approved. Stars <em>awaiting approval</em> don\'t count yet either (⏳ indicator). The child can tap the task again after finishing it, and you can approve it from the Today tab on your iPhone.'},
-        {ic:'🏆',q:'The trophy didn\'t appear even though we reached the goal',a:'Trophies are awarded automatically the moment a child passes their goal. If a trophy doesn\'t appear right away, close and reopen the app to load the latest status. Still missing? '+mail+', and we\'ll look into it.'},
-        {ic:'✏️',q:'How do I change a child\'s goal or reward?',a:'On iPhone: <span '+k+'>The kids → pick the child</span> → tap <strong '+st+'>Edit</strong>. You can change the star goal and reward text at any time. You can also reach the child\'s page by tapping the child on Today or Family board.'},
-        {ic:'✅',q:'How do I approve or reject a task?',a:'When a child taps a task on the board or their own phone, it goes to <em>pending</em> status. On iPhone, open <span '+k+'>Today → Approvals</span> under "Waiting for you" (a badge shows the count). Approve or reject each one with a single tap, or use <strong '+st+'>Approve all</strong> at the bottom to clear the whole list at once. When something is approved, the child\'s phone and the board celebrate full-screen. Rejected tasks show red and can be retried the same day.'},
-        {ic:'🌅',q:'What is the Morning Round?',a:'The Morning Round is a calm, shared check-in for the whole family. Kids check in as they wake up and move through the steps you choose, one at a time. The round gives <strong '+st+'>no stars or prizes</strong> — it simply gets the morning going. Switch it on and choose the steps in <span '+k+'>Settings → Morning round</span>.'},
-        {ic:'🔒',q:'How do I remove or change the PIN?',a:'On the parent’s phone, go to <span '+k+'>Settings → Family board → PIN for settings</span>. There you can choose a new PIN or tap <strong '+st+'>Remove PIN</strong>. Face ID / Touch ID is offered as a faster option. You must be signed in as a parent, so keep the code safe.'},
-        {ic:'📅',q:'The family calendar shows no events',a:'MyStellation reads calendars named <strong '+st+'>"Family"</strong> or <strong '+st+'>"Familie"</strong> from the iOS calendar. Check that: a calendar with one of those names exists in the iOS Calendar app on the iPad; MyStellation has calendar access in <span '+k+'>iOS Settings → Privacy &amp; Security → Calendars</span>; and for Google Calendar that the account is added in <span '+k+'>iOS Settings → Calendar → Accounts</span>.'},
-        {ic:'☀️',q:'The weather widget isn\'t working',a:'Weather is provided by Apple Weather and needs location access: <span '+k+'>iOS Settings → Privacy &amp; Security → Location Services → MyStellation</span>. It updates on its own once access is granted.'},
-        {ic:'💳',q:'How do subscriptions and billing work?',a:'All purchases are handled by Apple through your App Store account. To manage, pause or cancel: <span '+k+'>iPhone Settings → [Your name] → Subscriptions → MyStellation</span>. You can see your plan under <span '+k+'>Settings → Subscription</span> in the app. If a paid feature isn\'t unlocked, try <strong '+st+'>Restore purchases</strong> in the app — it can take a few minutes to sync.'},
-        {ic:'🗑️',q:'How do I delete my account and family data?',a:'You can do it yourself in the app: <span '+k+'>Settings → Delete account</span> removes your account. If you are the only parent, all family data is deleted too. If another parent remains, the family stays with them. This does not stop a subscription with Apple; cancel that in your Apple account. You can also delete a child\'s profile at any time under <span '+k+'>The kids → pick the child → Edit</span>. Prefer email? Write to '+mail+' with the subject "Delete my account", and we\'ll handle it within 30 days. Step by step: <a href="delete-account.html" '+a+'>Delete your account</a>.'}
-      ],
-      tips:[
-        {ic:'➕',h:'Add your kids first',d:'On iPhone, open Settings (the gear) → Add child. Set a star goal (e.g. 10) and a reward they\'ll love.'},
-        {ic:'📋',h:'Default routines are ready to go',d:'Morning and evening routines are pre-filled. Delete what doesn\'t fit and add your own.'},
-        {ic:'🔒',h:'Set a PIN',d:'A 4-digit PIN (or Face ID) stops kids from opening settings by accident from the family board. You find it under Settings → Family board → PIN for settings.'},
-        {ic:'🔌',h:'Keep the iPad charging',d:'The iPad is always on — leave it charging with the app open so kids always see their star boards.'}
-      ]
-    };
-  }
-}
-</script>
 </body>
 </html>

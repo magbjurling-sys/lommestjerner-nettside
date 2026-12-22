@@ -1,0 +1,68 @@
+// nettside-ci-02: privacy, support and updates are plain HTML. They show their whole text with
+// JavaScript turned off, when a script fails to load, and to readers and crawlers without scripting.
+import { test } from "vitest";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { JSDOM } from "jsdom";
+
+const read = file => readFileSync(file, "utf8");
+// JSDOM runs no scripts unless asked to, so this is the page as a browser shows it with JavaScript off.
+const withoutScripts = file => new JSDOM(read(file)).window.document;
+const text = node => node.textContent.replace(/\s+/g, " ");
+const PAGES = ["privacy.html", "privacy.no.html", "support.html", "support.no.html", "updates.html", "updates.no.html"];
+
+test("the pages carry their text in the HTML, not in a template script", () => {
+  for (const file of PAGES) {
+    const html = read(file);
+    assert.doesNotMatch(html, /<x-dc|<\/x-dc>|<sc-|\{\{|data-html=|text\/x-dc|support\.js|renderVals|<helmet/i, file);
+    // Nothing hides the page until a script has run.
+    assert.doesNotMatch(html, /x-dc\{display:none|max-height:0/, file);
+  }
+});
+
+test("the privacy policy shows all twelve sections without JavaScript", () => {
+  const headings = {
+    "privacy.html": ["1. Who controls your data", "3. What we collect and why", "7. Cookies and website analytics", "9. Data retention and deletion", "12. Contact"],
+    "privacy.no.html": ["1. Hvem som kontrollerer dataene dine", "3. Hva vi samler inn og hvorfor", "7. Informasjonskapsler og nettstedsanalyse", "9. Lagring og sletting av data", "12. Kontakt"],
+  };
+  for (const [file, wanted] of Object.entries(headings)) {
+    const doc = withoutScripts(file);
+    const h2 = [...doc.querySelectorAll("h2")].map(text);
+    assert.equal(h2.length, 12, file);
+    h2.forEach((heading, i) => assert.ok(heading.startsWith(i + 1 + ". "), file + ": " + heading));
+    for (const heading of wanted) assert.ok(h2.includes(heading), file + ": " + heading);
+    const body = text(doc.body);
+    for (const piece of file.endsWith(".no.html")
+      ? ["Noema Holdings AS", "TikTok Pixel", "TelemetryDeck", "post@ourfamilyhub.no", "Sist oppdatert: desember 2026"]
+      : ["Noema Holdings AS", "TikTok Pixel", "TelemetryDeck", "post@ourfamilyhub.no", "Last updated: December 2026"])
+      assert.ok(body.includes(piece), file + ": " + piece);
+    assert.ok(doc.querySelectorAll('a[href="mailto:post@ourfamilyhub.no"]').length >= 2, file);
+  }
+});
+
+test("every support question opens without JavaScript and with the keyboard", () => {
+  for (const file of ["support.html", "support.no.html"]) {
+    const doc = withoutScripts(file);
+    const questions = [...doc.querySelectorAll("details")];
+    assert.equal(questions.length, 18, file);
+    for (const question of questions) {
+      const summary = question.querySelector(":scope > summary");
+      assert.ok(summary && text(summary).trim().length > 5, file);
+      const answer = summary.nextElementSibling;
+      assert.ok(answer && text(answer).trim().length > 20, file + ": " + text(summary));
+    }
+    assert.equal(doc.querySelectorAll("button").length, 0, file);
+    assert.ok(text(doc.body).includes(file === "support.html" ? "Quick tips for new families" : "Raske tips"), file);
+  }
+});
+
+test("the release notes and the wish list show without JavaScript", () => {
+  for (const file of ["updates.html", "updates.no.html"]) {
+    const doc = withoutScripts(file);
+    const versions = [...doc.querySelectorAll("#releases span")].map(text).filter(t => /^v\d/.test(t));
+    assert.ok(versions.length >= 12, file);
+    assert.equal(versions[0], "v3.12", file);
+    assert.ok(doc.querySelectorAll("#releases li").length > 40, file);
+    assert.equal(doc.querySelectorAll("#requests h3").length >= 4, true, file);
+  }
+});
