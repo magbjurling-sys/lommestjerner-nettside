@@ -22,3 +22,18 @@ test("the top of the privacy policy says the app does not track and the website 
     assert.match(html, lang === "en" ? /uses the <strong[^>]*>TikTok Pixel<\/strong>/ : /bruker <strong[^>]*>TikTok Pixel<\/strong>/, file);
   }
 });
+
+// nettside-ci-14: 3.11 was never released. Tips and reminders came with 3.12, and the release notes say so.
+test("tips and reminders are dated to 3.12, the version that brought them", () => {
+  for (const file of [POLICY.en, POLICY.nb, "updates.html", "updates.no.html"]) assert.doesNotMatch(read(file), /3\.11/, file);
+  assert.ok(read(POLICY.en).includes("Tips and reminders</strong> — from app version 3.12, a new family may get a few tips"));
+  assert.ok(read(POLICY.nb).includes("Tips og påminnelser</strong> — fra appversjon 3.12 kan en ny familie få noen få tips"));
+  for (const [file, line] of [["updates.html", "Tips and reminders</b> — A new family may get a few tips in the first days. Tips can be turned off on each device under Settings → Reminders."],
+    ["updates.no.html", "Tips og påminnelser</b> — En ny familie kan få noen få tips de første dagene. Tipsene kan slås av på hver enhet under Innstillinger → Påminnelser."]]) {
+    const html = read(file);
+    const v312 = html.indexOf(">v3.12<"), v310 = html.indexOf(">v3.10<");
+    const at = html.indexOf(line);
+    assert.ok(v312 > 0 && at > v312 && at < v310, file + ": the line belongs to the 3.12 entry");
+    assert.equal(html.split(line).length - 1, 1, file);
+  }
+});
