@@ -30,9 +30,10 @@ header{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px);-webkit-backd
 #ofh-nav .lang a.on{color:#F4EFFF;background:rgba(255,255,255,.10)}
 #ofh-burger{display:none}
 @media(max-width:820px){
-  #ofh-burger{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#F4EFFF;font-size:21px;line-height:1;cursor:pointer;flex:none}
-  #ofh-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:6px;padding:14px 16px 18px;background:rgba(11,10,31,.97);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 26px 54px rgba(0,0,0,.55)}
-  #ofh-mnav:checked ~ #ofh-nav{display:flex}
+  #ofh-nav{flex-wrap:wrap}
+  .ofh-ready #ofh-burger{display:inline-flex;padding:0;align-items:center;justify-content:center;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#F4EFFF;font-size:21px;line-height:1;cursor:pointer;flex:none}
+  .ofh-ready #ofh-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:6px;padding:14px 16px 18px;background:rgba(11,10,31,.97);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+  .ofh-ready #ofh-burger[aria-expanded="true"] + #ofh-nav{display:flex}
   #ofh-nav a{padding:12px 14px}
   #ofh-nav a.get{justify-content:center;margin-left:0;margin-top:4px}
   #ofh-nav .lang{margin-left:0;align-self:flex-start;margin-top:4px}
@@ -58,6 +59,7 @@ footer .links{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-
 footer .links a{font-size:.88rem;font-weight:600;color:#B6AED4;padding:6px 13px;border-radius:999px}
 @media(max-width:620px){.card{padding:28px 22px}}
 </style>
+<script defer src="meny.js"></script>
 </head>
 <body>
 <div class="glow"></div>
@@ -65,7 +67,7 @@ footer .links a{font-size:.88rem;font-weight:600;color:#B6AED4;padding:6px 13px;
 <header>
   <div class="bar">
     <a href="./" class="brand"><span><img src="icon.png" alt="Lommestjerner"></span>Lommestjerner</a>
-    <input type="checkbox" id="ofh-mnav" aria-hidden="true" style="display:none"><label for="ofh-mnav" id="ofh-burger" aria-label="Meny" role="button" tabindex="0">☰</label><nav id="ofh-nav">
+    <button type="button" id="ofh-burger" aria-controls="ofh-nav" aria-expanded="false" aria-label="Meny"><span aria-hidden="true">☰</span></button><nav id="ofh-nav">
       <a href="./#funksjoner">Funksjoner</a>
       <a href="guide.no.html">Guide</a>
       <a href="support.no.html">Hjelp</a>

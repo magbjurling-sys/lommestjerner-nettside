@@ -51,7 +51,8 @@ test("every support question opens without JavaScript and with the keyboard", ()
       const answer = summary.nextElementSibling;
       assert.ok(answer && text(answer).trim().length > 20, file + ": " + text(summary));
     }
-    assert.equal(doc.querySelectorAll("button").length, 0, file);
+    // The only button is the header's menu button; the questions need no script.
+    assert.deepEqual([...doc.querySelectorAll("button")].map(button => button.id), ["ofh-burger"], file);
     assert.ok(text(doc.body).includes(file === "support.html" ? "Quick tips for new families" : "Raske tips"), file);
   }
 });

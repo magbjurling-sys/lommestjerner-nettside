@@ -21,7 +21,9 @@ test("the deletion pages exist in both languages, with canonical and a language 
     assert.ok(head.includes('<link rel="alternate" hreflang="en" href="' + SITE + PAGES.en + '">'), file);
     assert.ok(head.includes('<link rel="alternate" hreflang="x-default" href="' + SITE + PAGES.en + '">'), file);
     assert.doesNotMatch(html, /ourfamilyhub\.no\/|noindex/i, file);
-    assert.doesNotMatch(html, /tiktok|ttq|telemetrydeck\.com|<script/i, file);
+    // The only script is the site's own menu script (nettside-ci-12); without it every link stays in the header.
+    assert.equal(html.split('<script defer src="meny.js"></script>').length - 1, 1, file);
+    assert.doesNotMatch(html.replace('<script defer src="meny.js"></script>', ""), /tiktok|ttq|telemetrydeck\.com|<script/i, file);
     assert.ok(html.includes('href="mailto:post@ourfamilyhub.no"'), file);
     assert.ok(html.includes("Noema Holdings AS") && html.includes("938 008 345"), file);
     assert.ok(html.includes("Lommestjerner") && html.includes("MyStellation"), file);
