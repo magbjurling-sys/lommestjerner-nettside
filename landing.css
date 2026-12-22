@@ -154,7 +154,6 @@ header > div > a { flex-shrink: 0; min-height: var(--ofh-tap) }
 .ofh-pay { color: var(--ofh-bg-base); font-size: .9rem; font-weight: 700 }
 .ofh-blink { max-width: 860px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center }
 .ofh-blink img { width: 260px }
-#videoer video { display: block; width: 100%; aspect-ratio: 16/9; max-width: 860px; margin: 0 auto 26px; border-radius: var(--ofh-radius-xl) }
 .ofh-help, .ofh-faq a { color: var(--ofh-sky); text-decoration: underline; text-underline-offset: .18em }
 
 .ofh-faq {

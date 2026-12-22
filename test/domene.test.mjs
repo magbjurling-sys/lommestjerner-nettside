@@ -59,15 +59,12 @@ test("the contact address stays post@ourfamilyhub.no", () => {
     for (const [, mail] of read(file).matchAll(/mailto:([^"?]+)/g)) assert.equal(mail, "post@ourfamilyhub.no", file);
 });
 
-test("photos and video load on lommestjerner.no", () => {
+test("photos load on lommestjerner.no", () => {
   for (const hostname of ["lommestjerner.no", "www.lommestjerner.no"]) {
     const loaded = [];
-    let videoShown = false;
     const element = () => ({ addEventListener() {}, setAttribute() {}, getAttribute() { return "false"; }, contains() { return false; }, focus() {}, classList: { add() {} }, style: {} });
     const example = { dataset: { photo: "nettside-bilder/x.png", alt: "x" }, replaceWith() {} };
-    const video = { addEventListener() {}, remove() {} };
-    const template = { content: { querySelector: () => video }, replaceWith(node) { videoShown = node === video; } };
-    const byId = { "ofh-burger": element(), "ofh-nav": element(), "ofh-prog": element(), "ofh-video": template };
+    const byId = { "ofh-burger": element(), "ofh-nav": element(), "ofh-prog": element() };
     const document = {
       querySelector: () => element(),
       querySelectorAll: () => [example],
@@ -79,7 +76,6 @@ test("photos and video load on lommestjerner.no", () => {
     class Image { addEventListener() {} set src(value) { loaded.push(value); } }
     vm.runInNewContext(read("landing.js"), { document, window, Image, location: { hostname } });
     assert.deepEqual(loaded, ["nettside-bilder/x.png"], hostname);
-    assert.equal(videoShown, true, hostname);
   }
 });
 
@@ -168,7 +164,7 @@ test("the legal and service pages have a canonical and a reciprocal language pai
 test("the sitemap lists exactly the indexable pages, with the root for the Norwegian front page", () => {
   const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.equal(new Set(locs).size, locs.length);
-  const expected = pages.filter(file => !["index.no.html", "404.html"].includes(file)).map(urlOf).sort();
+  const expected = pages.filter(file => !["index.no.html", "howto.html", "404.html"].includes(file)).map(urlOf).sort();
   assert.deepEqual(locs.slice().sort(), expected);
   assert.ok(locs.includes("https://lommestjerner.no/") && locs.includes("https://lommestjerner.no/index.en.html"));
 });
@@ -188,4 +184,15 @@ test("404.html is friendly, Norwegian first, not indexed and without tracking", 
   }
   for (const link of ['href="/"', 'href="/index.en.html"', 'href="/support.no.html"', 'href="/support.html"', 'href="/privacy.no.html"', 'href="/privacy.html"'])
     assert.ok(html.includes(link), link);
+});
+
+test("howto.html sends old video links to the setup guide in the right language", () => {
+  const stub = read("howto.html");
+  assert.ok(stub.includes('<meta name="robots" content="noindex">'));
+  assert.ok(stub.includes('<a href="guide.html">') && stub.includes('<a href="guide.no.html">'));
+  for (const [search, target] of [["", "guide.html"], ["?tema=loop&sprak=en", "guide.html"], ["?tema=loop&sprak=no", "guide.no.html"], ["?sprak=no", "guide.no.html"]]) {
+    let went = null;
+    vm.runInNewContext(stub.match(/<script>([\s\S]*?)<\/script>/)[1], { document: { addEventListener(event, run) { assert.equal(event, "DOMContentLoaded"); run(); } }, location: { search, replace(url) { went = url; } } });
+    assert.equal(went, target, search);
+  }
 });

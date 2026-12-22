@@ -32,8 +32,7 @@
   window.addEventListener("resize", updateProgress);
   updateProgress();
 
-  // The 3.9 media files are part of the hosted site only. Leave the local
-  // examples and video links intact when the media are unavailable.
+  // The screenshots are part of the hosted site only. Leave the examples in place elsewhere.
   if (!["lommestjerner.no", "www.lommestjerner.no", "ourfamilyhub.no", "www.ourfamilyhub.no"].includes(location.hostname)) return;
   for (const example of document.querySelectorAll("[data-photo]")) {
     const image = new Image();
@@ -41,8 +40,4 @@
     image.addEventListener("load", () => example.replaceWith(image));
     image.src = example.dataset.photo;
   }
-  const template = document.getElementById("ofh-video");
-  const video = template.content.querySelector("video");
-  video.addEventListener("error", () => video.remove());
-  template.replaceWith(video);
 })();

@@ -3,7 +3,6 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 
 const read = file => readFileSync(file, "utf8");
@@ -88,9 +87,9 @@ function htmlLoads(html) {
 test("no page loads anything from another domain, or mentions a TikTok script", () => {
   const inFolder = (folder, pattern) => readdirSync(folder, { recursive: true }).map(String).filter(file => pattern.test(file)).map(file => folder + "/" + file);
   const styles = [...readdirSync(".").filter(file => file.endsWith(".css")), ...inFolder("design", /\.css$/)];
-  const scripts = [...readdirSync(".").filter(file => /\.jsx?$/.test(file)), "export/audit.js"];
-  const html = [...pages, "export/export-frame.html"];
-  assert.ok(pages.length > 20 && styles.length >= 4 && scripts.length >= 5);
+  const scripts = readdirSync(".").filter(file => /\.jsx?$/.test(file));
+  const html = pages;
+  assert.ok(pages.length > 20 && styles.length >= 4 && scripts.length >= 4);
   for (const [files, loads] of [[html, htmlLoads], [styles, cssLoads], [scripts, scriptLoads]]) {
     for (const file of files) {
       assert.deepEqual(loads(read(file)), [], file);
@@ -111,7 +110,7 @@ test("the check above notices every common way to load from another domain", () 
     assert.deepEqual(htmlLoads(good), [], good);
 });
 
-test("the old pages use the site's own fonts, and support.js its own React", () => {
+test("the old pages use the site's own fonts, and the news pages have the store button", () => {
   for (const file of pages) {
     const html = read(file);
     if (!/'Fredoka'|'Plus Jakarta Sans'/.test(html) || html.includes('href="design/styles.css"')) continue;
@@ -119,14 +118,6 @@ test("the old pages use the site's own fonts, and support.js its own React", () 
   }
   const fonts = read("design/tokens/fonts.css");
   for (const [, url] of fonts.matchAll(/url\('([^']+)'\)/g)) assert.ok(existsSync("design/tokens/" + url), url);
-  const runtime = read("support.js");
-  assert.doesNotMatch(runtime, /https?:\/\//);
-  for (const [name, file] of [["REACT", "export/vendor/react.js"], ["REACT_DOM", "export/vendor/react-dom.js"]]) {
-    assert.ok(runtime.includes('var ' + name + '_URL = "' + file + '";'), name);
-    const sri = new RegExp('var ' + name + '_SRI = "([^"]+)"').exec(runtime)[1];
-    assert.equal("sha384-" + createHash("sha384").update(readFileSync(file)).digest("base64"), sri, file);
-  }
-  assert.ok(runtime.includes('var BABEL_URL = "export/vendor/babel.min.js";') && existsSync("export/vendor/babel.min.js"));
   for (const file of ["updates.html", "updates.no.html"]) assert.ok(/<span [^>]*>(?:Download on the App Store|Last ned i App Store)<\/span><\/a>/.test(read(file)), file);
 });
 
@@ -179,4 +170,21 @@ test.skipIf(!existsSync(SCRIPT))("the packaging script refuses one date, and ask
   assert.notEqual(typo.status, 0);
   assert.match(typo.stderr, /Finner ikke mappen/);
   assert.doesNotMatch(typo.stderr, /touched/);
+});
+
+// Cleaned up 23.12.2026: the old videos, screenshots and promises showed an app that no longer exists.
+test("nothing on the site shows or promises the old app", () => {
+  for (const gone of ["videos", "export", "support.js"]) assert.ok(!existsSync(gone), gone);
+  const used = new Set();
+  for (const file of pages) {
+    const html = read(file);
+    assert.doesNotMatch(html, /<video|\.mp4|href="[^"]*howto\.html|#videoer/i, file);
+    assert.doesNotMatch(html, /StarTap|Apple TV|spilleautomat|slot machine|14 dager med alt|14 days with|Dagens spørsmål|Question of the Day/i, file);
+    for (const [, image] of html.matchAll(/(?:src|data-photo)="(nettside-bilder\/[^"]+)"/g)) { used.add(image); assert.ok(existsSync(image), file + ": " + image); }
+    // Each language shows screenshots in its own language.
+    const nb = /<html lang="nb"/.test(html);
+    for (const [, lang] of html.matchAll(/nettside-bilder\/3\.9\/(nb|en)-/g)) assert.equal(lang, nb ? "nb" : "en", file);
+  }
+  const shipped = readdirSync("nettside-bilder/3.9").map(name => "nettside-bilder/3.9/" + name).sort();
+  assert.deepEqual([...used].sort(), shipped, "no unused screenshots");
 });
