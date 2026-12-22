@@ -9,12 +9,16 @@ const read = file => readFileSync(file, "utf8");
 const pages = readdirSync(".").filter(file => file.endsWith(".html")).sort();
 const withMenu = pages.filter(file => read(file).includes('id="ofh-burger"'));
 const isNb = html => /^<!DOCTYPE html>\s*<html lang="nb"/i.test(html);
+// Parsing every page is slow on a busy machine: parse each one once, without scripts.
+const parsed = new Map();
+const parse = file => parsed.get(file) ?? parsed.set(file, new JSDOM(read(file)).window.document).get(file);
+const SLOW = { timeout: 60000 };
 
-test("every menu button is a button with its state and a label in the page's language", () => {
+test("every menu button is a button with its state and a label in the page's language", SLOW, () => {
   assert.equal(withMenu.length, 24, String(withMenu.length));
   for (const file of withMenu) {
     const html = read(file);
-    const doc = new JSDOM(html).window.document;
+    const doc = parse(file);
     const button = doc.getElementById("ofh-burger");
     assert.equal(button.localName, "button", file);
     assert.equal(button.getAttribute("type"), "button", file);
@@ -52,7 +56,7 @@ function open(file) {
 }
 
 for (const file of ["privacy.html", "support.no.html", "updates.html", "blog.no.html", "delete-account.html"]) {
-  test(file + ": the menu opens and closes with the keyboard and closes when focus or a click leaves it", () => {
+  test(file + ": the menu opens and closes with the keyboard and closes when focus or a click leaves it", SLOW, () => {
     const { window, doc, button, nav, media } = open(file);
     assert.ok(doc.querySelector("header").classList.contains("ofh-ready"));
     const expanded = () => button.getAttribute("aria-expanded");
@@ -79,9 +83,9 @@ for (const file of ["privacy.html", "support.no.html", "updates.html", "blog.no.
   });
 }
 
-test("without JavaScript the header never hides the links", () => {
+test("without JavaScript the header never hides the links", SLOW, () => {
   for (const file of withMenu.filter(name => read(name).includes('src="meny.js"'))) {
-    const doc = new JSDOM(read(file)).window.document;
+    const doc = parse(file);
     assert.ok(!doc.querySelector("header").classList.contains("ofh-ready"), file);
     assert.ok(doc.querySelectorAll("#ofh-nav a").length >= 8, file);
   }

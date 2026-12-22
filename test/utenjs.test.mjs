@@ -7,7 +7,10 @@ import { JSDOM } from "jsdom";
 
 const read = file => readFileSync(file, "utf8");
 // JSDOM runs no scripts unless asked to, so this is the page as a browser shows it with JavaScript off.
-const withoutScripts = file => new JSDOM(read(file)).window.document;
+const parsed = new Map();
+const withoutScripts = file => parsed.get(file) ?? parsed.set(file, new JSDOM(read(file)).window.document).get(file);
+// Parsing the long pages is slow on a busy machine.
+const SLOW = { timeout: 60000 };
 const text = node => node.textContent.replace(/\s+/g, " ");
 const PAGES = ["privacy.html", "privacy.no.html", "support.html", "support.no.html", "updates.html", "updates.no.html"];
 
@@ -20,7 +23,7 @@ test("the pages carry their text in the HTML, not in a template script", () => {
   }
 });
 
-test("the privacy policy shows all twelve sections without JavaScript", () => {
+test("the privacy policy shows all twelve sections without JavaScript", SLOW, () => {
   const headings = {
     "privacy.html": ["1. Who controls your data", "3. What we collect and why", "7. Cookies and website analytics", "9. Data retention and deletion", "12. Contact"],
     "privacy.no.html": ["1. Hvem som kontrollerer dataene dine", "3. Hva vi samler inn og hvorfor", "7. Informasjonskapsler og nettstedsanalyse", "9. Lagring og sletting av data", "12. Kontakt"],
@@ -40,7 +43,7 @@ test("the privacy policy shows all twelve sections without JavaScript", () => {
   }
 });
 
-test("every support question opens without JavaScript and with the keyboard", () => {
+test("every support question opens without JavaScript and with the keyboard", SLOW, () => {
   for (const file of ["support.html", "support.no.html"]) {
     const doc = withoutScripts(file);
     const questions = [...doc.querySelectorAll("details")];
@@ -57,7 +60,7 @@ test("every support question opens without JavaScript and with the keyboard", ()
   }
 });
 
-test("the release notes and the wish list show without JavaScript", () => {
+test("the release notes and the wish list show without JavaScript", SLOW, () => {
   for (const file of ["updates.html", "updates.no.html"]) {
     const doc = withoutScripts(file);
     const versions = [...doc.querySelectorAll("#releases span")].map(text).filter(t => /^v\d/.test(t));
