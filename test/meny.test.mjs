@@ -15,7 +15,7 @@ const parse = file => parsed.get(file) ?? parsed.set(file, new JSDOM(read(file))
 const SLOW = { timeout: 60000 };
 
 test("every menu button is a button with its state and a label in the page's language", SLOW, () => {
-  assert.equal(withMenu.length, 24, String(withMenu.length));
+  assert.equal(withMenu.length, 26, String(withMenu.length));
   for (const file of withMenu) {
     const html = read(file);
     const doc = parse(file);
