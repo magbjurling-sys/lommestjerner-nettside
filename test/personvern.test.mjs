@@ -55,9 +55,9 @@ test("the policy names every company that receives data, and when Venmo and PayP
     assert.doesNotMatch(sharing, /only share data|deler kun/, file);
   }
   assert.ok(section(POLICY.en, 8).includes("Venmo and PayPal receive the recipient and the amount when a parent taps"));
-  assert.ok(section(POLICY.en, 8).includes("Venmo also receives the note"));
+  assert.doesNotMatch(section(POLICY.en, 8), /the note/, "Since 3.14 the app never sends the note to Venmo.");
   assert.ok(section(POLICY.nb, 8).includes("Venmo og PayPal får mottakeren og beløpet når en forelder trykker"));
-  assert.ok(section(POLICY.nb, 8).includes("Venmo får også notatet"));
+  assert.doesNotMatch(section(POLICY.nb, 8), /notatet/, "Siden 3.14 sender appen aldri notatet til Venmo.");
 });
 
 test("promises we cannot keep are gone from every page", () => {
