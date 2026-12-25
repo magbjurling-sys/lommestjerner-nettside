@@ -19,7 +19,16 @@ for (const nb of [true, false]) {
       assert.doesNotMatch(html, /\{\{|<sc-|<x-(?:dc|import)|data-html=|support\.js|autoplay|<script[^>]+https?:/i);
       const hero = html.match(/<section class="ofh-hero [^>]*>([\s\S]*?)<\/section>/)?.[1];
       assert.ok(hero);
-      assert.doesNotMatch(hero, /apple\.com/);
+      if (file === guide) assert.doesNotMatch(hero, /apple\.com/);
+      else {
+        // First the store button and its line, then the trial, then the parents' guide as a plain link.
+        const store = nb ? "https://apps.apple.com/no/app/lommestjerner/id6775283053?l=nb" : "https://apps.apple.com/app/id6775283053";
+        const order = ['<a class="ofh-plan" href="' + store + '">' + (nb ? "Finnes i App Store" : "Available on the App Store") + "</a>",
+          nb ? ">For iPhone og iPad. Gratis for opptil to barn.<" : ">For iPhone and iPad. Free for up to two children.<",
+          '<a class="ofh-setup" href="' + demo + '"', '<a class="ofh-help" href="' + guide + '#parent"'].map(text => hero.indexOf(text));
+        assert.ok(order[0] > 0 && order.every((at, i) => i === 0 || at > order[i - 1]), file + ": " + order);
+        assert.equal(hero.split("apple.com").length, 2);
+      }
       assert.match(hero, /class="ofh-child"[\s\S]+class="ofh-grown"[\s\S]+class="ofh-plan"/);
       assert.match(hero, nb ? /godkjenner når jobben er gjort\. Da får barnet stjernene/ : /approves when it’s done\. Then the child gets the stars/);
       assert.match(hero, nb ? />Se hvordan <[\s\S]*>For foreldre</ : />See how it works <[\s\S]*>For parents</);

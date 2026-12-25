@@ -203,3 +203,11 @@ test("every picture has a size, a description and a file", () => {
     }
   }
 });
+
+// The story is read aloud to children. The box after it speaks to the grown-up and never says "download".
+test("the story ends with Blink, then one line and a store button for the grown-up", () => {
+  for (const [file, words] of [
+    ["the-first-pocket-star.no.html", "⭐ Blink er en venn, ikke en stjerne du tjener. Til deg som leste høyt: Blink bor i appen Lommestjerner. Gratis for opptil to barn. For iPhone og iPad. Finnes i App Store"],
+    ["the-first-pocket-star.html", "⭐ Blink is a friend, not a star you earn. To the grown-up who read this aloud: Blink lives in the MyStellation app. Free for up to two children. For iPhone and iPad. Available on the App Store"]])
+    assert.equal(read(file).split("</article>")[1].split("<footer")[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), words, file);
+});

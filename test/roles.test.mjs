@@ -65,6 +65,9 @@ for (const file of ["min-plan.html","my-plan.html"]) {
         assert.equal(app.get("next").textContent, { ada:say("Adas tur nå","Ada’s turn now"), dad:say("Pappas tur nå","Dad’s turn now"), none:say("Prøven er ferdig","You’ve finished the trial") }[next]);
         assert.match(app.html(), /<h1 tabindex="-1" id="title" aria-describedby="turn">/);
         assert.equal(app.html().includes("apps.apple.com"), who === "dad" && !app.get("answer"));
+        const button = cls => app.html().includes('<a class="'+cls+'" href="https://apps.apple.com/');
+        assert.equal(button("cta"), who === "dad" && next === "none", "filled store button only when the grown-up has finished");
+        assert.equal(button("plain"), who === "dad" && next !== "none" && !app.get("answer"), "outline store button on the other grown-up screens");
         if (who === "ada") for (const action of ["agree","approve","fix","change","no","keep","not-yet"]) assert.ok(!app.controls().has(action), action);
         else for (const action of ["send","finish","accept","other"]) assert.ok(!app.controls().has(action), action);
       },
@@ -98,6 +101,7 @@ for (const file of ["min-plan.html","my-plan.html"]) {
     app.tap("not-yet"); app.on("dad","dad"); assert.ok(!app.controls().has("not-yet"));
     app.tap("switch"); app.on("ada","dad"); app.has(say("Du klarte det!","You did it!"),say("Pappa har ikke krysset av for løftet ennå.","Dad hasn’t checked off his promise yet."));
     app.tap("switch","keep"); app.on("dad","none"); app.both(8); app.has(say("Holdt","Kept"));
+    app.has(say("Finnes i App Store For voksne: gratis for opptil to barn, for iPhone og iPad.","Available on the App Store For iPhone and iPad. Free for up to two children."));
     app.tap("switch"); app.on("ada","none"); app.has(say("Prøven bestiller ingenting og sender ingen penger.","This trial orders nothing and sends no money."));
     app.tap("new"); app.on("ada","ada"); app.balance(6);
   });

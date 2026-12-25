@@ -152,6 +152,9 @@ textarea{display:block;width:100%;resize:vertical;font:inherit;font-size:1rem;co
 textarea:focus-visible{outline:3px solid var(--ofh-cream);outline-offset:2px}
 [aria-invalid=true]{border-color:var(--ofh-gold)}
 .info a{display:flex;align-items:center;min-height:var(--ofh-tap);padding-block:var(--ofh-space-1)}
+/* Store links look like the buttons around them. */
+a.cta,.info .plain{justify-content:center;text-align:center;text-decoration:none}
+.info .plain{padding-block:10px;color:var(--ofh-text)}
 
 /* Blink: own square, original colours, never mirrored or cropped. */
 .figure{float:right;margin:0 0 var(--ofh-space-2) var(--ofh-space-4)}

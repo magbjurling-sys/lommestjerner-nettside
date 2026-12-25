@@ -87,7 +87,16 @@ test("each language uses its own name, and the old name only where it is still t
 test("addresses, store links and the contact address are the existing ones", () => {
   const all = ["index.html","index.en.html","guide.html","guide.no.html","min-plan.html","my-plan.html","plan.js"].map(read).join("\n");
   for (const [url] of all.matchAll(/https?:\/\/[^"'\s<]+/g))
-    assert.match(url, /^https:\/\/(?:lommestjerner\.no\/|apps\.apple\.com\/(?:app|no\/app\/ourfamilyhub)\/id6775283053$)/);
+    assert.match(url, /^https:\/\/(?:lommestjerner\.no\/|apps\.apple\.com\/(?:app\/id6775283053|no\/app\/lommestjerner\/id6775283053\?l=nb)$)/);
   const mails = [...all.matchAll(/mailto:([^"]+)/g)].map(match => match[1]);
   assert.ok(mails.length >= 4 && mails.every(mail => mail === "post@ourfamilyhub.no"));
+});
+
+// Outside iPhone the plain address opens the American store. The Norwegian one needs ?l=nb, or the page turns English.
+test("Norwegian pages link to the Norwegian store page, English pages to the plain address", () => {
+  const store = {nb:"https://apps.apple.com/no/app/lommestjerner/id6775283053?l=nb", en:"https://apps.apple.com/app/id6775283053"};
+  const links = text => [...text.matchAll(/https?:\/\/apps\.apple\.com[^"'\s<]*/g)].map(match => match[0]);
+  for (const page of readdirSync(".").filter(file => file.endsWith(".html")))
+    for (const url of links(read(page))) assert.equal(url, store[read(page).includes('<html lang="nb"') ? "nb" : "en"], page);
+  assert.deepEqual(links(read("plan.js")), [store.nb, store.en]);
 });

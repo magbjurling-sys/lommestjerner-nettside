@@ -2,7 +2,7 @@
 // which address is theirs and which page is the other language, like the front pages do.
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const SITE = "https://lommestjerner.no/";
 const headOf = file => { const html = readFileSync(file, "utf8"); return html.slice(0, html.indexOf("</head>")); };
@@ -31,4 +31,13 @@ test("the English-only terms page has a description and its own canonical addres
   assert.deepEqual(all(head, /<meta name="description" content="([^"]+)">/g), ["The terms of service for the MyStellation app."]);
   assert.deepEqual(all(head, /<link rel="canonical" href="([^"]+)">/g), [SITE + "terms.html"]);
   assert.doesNotMatch(head, /hreflang/, "there is no Norwegian version to point to");
+});
+
+// Safari shows its App Store banner on the whole page. The trial opens on the child's screen, which never links to a
+// store, so the trial has no banner. 404, howto and index.no are not content pages.
+test("every content page except the trial asks Safari for the App Store banner", () => {
+  const banner = '<meta name="apple-itunes-app" content="app-id=6775283053">';
+  const without = ["404.html", "howto.html", "index.no.html", "min-plan.html", "my-plan.html"];
+  for (const file of readdirSync(".").filter(name => name.endsWith(".html")))
+    assert.equal(headOf(file).split(banner).length - 1, without.includes(file) ? 0 : 1, file);
 });

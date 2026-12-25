@@ -45,7 +45,7 @@ footer { color: var(--ofh-text-dim) !important }
 header > div > a { flex-shrink: 0; min-height: var(--ofh-tap) }
 #ofh-burger { display: none }
 #ofh-nav { margin-left: auto; display: flex; gap: 4px; align-items: center; flex-wrap: wrap }
-#ofh-nav a, .ofh-setup, footer a {
+#ofh-nav a, .ofh-setup, .ofh-actions .ofh-help, footer a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -111,7 +111,7 @@ header > div > a { flex-shrink: 0; min-height: var(--ofh-tap) }
 }
 .ofh-plan:active { transform: scale(var(--ofh-press-scale)) }
 .ofh-plan:hover { filter: brightness(1.09) }
-.ofh-setup { color: var(--ofh-sky); font-weight: 700; font-size: 1rem; text-align: center; padding: 10px 24px; border: 1px solid var(--ofh-sky); border-radius: var(--ofh-radius-pill) }
+.ofh-setup { gap: 8px; color: var(--ofh-sky); font-weight: 700; font-size: 1rem; text-align: center; padding: 10px 24px; border: 1px solid var(--ofh-sky); border-radius: var(--ofh-radius-pill) }
 .ofh-demo-note { color: var(--ofh-text-muted); font-size: .94rem; text-wrap: pretty }
 
 .ofh-preview { position: relative; display: grid; place-items: center; min-height: 480px; isolation: isolate }
@@ -146,6 +146,7 @@ header > div > a { flex-shrink: 0; min-height: var(--ofh-tap) }
 .ofh-blink { max-width: 860px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center }
 .ofh-blink img { width: 260px }
 .ofh-help, .ofh-faq a { color: var(--ofh-sky); text-decoration: underline; text-underline-offset: .18em }
+.ofh-actions .ofh-help { font-weight: 700 }
 
 .ofh-faq {
   background: var(--ofh-glass-fill);

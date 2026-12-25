@@ -54,7 +54,8 @@ const T = nb ? {
   reached:['Jobben er godkjent','Ada er <em>i mål</em>','Nå gjenstår løftet ditt. Du bestiller billettene selv.'], keep:'Jeg har holdt løftet', notYet:'Ikke ennå',
   later2:'Greit. Ada ser at løftet gjenstår.', keptAdult:'Løftet er krysset av. Ada ser det på sin skjerm.', nothing:'Prøven bestiller ingenting og sender ingen penger.',
   info:'For voksne · Prøven bruker eksempeldata og følger ikke med inn i appen. Faste rutiner holdes utenfor slike avtaler.', setup:'Slik setter dere opp appen', setupHref:'guide.no.html#parent',
-  privacy:'Personvern', privacyHref:'https://lommestjerner.no/privacy.no.html', store:'Last ned appen i App Store', storeHref:'https://apps.apple.com/app/id6775283053', storeName:'Lommestjerner het tidligere OurFamilyHub.',
+  privacy:'Personvern', privacyHref:'https://lommestjerner.no/privacy.no.html', store:'Last ned appen i App Store', storeHref:'https://apps.apple.com/no/app/lommestjerner/id6775283053?l=nb', storeName:'Lommestjerner het tidligere OurFamilyHub.',
+  app:'Finnes i App Store', appNote:'For voksne: gratis for opptil to barn, for iPhone og iPad.',
   blink:'Blink på Adas skjerm', faces:{face:'Med ansikt', mark:'Uten ansikt', hide:'Skjul'}
 } : {
   screen:{child:'Ada’s screen', adult:'Dad’s screen'},
@@ -92,6 +93,7 @@ const T = nb ? {
   later2:'OK. Ada can see that the promise is still open.', keptAdult:'Your promise is checked off. Ada can see it on her screen.', nothing:'This trial orders nothing and sends no money.',
   info:'For parents · The trial uses example data and doesn’t carry over to the app. Regular routines stay outside deals like this.', setup:'How to set up the app', setupHref:'guide.html#parent',
   privacy:'Privacy', privacyHref:'https://lommestjerner.no/privacy.html', store:'Get the app on the App Store', storeHref:'https://apps.apple.com/app/id6775283053', storeName:'MyStellation was previously called OurFamilyHub.',
+  app:'Available on the App Store', appNote:'For iPhone and iPad. Free for up to two children.',
   blink:'Blink on Ada’s screen', faces:{face:'With a face', mark:'No face', hide:'Hide'}
 };
 
@@ -138,8 +140,10 @@ const small = text => '<p class="small">'+text+'</p>';
 const ask = () => T.quote(safe(p.job.ask || T.own(p.job.label)));
 const promiseCard = detail => card(p.view === 'child' ? T.promiseChild : T.promiseAdult,'🎟️',T.promise,detail,'promise');
 const seeOther = cls => { const other = p.view === 'child' ? 'adult' : 'child'; return btn('switch',T.see[other]+go,cls); };
-function info(){
-  return '<div class="info"><p>'+T.info+' '+T.storeName+'</p><a href="'+T.setupHref+'">'+T.setup+'</a><a href="'+T.privacyHref+'" target="_blank" rel="noopener noreferrer">'+T.privacy+' ↗</a><a href="'+T.storeHref+'" target="_blank" rel="noopener noreferrer">'+T.store+' ↗</a></div>';
+// Only the grown-up’s screens call this. Ada’s screen never links to a store.
+const storeLink = (label,cls) => '<a'+(cls ? ' class="'+cls+'"' : '')+' href="'+T.storeHref+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+function info(ended){
+  return '<div class="info"><p>'+T.info+' '+T.storeName+'</p><a href="'+T.setupHref+'">'+T.setup+'</a><a href="'+T.privacyHref+'" target="_blank" rel="noopener noreferrer">'+T.privacy+' ↗</a>'+storeLink(T.store+' ↗',ended ? '' : 'plain')+'</div>';
 }
 function textField(id,label,value,max,required){
   return '<p class="field"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" rows="2" maxlength="'+max+'" autocomplete="off" aria-describedby="problem"'+(required ? ' required' : '')+'>'+safe(value)+'</textarea></p>';
@@ -189,8 +193,8 @@ function adultScreen(){
     default: if(!reached()) return waiting(T.adaMore,jobCard(T.approved,T.got(p.value),'done'));
       return [intro(T.reached,p.promise === 'kept' ? T.keptAdult : p.promise === 'open' ? T.later2 : T.reached[2]),
         panel(promiseCard(T.when+' · <b>'+(p.promise === 'kept' ? T.kept : T.open)+'</b>'))+
-        (p.promise === 'kept' ? '' : '<div class="pair">'+btn('keep',T.keep,'plain')+(p.promise ? '' : btn('not-yet',T.notYet,'plain'))+'</div>')+
-        small(T.nothing)+seeOther()+(p.promise === 'kept' ? btn('new',T.restart,'mini') : '')+info()];
+        (p.promise === 'kept' ? storeLink(T.app,'cta')+small(T.appNote) : '<div class="pair">'+btn('keep',T.keep,'plain')+(p.promise ? '' : btn('not-yet',T.notYet,'plain'))+'</div>')+
+        small(T.nothing)+seeOther()+(p.promise === 'kept' ? btn('new',T.restart,'mini') : '')+info(p.promise === 'kept')];
   }
 }
 function render(focus=true){
