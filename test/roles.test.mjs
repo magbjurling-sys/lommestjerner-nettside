@@ -65,6 +65,9 @@ for (const file of ["min-plan.html","my-plan.html"]) {
         assert.equal(app.get("next").textContent, { ada:say("Adas tur nå","Ada’s turn now"), dad:say("Pappas tur nå","Dad’s turn now"), none:say("Prøven er ferdig","You’ve finished the trial") }[next]);
         assert.match(app.html(), /<h1 tabindex="-1" id="title" aria-describedby="turn">/);
         assert.equal(app.html().includes("apps.apple.com"), who === "dad" && !app.get("answer"));
+        const webGuides = [...app.html().matchAll(/href="([^"]*#nettapp)"/g)].map(m => m[1]);
+        assert.deepEqual(webGuides, who === "dad" && next === "none"
+          ? [say("./#nettapp","index.en.html#nettapp")] : [], "web setup only after the adult has kept the promise");
         const button = cls => app.html().includes('<a class="'+cls+'" href="https://apps.apple.com/');
         assert.equal(button("cta"), who === "dad" && next === "none", "filled store button only when the grown-up has finished");
         assert.equal(button("plain"), who === "dad" && next !== "none" && !app.get("answer"), "outline store button on the other grown-up screens");

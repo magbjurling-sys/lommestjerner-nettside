@@ -9,6 +9,7 @@ const script = read("landing.js");
 
 for (const nb of [true, false]) {
   const lang = nb ? "nb" : "en";
+  const webRoot = nb ? "https://app.lommestjerner.no/" : "https://app.mystellation.com/";
   const demo = nb ? "min-plan.html" : "my-plan.html";
   const guide = nb ? "guide.no.html" : "guide.html";
   for (const file of [nb ? "index.html" : "index.en.html", guide]) {
@@ -21,13 +22,32 @@ for (const nb of [true, false]) {
       assert.ok(hero);
       if (file === guide) assert.doesNotMatch(hero, /apple\.com/);
       else {
-        // First the store button and its line, then the trial, then the parents' guide as a plain link.
+        // Both start options precede the trial and the parents' guide.
         const store = nb ? "https://apps.apple.com/no/app/lommestjerner/id6775283053?l=nb" : "https://apps.apple.com/app/id6775283053";
         const order = ['<a class="ofh-plan" href="' + store + '">' + (nb ? "Finnes i App Store" : "Available on the App Store") + "</a>",
-          nb ? ">For iPhone og iPad. Gratis for opptil to barn.<" : ">For iPhone and iPad. Free for up to two children.<",
+          nb ? '>Åpne i nettleseren</a>' : '>Open in browser</a>',
+          nb ? ">Gratis for opptil to barn. Bruk appen på iPhone og iPad eller i nettleseren.<" : ">Free for up to two children. Use the app on iPhone and iPad or in a browser.<",
           '<a class="ofh-setup" href="' + demo + '"', '<a class="ofh-help" href="' + guide + '#parent"'].map(text => hero.indexOf(text));
         assert.ok(order[0] > 0 && order.every((at, i) => i === 0 || at > order[i - 1]), file + ": " + order);
         assert.equal(hero.split("apple.com").length, 2);
+        const section = html.match(/<section id="nettapp"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+        assert.ok(html.includes('id="nettapp" class="ofh-board" tabindex="-1" aria-labelledby="board-title"'));
+        assert.ok(section?.includes('<details class="ofh-faq">') && section.includes('<summary>'));
+        const steps = nb
+          ? ["«Forelder»", "Be en forelder i familien om en invitasjonskode", "«Bli med i familien»", "«Opprett familie»", "«Koble en familietavle»", "«Lag kode»", "Logg ut av både nettappen og Google", "«Tilbake»", "«Familietavle»", "«Koble til»"]
+          : ["“Parent”", "Ask a parent in the family for an invitation code", "“Join the family”", "“Create family”", "“Connect a family board”", "“Create code”", "sign out of both the web app and Google", "“Back”", "“Family board”", "“Connect”"];
+        let pos = -1;
+        for (const step of steps) {
+          pos = section.indexOf(step, pos + 1);
+          assert.ok(pos >= 0, file + ": missing or out of order: " + step);
+        }
+        const webLinks = part => [...part.matchAll(/<a [^>]*href="(https:\/\/app\.[^"]+)"[^>]*>/g)].map(([tag, href]) => {
+          assert.ok(tag.includes('rel="noreferrer"'));
+          return href;
+        });
+        assert.deepEqual(webLinks(hero), [webRoot]);
+        assert.deepEqual(webLinks(section), [webRoot]);
+        assert.deepEqual(webLinks(html), [webRoot, webRoot]);
       }
       assert.match(hero, /class="ofh-child"[\s\S]+class="ofh-grown"[\s\S]+class="ofh-plan"/);
       assert.match(hero, nb ? /godkjenner når jobben er gjort\. Da får barnet stjernene/ : /approves when it’s done\. Then the child gets the stars/);
@@ -56,6 +76,7 @@ for (const nb of [true, false]) {
       assert.equal(ids.length, new Set(ids).size);
       for (const [, url] of visible.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) {
         if (/^(?:https:\/\/(?:lommestjerner\.no|apps\.apple\.com)\/|mailto:)/.test(url)) continue;
+        if (file !== guide && url === webRoot) continue;
         const [path, fragment] = url.split("#");
         // "./" is the Norwegian front page, which is served at the root.
         const target = path === "./" ? "index.html" : path || file;

@@ -20,6 +20,7 @@ const jobs = nb ? [
 ];
 
 const T = nb ? {
+  webGuide:'./#nettapp', webLabel:'Bruk nettappen eller koble en familietavle',
   screen:{child:'Adas skjerm', adult:'Pappas skjerm'},
   turn:{child:'Adas tur nå', adult:'Pappas tur nå', none:'Prøven er ferdig'},
   see:{child:'Se Adas skjerm', adult:'Se pappas skjerm'},
@@ -58,6 +59,7 @@ const T = nb ? {
   app:'Finnes i App Store', appNote:'For voksne: gratis for opptil to barn, for iPhone og iPad.',
   blink:'Blink på Adas skjerm', faces:{face:'Med ansikt', mark:'Uten ansikt', hide:'Skjul'}
 } : {
+  webGuide:'index.en.html#nettapp', webLabel:'Use the web app or connect a family board',
   screen:{child:'Ada’s screen', adult:'Dad’s screen'},
   turn:{child:'Ada’s turn now', adult:'Dad’s turn now', none:'You’ve finished the trial'},
   see:{child:'See Ada’s screen', adult:'See Dad’s screen'},
@@ -143,7 +145,8 @@ const seeOther = cls => { const other = p.view === 'child' ? 'adult' : 'child'; 
 // Only the grown-up’s screens call this. Ada’s screen never links to a store.
 const storeLink = (label,cls) => '<a'+(cls ? ' class="'+cls+'"' : '')+' href="'+T.storeHref+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
 function info(ended){
-  return '<div class="info"><p>'+T.info+' '+T.storeName+'</p><a href="'+T.setupHref+'">'+T.setup+'</a><a href="'+T.privacyHref+'" target="_blank" rel="noopener noreferrer">'+T.privacy+' ↗</a>'+storeLink(T.store+' ↗',ended ? '' : 'plain')+'</div>';
+  const web = ended ? '<a class="plain" href="'+T.webGuide+'" target="_blank" rel="noopener noreferrer">'+T.webLabel+' ↗</a>' : '';
+  return '<div class="info"><p>'+T.info+' '+T.storeName+'</p><a href="'+T.setupHref+'">'+T.setup+'</a><a href="'+T.privacyHref+'" target="_blank" rel="noopener noreferrer">'+T.privacy+' ↗</a>'+web+storeLink(T.store+' ↗',ended ? '' : 'plain')+'</div>';
 }
 function textField(id,label,value,max,required){
   return '<p class="field"><label for="'+id+'">'+label+'</label><textarea id="'+id+'" rows="2" maxlength="'+max+'" autocomplete="off" aria-describedby="problem"'+(required ? ' required' : '')+'>'+safe(value)+'</textarea></p>';

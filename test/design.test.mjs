@@ -87,7 +87,7 @@ test("each language uses its own name, and the old name only where it is still t
 test("addresses, store links and the contact address are the existing ones", () => {
   const all = ["index.html","index.en.html","guide.html","guide.no.html","min-plan.html","my-plan.html","plan.js"].map(read).join("\n");
   for (const [url] of all.matchAll(/https?:\/\/[^"'\s<]+/g))
-    assert.match(url, /^https:\/\/(?:lommestjerner\.no\/|apps\.apple\.com\/(?:app\/id6775283053|no\/app\/lommestjerner\/id6775283053\?l=nb)$)/);
+    assert.match(url, /^https:\/\/(?:lommestjerner\.no\/|app\.(?:lommestjerner\.no|mystellation\.com)\/$|apps\.apple\.com\/(?:app\/id6775283053|no\/app\/lommestjerner\/id6775283053\?l=nb)$)/);
   const mails = [...all.matchAll(/mailto:([^"]+)/g)].map(match => match[1]);
   assert.ok(mails.length >= 4 && mails.every(mail => mail === "post@ourfamilyhub.no"));
 });
