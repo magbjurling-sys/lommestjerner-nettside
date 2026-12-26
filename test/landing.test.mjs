@@ -12,6 +12,38 @@ for (const nb of [true, false]) {
   const webRoot = nb ? "https://app.lommestjerner.no/" : "https://app.mystellation.com/";
   const demo = nb ? "min-plan.html" : "my-plan.html";
   const guide = nb ? "guide.no.html" : "guide.html";
+  const homepage = nb ? "index.html" : "index.en.html";
+
+  test(homepage + " introduces a child's offer and the parent's promise before the start buttons", () => {
+    const page = new DOMParser().parseFromString(read(homepage), "text/html");
+    const hero = page.querySelector(".ofh-hero");
+    assert.match(hero.querySelector(".ofh-eyebrow").textContent, nb ? /mase/ : /repeating yourself/);
+    const turns = hero.querySelector(".ofh-turns");
+    assert.match(turns.textContent, nb ? /Ada.*begge syklene.*to siste stjernene/ : /Ada.*both bikes.*last two stars/);
+    assert.match(turns.textContent, nb ? /holder løftet.*billettene/ : /keep your promise.*tickets/);
+    assert.ok(turns.nextElementSibling.matches(".ofh-actions"));
+    assert.doesNotMatch(hero.textContent, /Plus|\d+ kr/);
+  });
+
+  test(homepage + " separates free individual goals from optional sibling goals and localizes Plus pricing", () => {
+    const page = new DOMParser().parseFromString(read(homepage), "text/html");
+    const link = page.querySelector('#ofh-nav a[href="#priser"]');
+    const plans = page.querySelector(link.hash);
+    assert.equal(plans.getAttribute("tabindex"), "-1");
+    assert.match(page.getElementById(plans.getAttribute("aria-labelledby")).textContent, nb ? /Gratis/ : /Free/);
+    assert.match(plans.textContent, nb ? /8–16 år.*En voksen kan velge Plus/ : /aged 8–16.*A parent can choose Plus/);
+    const [free, plus] = plans.querySelectorAll(".ofh-two > div");
+    assert.match(free.textContent, nb ? /sitt eget mål/ : /their own goal/);
+    assert.match(plus.textContent, nb ? /tredje barnet.*Søsken/ : /third child.*Siblings/);
+    assert.equal(plans.querySelector("button, form, a"), null);
+    const price = plus.querySelector(".ofh-plan-price").textContent;
+    if (nb) assert.match(price, /I Norge.*49 kr per måned eller 399 kr per år/);
+    else {
+      assert.match(price, /app shows your local price before you subscribe/);
+      assert.doesNotMatch(plans.textContent, /NOK|\d+ kr/);
+    }
+  });
+
   for (const file of [nb ? "index.html" : "index.en.html", guide]) {
     const html = read(file);
     test(file + " shows one child-first plan and a separate grown-up path without a template engine", () => {

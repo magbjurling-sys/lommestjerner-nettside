@@ -90,6 +90,19 @@ header > div > a { flex-shrink: 0; min-height: var(--ofh-tap) }
   text-wrap: pretty;
 }
 .ofh-turns p { margin: 0 }
+.ofh-plan-use {
+  margin: var(--ofh-space-3) 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.ofh-plan-price {
+  margin: var(--ofh-space-3) 0 0;
+  padding-top: var(--ofh-space-3);
+  border-top: 1px solid var(--ofh-hairline);
+  color: var(--ofh-sky);
+  line-height: 1.5;
+}
+.ofh-plan-price strong { white-space: nowrap }
 .ofh-child { color: var(--ofh-gold) }
 .ofh-grown { color: var(--ofh-sky) }
 .ofh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 12px }
