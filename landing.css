@@ -165,6 +165,7 @@ header > div > a { flex-shrink: 0; min-height: var(--ofh-tap) }
 .ofh-board { max-width: 46rem; margin: 0 auto; padding: var(--ofh-space-4) var(--ofh-gutter) var(--ofh-space-8); scroll-margin-top: 1rem }
 .ofh-board h2 { margin: 0 0 12px; font: 600 clamp(1.6rem, 4vw, 2.1rem)/1.16 var(--ofh-font-display); text-wrap: balance }
 .ofh-board p { margin: 0 0 18px; color: var(--ofh-text-soft); line-height: 1.55 }
+.ofh-board details + p { margin-top: 18px }
 .ofh-board ol { padding: 0 24px 4px 40px }
 .ofh-board li::marker { color: var(--ofh-gold); font-weight: 700 }
 .ofh-board li p { margin-top: 4px }

@@ -65,14 +65,35 @@ for (const nb of [true, false]) {
         const section = html.match(/<section id="nettapp"[^>]*>([\s\S]*?)<\/section>/)?.[1];
         assert.ok(html.includes('id="nettapp" class="ofh-board" tabindex="-1" aria-labelledby="board-title"'));
         assert.ok(section?.includes('<details class="ofh-faq">') && section.includes('<summary>'));
-        const steps = nb
-          ? ["«Forelder»", "Be en forelder i familien om en invitasjonskode", "«Bli med i familien»", "«Opprett familie»", "«Koble en familietavle»", "«Lag kode»", "Logg ut av både nettappen og Google", "«Tilbake»", "«Familietavle»", "«Koble til»"]
-          : ["“Parent”", "Ask a parent in the family for an invitation code", "“Join the family”", "“Create family”", "“Connect a family board”", "“Create code”", "sign out of both the web app and Google", "“Back”", "“Family board”", "“Connect”"];
-        let pos = -1;
-        for (const step of steps) {
-          pos = section.indexOf(step, pos + 1);
-          assert.ok(pos >= 0, file + ": missing or out of order: " + step);
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const link = doc.querySelector('.ofh-hero a[href="#nettapp"]');
+        assert.match(link.textContent, nb ? /familie fra før/ : /Already have a family/);
+        const board = doc.querySelector(link.hash);
+        const guides = board.querySelectorAll("details");
+        assert.equal(guides.length, 2);
+        const intro = board.querySelectorAll(":scope > p");
+        for (const label of nb ? ["«Forelder»", "samme Google-konto", "«I dag»", "«Logg ut»"]
+                               : ["“Parent”", "same Google account", "“Today”", "“Sign out”"]) {
+          assert.ok((intro[0].textContent + intro[1].textContent).includes(label));
         }
+        assert.ok(intro[2].textContent.includes(nb ? "«Opprett familie» bare hvis" : "“Create family” only if"));
+        const paths = nb ? [
+          ["«Prøv igjen»", "«Logg ut»", "«Inviter en forelder»", "«Lag invitasjonskode»", "«Personer og enheter»", "«Bli med i familien»", "«Bli med»"],
+          ["«Koble en familietavle»", "«Lag kode»", "Logg ut av både nettappen og Google", "«Tilbake»", "«Familietavle»", "«Koble til»"]
+        ] : [
+          ["“Try again”", "“Sign out”", "“Invite a parent”", "“Create invitation code”", "“People and devices”", "“Join the family”", "“Join”"],
+          ["“Connect a family board”", "“Create code”", "sign out of both the web app and Google", "“Back”", "“Family board”", "“Connect”"]
+        ];
+        for (const [index, steps] of paths.entries()) {
+          const guideText = guides[index].textContent;
+          let pos = -1;
+          for (const step of steps) {
+            pos = guideText.indexOf(step, pos + 1);
+            assert.ok(pos >= 0, file + ": missing or out of order: " + step);
+          }
+          assert.ok(!guideText.includes(paths[1 - index][1]), "Keep board and parent codes separate");
+        }
+        assert.equal(board.querySelectorAll("input, form").length, 0);
         const webLinks = part => [...part.matchAll(/<a [^>]*href="(https:\/\/app\.[^"]+)"[^>]*>/g)].map(([tag, href]) => {
           assert.ok(tag.includes('rel="noreferrer"'));
           return href;
