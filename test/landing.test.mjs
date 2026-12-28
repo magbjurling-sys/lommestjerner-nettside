@@ -247,3 +247,33 @@ for (const nb of [true, false]) {
     assert.ok(html.includes(nb ? "Familietavle → PIN-kode for innstillingene" : "Family board → PIN for settings"));
   });
 }
+
+for (const nb of [true, false]) {
+  const files = nb ? ["index.html", "guide.no.html", "support.no.html"] : ["index.en.html", "guide.html", "support.html"];
+  const link = nb ? "./#nettapp" : "index.en.html#nettapp";
+  test(files[0] + " explains browser pairing on shared screens and keeps all three roles apart", () => {
+    const pages = files.map(file => new DOMParser().parseFromString(read(file), "text/html"));
+    for (const page of pages) {
+      const text = page.body.textContent;
+      assert.ok(text.includes(nb ? "PC, nettbrett eller TV med kompatibel nettleser" : "computer, tablet or TV with a compatible browser"));
+      assert.ok(text.includes(nb ? "seks tegn" : "six character") || (!nb && text.includes("six-character")));
+      assert.ok(text.includes(nb ? "én time" : "hour"));
+      assert.ok(text.includes(nb ? "barnets personlige kode" : "child’s personal code"));
+      assert.ok(text.includes("Android"));
+      assert.doesNotMatch(text, /Apple TV|seks sifre|six-digit/i);
+    }
+    for (const page of pages.slice(1)) {
+      assert.ok([...page.links].some(a => a.getAttribute("href") === link));
+      assert.ok(page.body.textContent.includes(nb ? "Koble barnets enhet" : "Link a child’s device"));
+    }
+    assert.ok(pages[1].body.textContent.includes("familyhub"));
+    assert.ok(pages[2].body.textContent.includes(nb ? "Innstillinger → Hjelp → Utforsk funksjoner" : "Settings → Help → Explore features"));
+    const area = pages[0].querySelector("#nettapp");
+    assert.match(area.textContent, nb ? /«Familietavler» → «Koble fra»/ : /“Family boards”.*“Disconnect”/);
+    const [parent, board] = area.querySelectorAll("details");
+    assert.match(parent.textContent, nb ? /sju dager/ : /seven days/);
+    assert.ok(board.textContent.includes(nb ? "app.lommestjerner.no" : "app.mystellation.com"));
+    assert.match(area.textContent, nb ? /Nettavla viser ikke penger/ : /web board hides money/);
+    assert.match(area.textContent, nb ? /«Jeg har fått en kode»/ : /“I have a code”/);
+  });
+}
