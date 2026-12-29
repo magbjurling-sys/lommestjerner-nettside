@@ -11,3 +11,14 @@ test("the test workflow only reads the repository", () => {
   assert.equal(workflow.split("permissions:").length - 1, 1);
   assert.doesNotMatch(workflow, /:\s*write\b|write-all|secrets\./);
 });
+
+test("actions are pinned and checkout leaves no credentials for test scripts", () => {
+  const workflow = readFileSync(".github/workflows/test.yml", "utf8");
+  const actions = [...workflow.matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)].map(m => m[1]);
+  const checkouts = actions.filter(ref => ref.startsWith("actions/checkout@"));
+  assert.ok(checkouts.length > 0);
+  for (const ref of actions) assert.match(ref, /@[0-9a-f]{40}$/);
+  const steps = workflow.split(/^      - /m).filter(s => s.startsWith("uses: actions/checkout@"));
+  assert.equal(steps.length, checkouts.length);
+  for (const step of steps) assert.match(step, /^          persist-credentials: false$/m);
+});

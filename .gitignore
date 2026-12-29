@@ -3,3 +3,10 @@
 coverage/
 node_modules
 node_modules/
+
+# Local configuration and credentials. Keep example files in Git.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
