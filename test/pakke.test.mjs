@@ -19,7 +19,7 @@ test("the help pages give the menu paths the app has", () => {
     const html = read(file);
     assert.doesNotMatch(html, /samme Apple-ID|same Apple ID|Enhet & app|Device & app|Personer & enheter|People & devices|foreldremodus|parent mode|Logg inn med Apple|Sign in with Apple/i, file);
     for (const text of wanted) assert.ok(html.includes(text), file + ": " + text);
-    assert.ok(html.includes("mailto:post@ourfamilyhub.no"), file);
+    assert.ok(html.includes("mailto:post@lommestjerner.no"), file);
   }
   assert.doesNotMatch(read("support.html"), /\beller\b/);
 });

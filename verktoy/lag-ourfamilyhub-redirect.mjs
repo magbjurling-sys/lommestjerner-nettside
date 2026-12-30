@@ -76,7 +76,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}${canonical ? `<link
 <body>
 <p lang="nb">Lommestjerner har flyttet til <a href="${esc(nb)}" id="nb">${show(nb)}</a>. Trykk på lenken hvis du ikke blir sendt videre.</p>
 <p lang="en">MyStellation has moved to <a href="${esc(en)}" id="en">${show(en)}</a>. Tap the link if you are not taken there.</p>
-<p>E-post / e-mail: <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a></p>
+<p>E-post / e-mail: <a href="mailto:post@lommestjerner.no">post@lommestjerner.no</a></p>
 </body>
 </html>
 `;

@@ -24,7 +24,7 @@ test("the deletion pages exist in both languages, with canonical and a language 
     // The only script is the site's own menu script (nettside-ci-12); without it every link stays in the header.
     assert.equal(html.split('<script defer src="meny.js"></script>').length - 1, 1, file);
     assert.doesNotMatch(html.replace('<script defer src="meny.js"></script>', ""), /tiktok|ttq|telemetrydeck\.com|<script/i, file);
-    assert.ok(html.includes('href="mailto:post@ourfamilyhub.no"'), file);
+    assert.ok(html.includes('href="mailto:post@lommestjerner.no"'), file);
     assert.ok(html.includes("Noema Holdings AS") && html.includes("938 008 345"), file);
     assert.ok(html.includes("Lommestjerner") && html.includes("MyStellation"), file);
     // The page works without JavaScript: the steps are in the HTML itself.
@@ -67,8 +67,8 @@ test("the deletion pages use the app's own labels and the privacy policy's own w
 
 test("the way to ask for deletion by email is at the top of the page, not only for people who can't open the app", () => {
   const top = {
-    "delete-account.html": 'Delete your account in the app, or email <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a> with the subject "Delete my account".',
-    "delete-account.no.html": 'Slett kontoen i appen, eller send e-post til <a href="mailto:post@ourfamilyhub.no">post@ourfamilyhub.no</a> med emnet «Slett kontoen min».',
+    "delete-account.html": 'Delete your account in the app, or email <a href="mailto:post@lommestjerner.no">post@lommestjerner.no</a> with the subject "Delete my account".',
+    "delete-account.no.html": 'Slett kontoen i appen, eller send e-post til <a href="mailto:post@lommestjerner.no">post@lommestjerner.no</a> med emnet «Slett kontoen min».',
   };
   for (const [file, sentence] of Object.entries(top)) {
     const html = read(file), at = html.indexOf(sentence);

@@ -1,5 +1,4 @@
-// Domain move: lommestjerner.no is the site's own address. ourfamilyhub.no only keeps the e-mail
-// address and will redirect page by page to the same path here, so no path may disappear.
+// Public links and mail use lommestjerner.no. Keep every path for visitors from the old domain.
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -22,8 +21,7 @@ test("no page names the old domain as its address", () => {
       assert.doesNotMatch(tag, OLD, file + ": " + tag);
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))
       assert.doesNotMatch(json, OLD, file + ": JSON-LD");
-    // The old domain may only appear in the contact address.
-    assert.doesNotMatch(html.replaceAll("post@ourfamilyhub.no", ""), /ourfamilyhub\.no/i, file);
+    assert.doesNotMatch(html, /ourfamilyhub\.no/i, file);
   }
   for (const file of ["plan.js", "landing.js", "sitemap.xml", "robots.txt"])
     assert.doesNotMatch(read(file), OLD, file);
@@ -54,9 +52,9 @@ test("every path the app, the App Store listing and old links use still exists",
     assert.ok(existsSync(path), path);
 });
 
-test("the contact address stays post@ourfamilyhub.no", () => {
+test("every mail link uses post@lommestjerner.no", () => {
   for (const file of pages)
-    for (const [, mail] of read(file).matchAll(/mailto:([^"?]+)/g)) assert.equal(mail, "post@ourfamilyhub.no", file);
+    for (const [, mail] of read(file).matchAll(/mailto:([^"?]+)/g)) assert.equal(mail, "post@lommestjerner.no", file);
 });
 
 // Norwegian at the root: lommestjerner.no/ is the Norwegian front page, the English one is index.en.html.
@@ -158,7 +156,7 @@ test("404.html is friendly, Norwegian first, not indexed and without tracking", 
   assert.ok(nb > 0 && en > nb, "Norwegian before English");
   // GitHub Pages shows 404.html at any depth, so every local link is from the root.
   for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (url.startsWith("mailto:")) { assert.equal(url, "mailto:post@ourfamilyhub.no"); continue; }
+    if (url.startsWith("mailto:")) { assert.equal(url, "mailto:post@lommestjerner.no"); continue; }
     assert.ok(url.startsWith("/") && !url.startsWith("//"), url);
     assert.ok(existsSync(url.slice(1) || "index.html"), url);
   }

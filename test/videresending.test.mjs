@@ -21,7 +21,7 @@ function follow(html, pathname, { search = "", hash = "", languages = ["en-US"] 
 }
 
 function staticUrls(html) {
-  return [...html.matchAll(/(?:href|content)="(?:0; url=)?(https?:[^"]+)"/g)].map(match => match[1].replace(/&amp;/g, "&"));
+  return [...html.matchAll(/(?:href|content)="(?:0; url=)?((?:https?|mailto):[^"]+)"/g)].map(match => match[1].replace(/&amp;/g, "&"));
 }
 
 test("the old domain has one redirect page for every page on the site", () => {
@@ -86,7 +86,8 @@ test("no redirect can be steered to another host, by path, query or hash", () =>
   ];
   for (const [label, files] of [["old", old], ["mystellation", my]]) {
     for (const [name, html] of Object.entries(files)) {
-      for (const url of staticUrls(html)) assert.ok(url === "mailto:post@ourfamilyhub.no" || new URL(url).host === HOST, label + "/" + name + ": " + url);
+      assert.deepEqual([...html.matchAll(/href="(mailto:[^"]+)"/gi)].map(m => m[1]), ["mailto:post@lommestjerner.no"], label + "/" + name);
+      for (const url of staticUrls(html)) assert.ok(url === "mailto:post@lommestjerner.no" || new URL(url).host === HOST, label + "/" + name + ": " + url);
       // Query and hash are only ever appended at the very end, behind a fixed target.
       const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
       assert.equal(script.split("location.search").length, 2, name);

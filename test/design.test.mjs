@@ -89,7 +89,7 @@ test("addresses, store links and the contact address are the existing ones", () 
   for (const [url] of all.matchAll(/https?:\/\/[^"'\s<]+/g))
     assert.match(url, /^https:\/\/(?:lommestjerner\.no\/|app\.(?:lommestjerner\.no|mystellation\.com)\/$|apps\.apple\.com\/(?:app\/id6775283053|no\/app\/lommestjerner\/id6775283053\?l=nb)$)/);
   const mails = [...all.matchAll(/mailto:([^"]+)/g)].map(match => match[1]);
-  assert.ok(mails.length >= 4 && mails.every(mail => mail === "post@ourfamilyhub.no"));
+  assert.ok(mails.length >= 4 && mails.every(mail => mail === "post@lommestjerner.no"));
 });
 
 // Outside iPhone the plain address opens the American store. The Norwegian one needs ?l=nb, or the page turns English.
