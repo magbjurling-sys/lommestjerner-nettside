@@ -78,10 +78,10 @@ for (const nb of [true, false]) {
         }
         assert.ok(intro[2].textContent.includes(nb ? "«Lag en ny familie» bare hvis" : "“Start a new family” only if"));
         const paths = nb ? [
-          ["«Prøv igjen»", "«Logg ut»", "«Inviter en forelder»", "«Lag invitasjonskode»", "«Personer og enheter»", "«Jeg har en invitasjonskode»", "«Bli med»"],
+          ["«Prøv igjen»", "«Logg ut»", "«Inviter en forelder»", "«Lag invitasjonskode»", "«Personer og enheter»", "«Inviter en voksen til»", "«Jeg har en invitasjonskode»", "«Bli med»"],
           ["«Koble en familietavle»", "«Lag kode»", "Logg ut av både nettappen og Google", "«Tilbake»", "«Familietavle»", "«Koble til»"]
         ] : [
-          ["“Try again”", "“Sign out”", "“Invite a parent”", "“Create invitation code”", "“People and devices”", "“I have an invitation code”", "“Join”"],
+          ["“Try again”", "“Sign out”", "“Invite a parent”", "“Create invitation code”", "“People and devices”", "“Invite another grown-up”", "“I have an invitation code”", "“Join”"],
           ["“Connect a family board”", "“Create code”", "sign out of both the web app and Google", "“Back”", "“Family board”", "“Connect”"]
         ];
         for (const [index, steps] of paths.entries()) {
@@ -200,8 +200,8 @@ for (const nb of [true, false]) {
   const html = read(file).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   test(file + " keeps parent sign-in separate from the child's code and approval", () => {
     const steps = nb
-      ? ["Gi telefonen til en forelder", "På sin egen iPhone", "Ja, jeg vil logge inn som forelder", "Koble barnets telefon", "Jeg har fått en kode", "Send til de voksne", "Avtal 3 stjerner", "sveiper barnet mot venstre", "fliser", "Venter på deg → Godkjenninger", "tilbake til I dag og velger «Godkjenn alle» nederst", "Eldre jobber uten dato"]
-      : ["Hand the phone to a parent", "On their own iPhone", "Yes, sign me in as a parent", "Link child’s phone", "I have a code", "Send to grown-ups", "Agree on 3 stars", "child swipes left", "large tiles", "Waiting for you → Approvals", "go back to Today and tap “Approve all” at the bottom", "older jobs without a date"];
+      ? ["Bare den voksne logger inn", "Barn eller ungdom", "Ønsk deg noe", "Send til en voksen", "Den voksne er her og vil svare på denne enheten", "Vi er enige", "Godkjenn ukeplanen", "Koble til", "Jeg har fått en kode", "Innstillinger → Koble barnets enhet", "sveiper barnet mot venstre", "fliser", "Venter på deg → Godkjenninger", "tilbake til I dag og velger «Godkjenn alle» nederst", "Er appen usikker på om en jobb alt har gitt stjerner"]
+      : ["Only the grown-up signs in", "Kid or teen", "Wish for something", "Send to a grown-up", "The grown-up is here and wants to answer on this device", "We agree", "Approve weekly plan", "Connect", "I have a code", "Settings → Link a child’s device", "child swipes left", "large tiles", "Waiting for you → Approvals", "go back to Today and tap “Approve all” at the bottom", "If the app isn’t sure whether a job has already earned stars"];
     let cursor = 0;
     for (const phrase of steps) {
       const at = html.indexOf(phrase, cursor);
@@ -219,8 +219,8 @@ for (const nb of [true, false]) {
   });
   test(file + " explains when the child can send from a linked phone", () => {
     const steps = nb
-      ? ["Lag min plan", "Gå gjennom før sending", "La barn foreslå oppgaver og ønsker", "fem ønsker og planer"]
-      : ["Make my plan", "Review before sending", "Let kids suggest chores and wishes", "five wishes and plans"];
+      ? ["Mitt mål", "Velg et mål", "Send til de voksne", "Foreslå en jobb", "La barn foreslå oppgaver og ønsker", "fem ønsker og planer"]
+      : ["My goal", "Choose a goal", "Send to grown-ups", "Suggest a job", "Let kids suggest jobs and wishes", "five wishes and plans"];
     for (const phrase of steps) assert.ok(html.includes(phrase), phrase);
     assert.ok(html.includes(nb ? "den oppdaterte appen" : "the updated app"));
   });

@@ -10,9 +10,9 @@ const pages = readdirSync(".").filter(file => file.endsWith(".html")).sort();
 
 test("the help pages give the menu paths the app has", () => {
   const paths = {
-    "support.no.html": ["Innstillinger → Koble barnets telefon<", "Innstillinger → Familietavle → Koble en familietavle<", "Innstillinger → Personer og enheter → Inviter en forelder<",
+    "support.no.html": ["Innstillinger → Koble barnets enhet<", "Innstillinger → Familietavle → Koble en familietavle<", "Innstillinger → Personer og enheter → Inviter en voksen til<",
       "Innstillinger → Familietavle → PIN-kode for innstillingene<", "Innstillinger → Familietavle → PIN-kode for innstillingene.", "Fjern PIN-kode", "Jeg har fått en kode", "Tavla trenger ingen Apple-ID."],
-    "support.html": ["Settings → Link child’s phone<", "Settings → Family board → Connect a family board<", "Settings → People and devices → Invite a parent<",
+    "support.html": ["Settings → Link a child’s device<", "Settings → Family board → Connect a family board<", "Settings → People and devices → Invite another grown-up<",
       "Settings → Family board → PIN for settings<", "Settings → Family board → PIN for settings.", "Remove PIN", "I have a code", "The board doesn’t need an Apple ID."],
   };
   for (const [file, wanted] of Object.entries(paths)) {
@@ -135,8 +135,8 @@ test("every page has a language and a title", () => {
 
 test("the help pages say to sign out a parent phone before linking it as the child's", () => {
   const wanted = {
-    "support.no.html": ["Er barnets telefon logget inn som forelder, må du logge ut først", "Innstillinger → Konto → Logg ut<", "Tilbake til rollevalg"],
-    "support.html": ["If your child’s phone is signed in as a parent, sign out first", "Settings → Account → Sign out<", "Back to role selection"],
+    "support.no.html": ["Er barnets telefon logget inn som forelder, må du logge ut først", "Innstillinger → Konto → Logg ut<", "pilen øverst til venstre"],
+    "support.html": ["If your child’s phone is signed in as a parent, sign out first", "Settings → Account → Sign out<", "the arrow at the top left"],
   };
   for (const [file, texts] of Object.entries(wanted)) {
     const html = read(file);
