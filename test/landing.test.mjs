@@ -76,12 +76,12 @@ for (const nb of [true, false]) {
                                : ["“Parent”", "same Google account", "“Today”", "“Sign out”"]) {
           assert.ok((intro[0].textContent + intro[1].textContent).includes(label));
         }
-        assert.ok(intro[2].textContent.includes(nb ? "«Opprett familie» bare hvis" : "“Create family” only if"));
+        assert.ok(intro[2].textContent.includes(nb ? "«Lag en ny familie» bare hvis" : "“Start a new family” only if"));
         const paths = nb ? [
-          ["«Prøv igjen»", "«Logg ut»", "«Inviter en forelder»", "«Lag invitasjonskode»", "«Personer og enheter»", "«Bli med i familien»", "«Bli med»"],
+          ["«Prøv igjen»", "«Logg ut»", "«Inviter en forelder»", "«Lag invitasjonskode»", "«Personer og enheter»", "«Jeg har en invitasjonskode»", "«Bli med»"],
           ["«Koble en familietavle»", "«Lag kode»", "Logg ut av både nettappen og Google", "«Tilbake»", "«Familietavle»", "«Koble til»"]
         ] : [
-          ["“Try again”", "“Sign out”", "“Invite a parent”", "“Create invitation code”", "“People and devices”", "“Join the family”", "“Join”"],
+          ["“Try again”", "“Sign out”", "“Invite a parent”", "“Create invitation code”", "“People and devices”", "“I have an invitation code”", "“Join”"],
           ["“Connect a family board”", "“Create code”", "sign out of both the web app and Google", "“Back”", "“Family board”", "“Connect”"]
         ];
         for (const [index, steps] of paths.entries()) {
