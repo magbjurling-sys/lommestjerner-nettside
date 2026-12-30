@@ -36,8 +36,8 @@ test("the privacy policy shows all twelve sections without JavaScript", SLOW, ()
     for (const heading of wanted) assert.ok(h2.includes(heading), file + ": " + heading);
     const body = text(doc.body);
     for (const piece of file.endsWith(".no.html")
-      ? ["Noema Holdings AS", "TelemetryDeck", "post@lommestjerner.no", "Sist oppdatert: 30. desember 2026", "logger du inn med Apple", "logger du inn med Google", "Forsøk med koblingskoder", "Lagring i nettleseren", "telling av feil koblingskoder"]
-      : ["Noema Holdings AS", "TelemetryDeck", "post@lommestjerner.no", "Last updated: December 30, 2026", "you sign in with Apple", "you sign in with Google", "Attempts with link codes", "Storage in the browser", "counting wrong link codes"])
+      ? ["Noema Holdings AS", "TelemetryDeck", "post@lommestjerner.no", "Sist oppdatert: 31. desember 2026", "logger du inn med Apple", "logger du inn med Google", "Forsøk med koblingskoder", "Lagring i nettleseren", "telling av feil koblingskoder"]
+      : ["Noema Holdings AS", "TelemetryDeck", "post@lommestjerner.no", "Last updated: December 31, 2026", "you sign in with Apple", "you sign in with Google", "Attempts with link codes", "Storage in the browser", "counting wrong link codes"])
       assert.ok(body.includes(piece), file + ": " + piece);
     assert.ok(doc.querySelectorAll('a[href="mailto:post@lommestjerner.no"]').length >= 2, file);
   }
