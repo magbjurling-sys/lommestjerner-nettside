@@ -65,7 +65,7 @@ test("the release notes and the wish list show without JavaScript", SLOW, () => 
     const doc = withoutScripts(file);
     const versions = [...doc.querySelectorAll("#releases span")].map(text).filter(t => /^v\d/.test(t));
     assert.ok(versions.length >= 3, file);
-    assert.equal(versions[0], "v3.14.2", file);
+    assert.equal(versions[0], "v3.14.3", file);
     assert.ok(doc.querySelectorAll("#releases li").length >= 20, file);
     assert.equal(doc.querySelectorAll("#requests h3").length >= 1, true, file);
   }
