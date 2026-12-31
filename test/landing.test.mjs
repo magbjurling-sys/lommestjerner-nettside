@@ -78,10 +78,10 @@ for (const nb of [true, false]) {
         }
         assert.ok(intro[2].textContent.includes(nb ? "«Lag en ny familie» bare hvis" : "“Start a new family” only if"));
         const paths = nb ? [
-          ["«Prøv igjen»", "«Logg ut»", "«Inviter en forelder»", "«Lag invitasjonskode»", "«Personer og enheter»", "«Jeg har en invitasjonskode»", "«Bli med»"],
+          ["«Prøv igjen»", "«Logg ut»", "«Inviter en voksen til»", "«Lag invitasjonskode»", "«Personer og enheter»", "«Inviter en forelder»", "«Jeg har en invitasjonskode»", "«Bli med»"],
           ["«Koble en familietavle»", "«Lag kode»", "Logg ut av både nettappen og Google", "«Tilbake»", "«Familietavle»", "«Koble til»"]
         ] : [
-          ["“Try again”", "“Sign out”", "“Invite a parent”", "“Create invitation code”", "“People and devices”", "“I have an invitation code”", "“Join”"],
+          ["“Try again”", "“Sign out”", "“Invite another grown-up”", "“Create invitation code”", "“People and devices”", "“Invite a parent”", "“I have an invitation code”", "“Join”"],
           ["“Connect a family board”", "“Create code”", "sign out of both the web app and Google", "“Back”", "“Family board”", "“Connect”"]
         ];
         for (const [index, steps] of paths.entries()) {
