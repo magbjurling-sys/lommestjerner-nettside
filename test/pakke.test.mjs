@@ -183,9 +183,9 @@ test("nothing on the site shows or promises the old app", () => {
     for (const [, image] of html.matchAll(/src="(nettside-bilder\/[^"]+)"/g)) { used.add(image); assert.ok(existsSync(image), file + ": " + image); }
     // Each language shows screenshots in its own language.
     const nb = /<html lang="nb"/.test(html);
-    for (const [, lang] of html.matchAll(/nettside-bilder\/3\.12\/(nb|en)-/g)) assert.equal(lang, nb ? "nb" : "en", file);
+    for (const [, lang] of html.matchAll(/nettside-bilder\/3\.14\.3\/(nb|en)-/g)) assert.equal(lang, nb ? "nb" : "en", file);
   }
-  const shipped = readdirSync("nettside-bilder/3.12").map(name => "nettside-bilder/3.12/" + name).sort();
+  const shipped = readdirSync("nettside-bilder/3.14.3").map(name => "nettside-bilder/3.14.3/" + name).sort();
   assert.deepEqual([...used].sort(), shipped, "no unused screenshots");
 });
 
